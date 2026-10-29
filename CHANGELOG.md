@@ -4,6 +4,52 @@ Every file modification in this repository is recorded here. See `AGENTS.md` §5
 
 ---
 
+## 2026-10-30 (completing the 40) - the last four, from single takes
+
+The dataset's 40 words now all resolve. 36 already did; the gap was four signs
+too thin to average.
+
+### What the 40 actually needed
+Checked rather than assumed, by running `matchSigns` over all forty: **36 of 40
+already resolved**. The nine signs described earlier as "withheld" were never
+gaps - `hello`, `he`, `she`, `you`, `thank_you` map to the recorded corpus,
+`hospital`/`market`/`school` were already shipped from the INCLUDE-only build,
+`okay` is an alias of `ALRIGHT`, and `me` is an alias of `I`. Only **brother,
+home, stand, when** were genuinely missing.
+
+### `offline/experiments/single_take.py` (new)
+Those four have one to three clips, and `build.py` needs three usable takes
+before averaging means anything. Each take was measured rather than assumed, and
+every one of the four turned out to have at least one take passing BOTH screens:
+
+| sign | source | frames | unsolved | hand seen | usable/total |
+|---|---|---|---|---|---|
+| brother | CISLR | 114 | 15% | 93% | 1/3 |
+| home | CISLR | 70 | 21% | 83% | 1/1 |
+| stand | ISLRTC | 65 | 34% | 75% | 1/2 |
+| when | CISLR | 69 | 16% | 88% | 2/2 |
+
+So each ships as ONE signer's performance, put through the same
+post-processing every averaged canonical gets - selection by fewest unsolved
+hand frames, ties to more hand observation, which is a measurement-quality rule
+rather than a similarity one, since with one take there is no consensus to be
+near. All four baked at `self_check_mean_cos = 1.0000`.
+
+These are weaker than the averaged signs in a specific way, recorded beside the
+entries: an average cancels the independent part of each take's tracking noise
+and a single take keeps all of its own. They also come from CISLR and the ISLRTC
+dictionary, the two smallest and most cropped sources.
+
+### Status
+**40/40 dataset words resolve**; library 58 signs. `tsc --noEmit` 0; build
+succeeds; **56 tests, 54 pass, 2 fail** - the same two clearance failures, and
+the interpenetration list is UNCHANGED at six signs, so the four added nothing
+to it. Verified in the browser: Brother lists under Words and plays.
+
+Nothing pushed - this sits on the local `ingest/isl500-26-signs` branch only.
+
+---
+
 ## 2026-10-30 (sidebar) - scroll bug fixed at the root; all 29 words listed
 
 ### The scroll bug was mine, and it was the canvas

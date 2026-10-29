@@ -177,6 +177,25 @@ export const SIGN_LIBRARY: readonly SignEntry[] = [
   { gloss: 'WHERE', path: '/skeleton/where.json', words: ['where'], tier: 'word' },
   { gloss: 'WRITE', path: '/skeleton/write.json', words: ['write', 'writing'], tier: 'word' },
   { gloss: 'YES', path: '/skeleton/yes.json', words: ['yes'], tier: 'word' },
+
+  // --- Single-take signs ---------------------------------------------
+  //
+  // The last four of the forty. These have one to three clips, and the
+  // builder needs three usable takes before averaging means anything, so
+  // each of these IS one signer's performance rather than a consensus --
+  // built by offline/experiments/single_take.py, through the same
+  // post-processing every averaged canonical gets.
+  //
+  // That makes them weaker than the rest in a specific way: an average
+  // cancels the independent part of each take's tracking noise and a
+  // single take keeps all of its own. They also come from CISLR and the
+  // ISLRTC dictionary, the two smallest and most heavily cropped sources.
+  // They complete the vocabulary; they are not evidence that four clips
+  // are enough.
+  { gloss: 'BROTHER', path: '/skeleton/brother.json', words: ['brother'], tier: 'word' },
+  { gloss: 'HOME', path: '/skeleton/home.json', words: ['home', 'house'], tier: 'word' },
+  { gloss: 'STAND', path: '/skeleton/stand.json', words: ['stand', 'standing'], tier: 'word' },
+  { gloss: 'WHEN', path: '/skeleton/when.json', words: ['when'], tier: 'word' },
 ];
 
 /** One recognised sign in a sentence, with the text that selected it. */
