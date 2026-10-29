@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>ISL Studio</title>
+    <meta name="description" content="Watch Indian Sign Language signs performed by a 3D avatar. Type a phrase or browse the vocabulary." />
+    <meta name="theme-color" content="#1a1b2e" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" />
+    <style>
+      /* ---------------------------------------------------------------- tokens
+         Light is the default because this is a teaching tool used in daylight
+         and in lecture rooms. Every colour is a token so the dark variant is a
+         re-declaration, never a second set of rules. */
+      :root {
+        --ink:        #1a1b2e;
+        --ink-soft:   #4a4c66;
+        --ink-faint:  #7d7f99;
+        --surface:    #fbfaf7;
+        --panel:      #ffffff;
+        --line:       #e6e3dc;
+        --primary:    #3d52d5;
+        --primary-sv: #2f41b4;
+        --primary-wash: #eef0fd;
+        --accent:     #c2651f;
+        --accent-wash:#fdf0e4;
+        --stage-top:  #eceaf4;
+        --stage-3d:   #e4e1ee;
+        --stage-bot:  #dcd9e8;
+        --stage-scrim: rgba(252,251,248,.78);
+        --ok:         #1f7a5c;
+        --shadow:     0 1px 2px rgba(26,27,46,.06), 0 8px 24px -12px rgba(26,27,46,.18);
+        --radius:     14px;
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --ink:        #f2f1f6;
+          --ink-soft:   #b6b5c8;
+          --ink-faint:  #85849a;
+          --surface:    #14151f;
+          --panel:      #1c1d2a;
+          --line:       #2d2e3f;
+          --primary:    #8b9bff;
+          --primary-sv: #a3b0ff;
+          --primary-wash:#232746;
+          --accent:     #f0a062;
+          --accent-wash:#33261a;
+          --stage-top:  #232436;
+          --stage-3d:   #1c1d2b;
+          --stage-bot:  #15161f;
+          --stage-scrim: rgba(18,19,27,.72);
+          --ok:         #5fcfa6;
+          --shadow:     0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
+          color-scheme: dark;
+        }
+      }
+      :root[data-theme="dark"] {
+        --ink:        #f2f1f6;
+        --ink-soft:   #b6b5c8;
+        --ink-faint:  #85849a;
+        --surface:    #14151f;
+        --panel:      #1c1d2a;
+        --line:       #2d2e3f;
+        --primary:    #8b9bff;
+        --primary-sv: #a3b0ff;
+        --primary-wash:#232746;
+        --accent:     #f0a062;
+        --accent-wash:#33261a;
+        --stage-top:  #232436;
+          --stage-3d:   #1c1d2b;
+        --stage-bot:  #15161f;
+          --stage-scrim: rgba(18,19,27,.72);
+        --ok:         #5fcfa6;
+        --shadow:     0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
+        color-scheme: dark;
+      }
+
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        background: var(--surface);
+        color: var(--ink);
+        font: 400 15px/1.5 "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        overscroll-behavior-y: none;
+      }
+      button, input { font: inherit; color: inherit; }
+      :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 6px; }
+      @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+      /* ---------------------------------------------------------------- frame */
+      .app { display: grid; height: 100dvh; grid-template-rows: auto minmax(0, 1fr); }
+
+      /* Both views occupy the same cell and only one is shown, so switching
+         costs nothing and neither view has to be torn down and rebuilt. The
+         lecture view in particular holds a video element and a loaded avatar
+         that would be expensive to recreate on every switch. */
+      /* Several elements below set display and would otherwise win over the
+         hidden attribute that lecture/main.ts toggles them with - which is how
+         the waiting badge came to show at rest. */
+      [hidden] { display: none !important; }
+
+      .views { display: grid; min-height: 0; }
+      .view { grid-area: 1 / 1; min-height: 0; min-width: 0; }
+      .view[hidden] { display: none; }
+
+      .signs {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 340px;
+        grid-template-areas: "stage side";
+      }
+      /* Collapsed: the stage takes the width back.
+         `display: none` rather than a zero-width animated track. Transitioning
+         `grid-template-columns` and clipping the aside with `overflow: hidden`
+         left the list unscrollable after a hide/show cycle -- a scroll
+         container that has been laid out at zero width does not reliably come
+         back. Removing the element from layout entirely has no such state; the
+         input keeps its value because the node is still in the DOM. */
+      .signs.side-hidden { grid-template-columns: minmax(0, 1fr) 0; }
+      .signs.side-hidden > aside { display: none; }
+      @media (max-width: 900px) {
+        .signs.side-hidden { grid-template-columns: minmax(0, 1fr); }
+        .signs.side-hidden > aside { display: grid; }
+      }
+      @media (max-width: 900px) {
+        .signs {
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-rows: minmax(220px, 42dvh) minmax(0, 1fr);
+          grid-template-areas: "stage" "side";
+        }
+      }
+
+      header {
+        display: flex; align-items: center; gap: 14px;
+        padding: 12px max(16px, env(safe-area-inset-left)) 12px 16px;
+        border-bottom: 1px solid var(--line); background: var(--panel);
+      }
+      .brand { display: flex; align-items: baseline; gap: 9px; margin-right: auto; min-width: 0; }
+      .brand b { font-weight: 700; font-size: 18px; letter-spacing: -.02em; }
+      .brand span {
+        font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+        color: var(--ink-faint); white-space: nowrap;
+      }
+      .ghost {
+        border: 1px solid var(--line); background: transparent; color: var(--ink-soft);
+        border-radius: 9px; padding: 7px 11px; cursor: pointer; font-size: 13px; font-weight: 500;
+        transition: background .15s, color .15s;
+      }
+      .ghost:hover { background: var(--primary-wash); color: var(--primary); }
+
+      /* ---------------------------------------------------------------- stage */
+      .stage {
+        grid-area: stage; position: relative; min-height: 0; min-width: 0;
+        display: grid; grid-template-rows: minmax(0,1fr) auto;
+        /* Column pinned to the pane, not to its content. A grid column defaults
+           to max-content, and the canvas host defaults to `min-width: auto`, so
+           the two sized each other: the renderer wrote a wider canvas, the host
+           grew to fit it, the ResizeObserver read the grown host and wrote the
+           same wide canvas again. The canvas could never shrink back after the
+           sidebar reopened. */
+        grid-template-columns: minmax(0, 1fr);
+        /* The renderer writes the canvas size as inline px from a
+           ResizeObserver, so between the sidebar collapsing and that callback
+           running the canvas is wider than this pane. Unclipped it drew over
+           the vocabulary list and, worse, swallowed the wheel events meant for
+           it -- the list simply stopped scrolling after a hide/show. A pane
+           clips its own contents. */
+        overflow: hidden;
+        background: linear-gradient(180deg, var(--stage-top), var(--stage-bot));
+      }
+      #canvasHost { min-width: 0; min-height: 0; overflow: hidden; position: relative; min-height: 0; }
+      #canvasHost canvas { display: block; width: 100%; height: 100%; }
+
+      .sign-caption {
+        position: absolute; left: 50%; top: 18px; transform: translateX(-50%);
+        display: flex; flex-direction: column; align-items: center; gap: 3px;
+        padding: 9px 18px; border-radius: 999px; pointer-events: none;
+        /* Nearly opaque, and blurred behind: on a short stage the avatar's
+           head sits directly behind this, and a lighter wash left the two
+           legible only as a muddle. */
+        background: color-mix(in srgb, var(--panel) 96%, transparent);
+        backdrop-filter: blur(8px);
+        border: 1px solid var(--line); box-shadow: var(--shadow);
+        opacity: 0; transition: opacity .2s; max-width: min(92%, 520px);
+      }
+      .sign-caption.show { opacity: 1; }
+      .sign-caption .w { font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
+      .sign-caption .g {
+        font: 500 10px/1 "JetBrains Mono", ui-monospace, monospace;
+        letter-spacing: .14em; color: var(--ink-faint);
+      }
+
+      .hint {
+        position: absolute; inset: auto 0 0 0; display: grid; place-items: center;
+        padding: 0 20px 18px; text-align: center;
+        font-size: 13px; pointer-events: none; transition: opacity .25s;
+      }
+      /* The hint sits over the avatar, and on a short phone-height stage it
+         lands squarely on the torso. A chip keeps it legible there without
+         needing a second layout for small screens. */
+      .hint span {
+        display: inline-block; padding: 5px 12px; border-radius: 999px;
+        background: var(--stage-scrim); color: var(--ink-soft);
+        backdrop-filter: blur(6px);
+      }
+
+      /* ------------------------------------------------------------- controls */
+      .dock {
+        border-top: 1px solid var(--line); background: var(--panel);
+        padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+        display: grid; gap: 10px;
+      }
+      .ask { display: flex; gap: 8px; }
+      .ask input {
+        flex: 1; min-width: 0; padding: 11px 14px; border-radius: 11px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      }
+      .ask input::placeholder { color: var(--ink-faint); }
+      .ask input:focus { border-color: var(--primary); outline: none;
+        box-shadow: 0 0 0 3px var(--primary-wash); }
+      .go {
+        border: 0; background: var(--primary); color: #fff; font-weight: 600;
+        border-radius: 11px; padding: 11px 20px; cursor: pointer; white-space: nowrap;
+        transition: background .15s;
+      }
+      .go:hover:not(:disabled) { background: var(--primary-sv); }
+      .go:disabled { opacity: .5; cursor: default; }
+
+      .transport { display: flex; align-items: center; gap: 10px; }
+      .icon {
+        width: 38px; height: 38px; display: grid; place-items: center; flex: none;
+        border: 1px solid var(--line); background: transparent; color: var(--ink-soft);
+        border-radius: 10px; cursor: pointer; transition: background .15s, color .15s;
+      }
+      .icon:hover:not(:disabled) { background: var(--primary-wash); color: var(--primary); }
+      .icon:disabled { opacity: .4; cursor: default; }
+      .icon svg { width: 17px; height: 17px; fill: currentColor; }
+
+      .track {
+        flex: 1; height: 6px; border-radius: 999px; background: var(--line);
+        position: relative; overflow: hidden;
+      }
+      .track i { position: absolute; inset: 0 100% 0 0; background: var(--primary); transition: right .08s linear; }
+
+      .rate {
+        display: flex; gap: 2px; padding: 3px; background: var(--surface);
+        border: 1px solid var(--line); border-radius: 10px; flex: none;
+      }
+      .rate button {
+        border: 0; background: transparent; color: var(--ink-faint); cursor: pointer;
+        padding: 5px 9px; border-radius: 7px; font-size: 12px; font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+      .rate button[aria-pressed="true"] { background: var(--primary); color: #fff; }
+
+      .queue { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: thin; }
+      .queue:empty { display: none; }
+      .queue button {
+        flex: none; border: 1px solid var(--line); background: var(--surface);
+        color: var(--ink-soft); border-radius: 999px; padding: 5px 12px; cursor: pointer;
+        font: 500 12px/1.4 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .04em;
+      }
+      .queue button[aria-current="true"] {
+        background: var(--accent-wash); border-color: var(--accent); color: var(--accent);
+      }
+      .queue button.done { opacity: .5; }
+
+      .note { font-size: 12.5px; color: var(--ink-faint); min-height: 17px; }
+      .note.warn { color: var(--accent); }
+
+      /* ----------------------------------------------------------- vocabulary */
+      aside {
+        grid-area: side; min-height: 0; display: grid; grid-template-rows: auto minmax(0,1fr);
+        border-left: 1px solid var(--line); background: var(--panel);
+      }
+      @media (max-width: 900px) { aside { border-left: 0; border-top: 1px solid var(--line); } }
+      .vhead { padding: 14px 16px 10px; display: grid; gap: 9px; }
+      .vhead .row { display: flex; align-items: center; gap: 8px; }
+      .vhead h2 {
+        margin: 0; font-size: 11px; font-weight: 700; letter-spacing: .12em;
+        text-transform: uppercase; color: var(--ink-faint);
+      }
+      .vhead .n {
+        margin-left: auto;
+        font: 500 10px/1 "JetBrains Mono", ui-monospace, monospace;
+        color: var(--ink-faint);
+      }
+      /* Count of entries in a group, so a collapsed section still says how much
+         is inside it. */
+      .group > h3 .n {
+        float: right; font-weight: 500; letter-spacing: .04em; opacity: .75;
+      }
+      /* Hidden on narrow layouts, where the aside stacks under the stage and
+         collapsing it would only move the scroll around. */
+      @media (max-width: 900px) { #side-toggle { display: none; } }
+      .vhead input {
+        width: 100%; padding: 9px 12px; border-radius: 10px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 14px;
+      }
+      .vhead input:focus { border-color: var(--primary); outline: none; }
+      .vlist { overflow-y: auto; padding: 0 12px 20px; }
+      .group { margin-bottom: 10px; }
+      /* Sticky, so the heading stays legible while its own section scrolls.
+         Matched to the list background or rows show through underneath. */
+      .group > h3 {
+        position: sticky; top: 0; z-index: 1;
+        margin: 0 0 4px; padding: 8px 4px 6px;
+        font-size: 10.5px; font-weight: 700; letter-spacing: .11em;
+        text-transform: uppercase; color: var(--ink-faint);
+        background: var(--panel);
+      }
+      .cards { display: grid; gap: 2px; }
+      /* 29 single words in one column is a long scroll for very short labels.
+         Two columns halve it and still leave room for the longest of them. */
+      .group.words .cards { grid-template-columns: 1fr 1fr; column-gap: 4px; }
+      .group.words .card .s { display: none; }
+      /* A ROW, not a card. The bordered-box treatment cost ~18px of padding and
+         border per entry; over 25 entries that was a screen and a half of
+         scrolling to read a list of short words. Hover and selection still read
+         clearly without a resting border. */
+      .card {
+        display: flex; align-items: baseline; gap: 8px;
+        text-align: left; width: 100%;
+        border: 1px solid transparent; background: transparent; color: var(--ink);
+        border-radius: 8px; padding: 6px 10px; cursor: pointer;
+        transition: border-color .15s, background .15s, transform .08s;
+      }
+      .card:hover { border-color: var(--primary); background: var(--primary-wash); }
+      .card:active { transform: scale(.985); }
+      .card[aria-current="true"] { border-color: var(--accent); background: var(--accent-wash); }
+      .card .t {
+        font-size: 13.5px; font-weight: 500; letter-spacing: -.01em;
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      }
+      .card[aria-current="true"] .t { font-weight: 650; }
+      /* Pushed to the right so the titles stay on one scan line. */
+      .card .s {
+        margin-left: auto; flex: none;
+        font: 500 9.5px/1.4 "JetBrains Mono", ui-monospace, monospace;
+        letter-spacing: .07em; color: var(--ink-faint);
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      }
+      .empty { padding: 20px 6px; color: var(--ink-faint); font-size: 13px; text-align: center; }
+
+
+      /* ------------------------------------------------------------- switcher */
+      .seg-switch {
+        display: flex; gap: 2px; padding: 3px; border-radius: 11px;
+        background: var(--primary-wash); border: 1px solid var(--line);
+      }
+      .seg-switch button {
+        border: 0; background: transparent; color: var(--ink-soft); cursor: pointer;
+        font: 600 13px/1 inherit; padding: 7px 14px; border-radius: 8px;
+        transition: background .15s, color .15s;
+      }
+      .seg-switch button[aria-selected="true"] {
+        background: var(--panel); color: var(--primary); box-shadow: var(--shadow);
+      }
+
+      /* -------------------------------------------------------------- lecture */
+      .lecture {
+        /* The drop overlay covers the whole view - a file may be dropped
+           anywhere in it, not only on the video pane. */
+        position: relative;
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr) auto auto minmax(132px, 30dvh);
+      }
+
+      .srcbar {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 9px;
+        padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--panel);
+      }
+      .srcbar input[type="url"] {
+        flex: 1 1 220px; min-width: 0; max-width: 380px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 9px; padding: 8px 12px; font: inherit; font-size: 13px;
+      }
+      .srcbar input[type="url"]:focus-visible {
+        outline: 2px solid var(--primary); outline-offset: -1px; background: var(--panel);
+      }
+      #status { font-size: 12.5px; color: var(--accent); min-height: 16px; margin-left: auto; }
+      .btn {
+        border: 1px solid var(--line); background: var(--panel); color: var(--ink-soft);
+        border-radius: 9px; padding: 8px 13px; cursor: pointer;
+        font: 500 13px/1 inherit; transition: background .15s, color .15s, border-color .15s;
+      }
+      .btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+      .btn:disabled { opacity: .45; cursor: default; }
+      .btn.primary {
+        background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600;
+      }
+      .btn.primary:hover:not(:disabled) { background: var(--primary-sv); color: #fff; }
+
+      /* The lecturer and the signing of what they said, side by side, because
+         the whole point of this view is comparing the two. */
+      /* position:relative so the empty state and drop overlay, which are
+         absolutely placed, cover the two panes and nothing else. */
+      .panes { position: relative; display: grid; grid-template-columns: 1fr 1fr; min-height: 0; }
+      @media (max-width: 900px) { .panes { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; } }
+      .pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+      .pane + .pane { border-left: 1px solid var(--line); }
+      @media (max-width: 900px) { .pane + .pane { border-left: 0; border-top: 1px solid var(--line); } }
+      .pane > video { width: 100%; height: 100%; object-fit: contain; background: #0c0d14; display: block; }
+      #avatar { position: absolute; inset: 0; background: linear-gradient(180deg, var(--stage-top), var(--stage-bot)); }
+      #avatar canvas { display: block; width: 100%; height: 100%; }
+      .pane-label {
+        position: absolute; top: 9px; left: 12px; z-index: 5; pointer-events: none;
+        font: 600 10px/1 "JetBrains Mono", ui-monospace, monospace;
+        letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faint);
+      }
+      .pane.video .pane-label { color: rgba(255, 255, 255, .72); }
+
+      /* lecture/main.ts owns this: it sets data-state on the wrapper and fills
+         #caption and #gloss. Shaped like the Signs view's caption so the two
+         views read as one product. */
+      .caption {
+        position: absolute; top: 12px; left: 0; right: 0; z-index: 6;
+        display: flex; justify-content: center; padding: 0 14px;
+        opacity: 0; transition: opacity .25s; pointer-events: none;
+      }
+      .caption[data-state="active"] { opacity: 1; }
+      .caption > div {
+        max-width: 100%; padding: 9px 18px; border-radius: 999px; text-align: center;
+        background: color-mix(in srgb, var(--panel) 96%, transparent);
+        backdrop-filter: blur(8px);
+        border: 1px solid var(--line); box-shadow: var(--shadow);
+      }
+      #caption { font-size: 16px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2; }
+      #gloss {
+        font: 500 10px/1.5 "JetBrains Mono", ui-monospace, monospace;
+        letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faint);
+      }
+
+      #waiting {
+        position: absolute; inset: auto 0 46px 0; z-index: 7;
+        display: flex; justify-content: center; pointer-events: none;
+      }
+      #waiting span {
+        padding: 6px 14px; border-radius: 999px; backdrop-filter: blur(6px);
+        background: color-mix(in srgb, var(--ink) 78%, transparent); color: #fff;
+        font: 600 10.5px/1 "JetBrains Mono", ui-monospace, monospace;
+        letter-spacing: .1em; text-transform: uppercase;
+      }
+      #reset-view {
+        position: absolute; right: 10px; bottom: 10px; z-index: 7;
+        border: 1px solid var(--line); background: color-mix(in srgb, var(--panel) 88%, transparent);
+        color: var(--ink-soft); border-radius: 999px; padding: 6px 12px; cursor: pointer;
+        font: 500 11px/1 inherit; backdrop-filter: blur(6px);
+      }
+
+      /* ------------------------------------------------------------ transcript
+         Every segment is listed, including the ones with no sign. That gap is
+         the honest state of the vocabulary and is not something to hide. */
+      .tbar {
+        display: flex; align-items: center; gap: 10px;
+        padding: 8px 16px; border-top: 1px solid var(--line); background: var(--panel);
+        font-size: 11px; font-weight: 600; letter-spacing: .12em;
+        text-transform: uppercase; color: var(--ink-faint);
+      }
+      #transcript { overflow: auto; min-height: 0; background: var(--surface); padding: 4px 0; }
+      #transcript > p { margin: 0; padding: 14px 16px; font-size: 13px; color: var(--ink-faint); }
+      .seg {
+        display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: 12px;
+        align-items: baseline; padding: 7px 16px; cursor: pointer;
+        border-left: 3px solid transparent; font-size: 13.5px;
+      }
+      .seg:hover { background: var(--primary-wash); }
+      .seg[data-active="true"] { background: var(--accent-wash); border-left-color: var(--accent); }
+      .seg__time {
+        font: 500 11.5px/1.4 "JetBrains Mono", ui-monospace, monospace; color: var(--ink-faint);
+      }
+      .seg__text { min-width: 0; }
+      .seg__signs {
+        font: 500 10.5px/1.4 "JetBrains Mono", ui-monospace, monospace;
+        letter-spacing: .08em; white-space: nowrap;
+      }
+      .seg__signs b { color: var(--accent); font-weight: 600; }
+      .seg__signs i { color: var(--ink-faint); font-style: normal; opacity: .6; }
+      /*
+       * Only lines that carry content signs get the confident colour.
+       *
+       * A line matched on pronouns alone used to look identical to a greeting
+       * the avatar signs in full - same amber gloss, same weight - and 68% of
+       * real lecture lines are that case (docs/COVERAGE.md). Muting them is
+       * the interface declining to claim more than the system delivers.
+       */
+      .seg[data-cov="pronoun"] .seg__signs b { color: var(--ink-faint); font-weight: 500; }
+      .seg[data-cov="pronoun"] .seg__signs::after {
+        content: " pronoun only"; color: var(--ink-faint); opacity: .55;
+      }
+      .seg[data-cov="substantial"] .seg__signs b { color: var(--accent); }
+
+      /* ------------------------------------------------------------- run panel */
+      .runwrap { position: relative; }
+      #details-panel {
+        position: absolute; top: calc(100% + 8px); right: 0; z-index: 40;
+        width: min(330px, calc(100vw - 32px)); max-height: min(70dvh, 520px);
+        overflow: auto; padding: 14px; font-size: 13px;
+        border: 1px solid var(--line); border-radius: 13px; background: var(--panel);
+        box-shadow: 0 18px 44px -14px rgba(16, 16, 32, .3);
+      }
+      #details-panel h2 {
+        margin: 0 0 9px; font-size: 10px; font-weight: 600; letter-spacing: .14em;
+        text-transform: uppercase; color: var(--ink-faint);
+      }
+      #details-panel dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; }
+      #details-panel dt { color: var(--ink-faint); }
+      #details-panel dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+      #lecturer { display: none; width: 100%; margin-top: 11px; border-radius: 9px; border: 1px solid var(--line); }
+      .source-panel {
+        display: none; margin-top: 11px; padding: 9px 11px; font-size: 12px; line-height: 1.45;
+        border: 1px solid var(--line); border-radius: 9px; background: var(--surface);
+      }
+      .source-panel a { color: var(--primary); }
+      .source-panel .lic { font-weight: 600; }
+      #m-note { margin: 9px 0 0; font-size: 12.5px; color: var(--ink-faint); }
+      #m-note:empty { margin: 0; }
+
+
+      /* ----------------------------------------------------------- app shell
+         The pieces below turn the lecture view from a form with a video next
+         to it into something that behaves like an application: somewhere to
+         drop a file, a transcript you can search, and controls for the one
+         thing this tool is actually for - comparing speech against signing. */
+
+      /* The stage shows this until a transcript exists. The panes stay mounted
+         underneath, because lecture/main.ts holds references into them. */
+      .empty-state {
+        position: absolute; inset: 0; z-index: 8; display: grid;
+        align-content: center; justify-items: center; gap: 14px;
+        padding: 24px; text-align: center; overflow: auto;
+        background: var(--surface);
+      }
+      .lecture.has-transcript .empty-state { display: none; }
+      .empty-state h2 { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -.01em; }
+      .empty-state p { margin: 0; max-width: 42ch; font-size: 13.5px; line-height: 1.55; color: var(--ink-faint); }
+      .empty-state .dropicon {
+        width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center;
+        border: 1.5px dashed var(--line); color: var(--ink-faint);
+      }
+      .empty-state .dropicon svg { width: 22px; height: 22px; fill: currentColor; }
+      .empty-state .row { display: flex; flex-wrap: wrap; gap: 9px; justify-content: center; }
+
+      /* Shown only while a file is actually over the window. */
+      .dropzone {
+        position: absolute; inset: 10px; z-index: 30; display: none;
+        place-items: center; border: 2px dashed var(--primary); border-radius: 16px;
+        background: color-mix(in srgb, var(--primary-wash) 92%, transparent);
+        font-size: 15px; font-weight: 600; color: var(--primary);
+      }
+      .lecture.dragging .dropzone { display: grid; }
+
+      /* ------------------------------------------------------- transcript bar */
+      .tbar {
+        display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
+        padding: 7px 16px; border-top: 1px solid var(--line); background: var(--panel);
+      }
+      .tbar h2 {
+        margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .12em;
+        text-transform: uppercase; color: var(--ink-faint);
+      }
+      /* The share of a lecture this vocabulary can sign is the single most
+         honest number here, so it sits in the open rather than in a popover. */
+      .cov-chip {
+        font: 500 11px/1 "JetBrains Mono", ui-monospace, monospace;
+        padding: 5px 9px; border-radius: 999px; letter-spacing: .04em;
+        background: var(--accent-wash); color: var(--accent);
+      }
+      .cov-chip[hidden] { display: none !important; }
+      .tbar .spacer { margin-left: auto; }
+      #tfind {
+        width: min(190px, 40vw); border: 1px solid var(--line); background: var(--surface);
+        color: var(--ink); border-radius: 8px; padding: 6px 10px; font: inherit; font-size: 12.5px;
+      }
+      #tfind:focus-visible { outline: 2px solid var(--primary); outline-offset: -1px; }
+      .toggle {
+        display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+        font-size: 12.5px; color: var(--ink-soft); user-select: none;
+      }
+      .toggle input { accent-color: var(--primary); }
+      .seg[hidden] { display: none !important; }
+      .tcount {
+        font: 500 11px/1 "JetBrains Mono", ui-monospace, monospace; color: var(--ink-faint);
+      }
+
+      /* ------------------------------------------------------ video controls */
+      .vbar {
+        display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+        padding: 7px 16px; border-top: 1px solid var(--line); background: var(--panel);
+      }
+      .vbar .lbl {
+        font-size: 11px; font-weight: 600; letter-spacing: .1em;
+        text-transform: uppercase; color: var(--ink-faint);
+      }
+      .rate-group { display: flex; gap: 2px; padding: 2px; border-radius: 9px; background: var(--surface); border: 1px solid var(--line); }
+      .rate-group button {
+        border: 0; background: transparent; color: var(--ink-soft); cursor: pointer;
+        border-radius: 7px; padding: 5px 9px;
+        font: 500 11px/1 "JetBrains Mono", ui-monospace, monospace;
+      }
+      .rate-group button[aria-pressed="true"] { background: var(--primary); color: #fff; }
+      .vbar .hintkeys {
+        margin-left: auto; font-size: 11.5px; color: var(--ink-faint);
+      }
+      .vbar kbd {
+        font: 500 10.5px/1 "JetBrains Mono", ui-monospace, monospace;
+        border: 1px solid var(--line); border-radius: 5px; padding: 3px 5px;
+        background: var(--surface); color: var(--ink-soft);
+      }
+
+
+      /* --------------------------------------------------------- small screens
+         The transcript row is what overflows: a fixed clock column plus a
+         non-wrapping gloss column cannot both hold their width at 375px. On a
+         phone the gloss moves under the text and the clock narrows, which
+         costs a line per row and nothing else. */
+      @media (max-width: 560px) {
+        .seg {
+          grid-template-columns: 58px minmax(0, 1fr);
+          gap: 4px 10px;
+          padding: 9px 14px;
+        }
+        .seg__signs {
+          grid-column: 2; white-space: normal; overflow-wrap: anywhere;
+        }
+        .seg__time { font-size: 10.5px; }
+        /* Shortcuts need a keyboard; on a touch device the row is only noise. */
+        .vbar .hintkeys { display: none; }
+        .vbar, .tbar { padding-inline: 14px; }
+        #tfind { width: 100%; }
+        .tbar .spacer { display: none; }
+        .brand b { white-space: nowrap; }
+        .srcbar { padding-inline: 14px; }
+        /* Brand and theme hold the first row; the view switcher drops to its
+           own full-width row rather than squeezing all three into 375px. */
+        header { flex-wrap: wrap; gap: 10px; padding-inline: 14px; }
+        /* Stacked, the two panes and the two control bars left the stage at
+           127px - shorter than the empty state that sits over it. Giving the
+           stage a floor and letting the transcript take what is left fixes
+           both the spill and a signing pane too short to see a sign in. */
+        .lecture { grid-template-rows: auto minmax(300px, 52dvh) auto auto minmax(0, 1fr); }
+        .empty-state { padding: 16px; gap: 10px; }
+        .empty-state h2 { font-size: 17px; }
+        .seg-switch button:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+        .seg-switch { order: 3; width: 100%; }
+        .seg-switch button { flex: 1; }
+        .srcbar input[type="url"] { flex-basis: 100%; max-width: none; }
+        #status { margin-left: 0; }
+      }
+
+      /* ---------------------------------------------------------------- misc */
+      .boot {
+        position: fixed; inset: 0; display: grid; place-items: center; gap: 10px;
+        background: var(--surface); z-index: 40; transition: opacity .3s;
+      }
+      .boot.gone { opacity: 0; pointer-events: none; }
+      .spin {
+        width: 26px; height: 26px; border-radius: 50%;
+        border: 2.5px solid var(--line); border-top-color: var(--primary);
+        animation: spin .8s linear infinite;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      .boot p { margin: 0; color: var(--ink-faint); font-size: 13px; }
+      .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <div class="brand">
+          <b>ISL Studio</b>
+          <span id="count">— signs</span>
+        </div>
+        <div class="seg-switch" role="tablist" aria-label="View">
+          <button id="tabSigns" type="button" role="tab" aria-selected="true"
+                  aria-controls="viewSigns">Signs</button>
+          <button id="tabLecture" type="button" role="tab" aria-selected="false"
+                  aria-controls="viewLecture">Lecture</button>
+        </div>
+        <button class="ghost" id="side-toggle" type="button" aria-expanded="true"
+                aria-controls="vocab" title="Show or hide the vocabulary list">Hide list</button>
+        <button class="ghost" id="themeBtn" type="button" aria-label="Switch colour theme">Theme</button>
+      </header>
+
+      <div class="views">
+
+      <section class="view signs" id="viewSigns" role="tabpanel"
+               aria-labelledby="tabSigns">
+        <div class="stage">
+        <div id="canvasHost">
+          <div class="sign-caption" id="signCaption">
+            <div class="w" id="capWord"></div>
+            <div class="g" id="capGloss"></div>
+          </div>
+          <div class="hint" id="hint"><span>Pick a sign, or type a phrase. Space plays, R replays.</span></div>
+        </div>
+
+        <div class="dock">
+          <form class="ask" id="askForm">
+            <input id="text" type="text" autocomplete="off" spellcheck="false"
+                   placeholder="Type a phrase — e.g. “good morning, how are you”"
+                   aria-label="Phrase to sign" />
+            <button class="go" id="goBtn" type="submit">Sign</button>
+          </form>
+
+          <div class="transport">
+            <button class="icon" id="playBtn" type="button" aria-label="Play or pause" disabled>
+              <svg id="playIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <button class="icon" id="replayBtn" type="button" aria-label="Replay" disabled>
+              <svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>
+            </button>
+            <div class="track" aria-hidden="true"><i id="bar"></i></div>
+            <div class="rate" id="rate" role="group" aria-label="Playback speed"></div>
+          </div>
+
+          <div class="queue" id="queue" aria-label="Sign sequence"></div>
+          <div class="note" id="note" role="status" aria-live="polite"></div>
+        </div>
+        </div>
+
+      <aside id="vocab">
+        <div class="vhead">
+          <div class="row">
+            <h2>Vocabulary</h2>
+            <span class="n" id="vcount"></span>
+          </div>
+          <input id="filter" type="search" placeholder="Filter signs…" aria-label="Filter vocabulary" />
+        </div>
+        <div class="vlist" id="vlist"></div>
+      </aside>
+      </section>
+
+      <!--
+        The LECTURE view.
+
+        Every id below is a contract with frontend/lecture/main.ts, which
+        resolves all of them once at module load and holds the references in
+        closures. They must exist before that module is imported and must stay
+        mounted for the life of the page - which is why the two views are
+        hidden with the `hidden` attribute rather than torn down and rebuilt.
+
+        Reusing that module unchanged is deliberate. Its scheduling - holding
+        the video when the signer falls behind, standing down when the viewer
+        overrules the hold, abandoning the backlog on a seek - was earned
+        against real lectures, and a rewrite in this file would have thrown it
+        away for nothing but a change of stylesheet.
+      -->
+      <section class="view lecture" id="viewLecture" role="tabpanel"
+               aria-labelledby="tabLecture" hidden>
+        <div class="srcbar">
+          <input id="url" type="url" spellcheck="false"
+                 placeholder="Paste a video URL…" aria-label="Video URL" />
+          <button class="btn" id="fetch" type="button">Fetch</button>
+          <button class="btn" id="choose" type="button">Choose video…</button>
+          <input id="file" type="file" accept="video/*" hidden />
+          <button class="btn primary" id="transcribe" type="button" disabled>Transcribe</button>
+          <span id="status" role="status" aria-live="polite"></span>
+          <div class="runwrap">
+            <button class="btn" id="detailsBtn" type="button"
+                    aria-expanded="false" aria-controls="details-panel">Details</button>
+            <!-- Always mounted, hidden by attribute: main.ts writes into these. -->
+            <div id="details-panel" role="region" aria-label="Run details" hidden>
+              <h2>Run</h2>
+              <dl>
+                <dt>file</dt><dd id="m-file">–</dd>
+                <dt>language</dt><dd id="m-lang">–</dd>
+                <dt>duration</dt><dd id="m-dur">–</dd>
+                <dt>segments</dt><dd id="m-segs">–</dd>
+                <dt>signable</dt><dd id="m-cov">–</dd>
+                <dt>model</dt><dd id="m-model">–</dd>
+              </dl>
+              <img id="lecturer" alt="Still of the lecturer detected in the video" />
+              <!-- Licence of a fetched video. Shown because this pipeline
+                   reuses a person's likeness, so the terms it arrived under
+                   are worth reading. -->
+              <div id="source" class="source-panel"></div>
+              <p id="m-note"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="dropzone">Drop the lecture to transcribe it</div>
+
+        <div class="panes">
+          <div class="pane video">
+            <span class="pane-label">Lecturer</span>
+            <video id="video" controls playsinline></video>
+            <!-- Shown while main.ts is holding the video for the signer.
+                 Without it a deliberate pause looks like a stall, and what a
+                 viewer does about a stall is start clicking. -->
+            <div id="waiting" hidden><span>Waiting for the signer</span></div>
+          </div>
+          <div class="pane">
+            <span class="pane-label">Signing</span>
+            <div id="avatar"></div>
+            <div class="caption">
+              <div>
+                <div id="caption"></div>
+                <div id="gloss"></div>
+              </div>
+            </div>
+            <button id="reset-view" type="button" hidden>Reset view</button>
+          </div>
+
+          <div class="empty-state" id="emptyState">
+            <span class="dropicon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-5H3v5a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3v-5zM11 4v8.2l-2.6-2.6L7 11l5 5 5-5-1.4-1.4-2.6 2.6V4z"/></svg>
+            </span>
+            <h2>Sign along with a lecture</h2>
+            <p>Drop a video file anywhere here, or choose one above. It is
+               transcribed on this machine, and the avatar signs each phrase as
+               the lecturer reaches it.</p>
+            <div class="row">
+              <button class="btn primary" id="emptyChoose" type="button">Choose a video…</button>
+            </div>
+            <p id="emptyNote"></p>
+          </div>
+        </div>
+
+        <div class="vbar">
+          <span class="lbl">Speed</span>
+          <div class="rate-group" id="vrate" role="group" aria-label="Video playback speed"></div>
+          <button class="btn" id="nextSignable" type="button">Next content phrase</button>
+          <span class="hintkeys"><kbd>Space</kbd> play · <kbd>J</kbd> / <kbd>K</kbd> phrase · <kbd>S</kbd> content only</span>
+        </div>
+
+        <div class="tbar">
+          <h2>Transcript</h2>
+          <span class="cov-chip" id="covChip" hidden></span>
+          <span class="spacer"></span>
+          <label class="toggle" title="Hide lines with no signs and lines matched only by pronouns"><input type="checkbox" id="onlySigned" /> Content only</label>
+          <input id="tfind" type="search" placeholder="Find in transcript…"
+                 aria-label="Find in transcript" />
+          <span class="tcount" id="tcount"></span>
+        </div>
+        <div id="transcript"></div>
+      </section>
+      </div>
+    </div>
+
+    <div class="boot" id="boot">
+      <div class="spin"></div>
+      <p>Loading the avatar…</p>
+    </div>
+    <p class="sr" id="live" aria-live="polite"></p>
+
+    <script type="module" src="/learn/main.ts"></script>
+  </body>
+</html>

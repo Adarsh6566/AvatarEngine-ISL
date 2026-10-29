@@ -4,6 +4,56 @@ Every file modification in this repository is recorded here. See `AGENTS.md` §5
 
 ---
 
+## 2026-10-30 (sidebar) - scroll bug fixed at the root; all 29 words listed
+
+### The scroll bug was mine, and it was the canvas
+After a hide/show of the vocabulary list the list stopped scrolling. Traced,
+not guessed: `document.elementFromPoint` over the middle of the list returned
+**CANVAS**, not the list. The stage canvas was **1410px wide against a 1070px
+stage** - overlapping the sidebar by exactly its 340px width and swallowing the
+wheel events meant for it.
+
+Root cause is a sizing feedback loop, introduced when I added the collapse:
+`.stage`'s grid column defaulted to max-content and `#canvasHost` to
+`min-width: auto`, so the host grew to fit whatever canvas the renderer wrote,
+the ResizeObserver then read the grown host, and wrote the same wide canvas
+again. Once the sidebar reopened the canvas could never shrink back.
+
+Three changes, in `frontend/learn.html`:
+- `.stage` gets `grid-template-columns: minmax(0, 1fr)` and `min-width: 0`, so
+  the column is pinned to the pane rather than to its content;
+- `#canvasHost` gets `min-width: 0; min-height: 0`, so it may be narrower than
+  the canvas it holds;
+- `.stage` gets `overflow: hidden` as a belt-and-braces clip - a pane should
+  clip its own contents, whatever the renderer writes.
+
+Verified after four hide/show cycles: stage 1070, host 1070, canvas 1070,
+**overlap 0**, and real mouse scrolling works in both directions.
+
+Also replaced the collapse mechanism itself. It animated `grid-template-columns`
+to a zero-width track and clipped the aside with `overflow: hidden`; a scroll
+container laid out at zero width does not reliably come back. Now a plain
+`display: none`, which has no such state and still keeps the filter's value
+because the node stays in the DOM.
+
+### All 29 ingested words now browse
+Previously they were reachable only by typing, on the reasoning that a bulk word
+list buries the phrases. Asked for directly, so they are listed: `drawVocab`
+draws from the whole library, the Words group lays out in **two columns**
+(29 short labels in one column is a needless scroll) and drops the redundant
+gloss line. The "+N single words - type one" footer is gone, since they are on
+screen. The `tier` field still does real work - it decides the group and the
+column layout - it just no longer hides anything.
+
+54 entries, 1610px over 675px of pane. Verified: clicking **Teacher** in the
+Words group fills the input and plays TEACHER to completion.
+
+### Status
+`tsc --noEmit` 0; build succeeds; **56 tests, 54 pass, 2 fail** (the two known
+clearance failures, neither weakened); **18 Python tests, all pass**.
+
+---
+
 ## 2026-10-30 (bulk ingest) - 26 signs shipped as-is, on an explicit call
 
 Shipped on a direct decision to take the motion as it is, with rollback as the
