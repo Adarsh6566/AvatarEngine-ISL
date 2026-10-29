@@ -14,7 +14,35 @@ export interface SignEntry {
   readonly path: string;
   /** Written forms that select this sign. Phrases may contain spaces. */
   readonly words: readonly string[];
+  /**
+   * How the sign earns its place in the browsable vocabulary.
+   *
+   * 'phrase' is the default and is what the sidebar lists: signs a person
+   * would go looking for, which in practice are the multi-word ones plus the
+   * curated single signs the pipeline was built on.
+   *
+   * 'word' is a PASSIVE entry. It performs exactly like any other sign -- the
+   * matcher, the LLM translator and the lecture batcher all see it, because
+   * they read SIGN_LIBRARY whole -- but it does not get a card. A vocabulary
+   * grows by bulk ingestion of isolated words, and listing every one of them
+   * turns the sidebar into a dictionary nobody scrolls; the browse surface is
+   * for phrases, and words are found by typing them.
+   */
+  readonly tier?: 'phrase' | 'word';
+  /**
+   * Display name, when the written form is not presentable.
+   *
+   * `words` is pre-normalised for MATCHING -- apostrophes and punctuation are
+   * stripped, because `matchSigns` strips them from the user's text too. Title-
+   * casing that gives "I M Hungry" and "Today S Lecture", which is fine as a
+   * lookup key and wrong on a button. This is the human-facing spelling; UI
+   * falls back to title-casing `words[0]` when it is absent.
+   */
+  readonly label?: string;
 }
+
+/** Passive entries: in the vocabulary, out of the browse list. See `tier`. */
+export const isPassive = (entry: SignEntry): boolean => entry.tier === 'word';
 
 /**
  * Singular and plural pronouns are separate signs, because ISL marks number on
@@ -35,7 +63,7 @@ export const SIGN_LIBRARY: readonly SignEntry[] = [
   { gloss: 'GOOD_AFTERNOON', path: '/skeleton/good_afternoon.json', words: ['good afternoon', 'afternoon'] },
   { gloss: 'GOOD_EVENING',   path: '/skeleton/good_evening.json',   words: ['good evening', 'evening'] },
   { gloss: 'GOOD_NIGHT',     path: '/skeleton/good_night.json',     words: ['good night', 'night', 'goodnight'] },
-  { gloss: 'HOW_ARE_YOU',    path: '/skeleton/how_are_you.json',    words: ['how are you', 'how are u', 'howdy'] },
+  { gloss: 'HOW_ARE_YOU',    path: '/skeleton/how_are_you.json',    words: ['how are you', 'how are u', 'howdy'], label: 'How Are You?' },
   { gloss: 'THANK_YOU',      path: '/skeleton/thank_you.json',      words: ['thank you', 'thanks', 'thankyou', 'thank u'] },
   { gloss: 'PLEASED',        path: '/skeleton/pleased.json',        words: ['pleased', 'nice to meet you', 'glad'] },
   { gloss: 'I',              path: '/skeleton/i.json',              words: ['i', 'me', 'my', 'mine', 'myself'] },
@@ -44,8 +72,111 @@ export const SIGN_LIBRARY: readonly SignEntry[] = [
   { gloss: 'SHE',            path: '/skeleton/she.json',            words: ['she', 'her', 'hers'] },
   { gloss: 'IT',             path: '/skeleton/it.json',             words: ['it', 'its'] },
   { gloss: 'WE',             path: '/skeleton/we.json',             words: ['we', 'us', 'our', 'ours'] },
-  { gloss: 'YOU_PLURAL',     path: '/skeleton/you_plural.json',     words: ['you all', 'all of you', 'you people', 'y all', 'yall'] },
+  { gloss: 'YOU_PLURAL',     path: '/skeleton/you_plural.json',     words: ['you all', 'all of you', 'you people', 'y all', 'yall'], label: 'You (plural)' },
   { gloss: 'THEY',           path: '/skeleton/they.json',           words: ['they', 'them', 'their', 'theirs'] },
+
+  // October 2026 recordings. A SENTENCE rather than a single sign, so the
+  // phrase has to beat its own parts in the longest-match scan -- 'i help you'
+  // is four words and LONGEST already allows that, so it wins over I and YOU
+  // signed separately, which is the intended reading.
+  { gloss: 'I_HELP_YOU',     path: '/skeleton/i_help_you.json',           words: ['i help you'], label: 'I Help You' },
+
+  // The rest of the October set. Sentences again, and all one-handed or
+  // two-handed phrases rather than single signs -- no single-word alias is
+  // given for a whole sentence, because typing 'sorry' should not perform
+  // 'I AM SORRY'. 'hungry' is the one exception: the phrase is the sign.
+  { gloss: 'DOUBT_IS_CLEAR', path: '/skeleton/doubt_is_clear.json', words: ['doubt is clear', 'the doubt is clear', 'doubt cleared'], label: 'The Doubt Is Clear' },
+  { gloss: 'IM_HUNGRY', path: '/skeleton/i_m_hungry.json', words: ['i m hungry', 'i am hungry', 'im hungry', 'hungry'], label: "I'm Hungry" },
+  { gloss: 'PLEASE_COME_TO_TATA_MOTORS', path: '/skeleton/please_come_to_tata_motors.json', words: ['please come to tata motors', 'come to tata motors'], label: 'Please Come to Tata Motors' },
+  { gloss: 'TODAYS_LECTURE', path: '/skeleton/today_s_lecture.json', words: ['today s lecture', 'todays lecture', 'today lecture'], label: "Today's Lecture" },
+  { gloss: 'YOU_DID_A_MISTAKE', path: '/skeleton/you_did_a_mistake.json', words: ['you did a mistake', 'you made a mistake'], label: 'You Made a Mistake' },
+
+  // The two one-handed signs recovered once the hand screen stopped judging a
+  // take on the hand resting at the signer's side (offline/canonical/hands.py).
+  //
+  // Keys are pre-normalised: matchSigns lowercases and turns every non-word
+  // character into a space, while LOOKUP is built from `words` verbatim. So
+  // "you're" has to be spelled 'you re' to ever be found.
+  //
+  // The slug keeps the source folder's misspelling ("BEAUTUFUL") because the
+  // extractor derives it from the folder name and a rebuild would write that
+  // filename again. Only the path is affected; the gloss and everything a user
+  // types are spelled correctly.
+  { gloss: 'DO_YOU_HAVE_A_PROBLEM', path: '/skeleton/do_you_have_a_problem.json', words: ['do you have a problem', 'do you have any problem'], label: 'Do You Have a Problem?' },
+  { gloss: 'YOU_ARE_BEAUTIFUL', path: '/skeleton/you_are_beautuful.json', words: ['you are beautiful', 'you re beautiful', 'youre beautiful'], label: "You're Beautiful" },
+
+  // --- Passive word tier -----------------------------------------------------
+  //
+  // Ingested in bulk from the public `isl-isolated-40words` corpus rather than
+  // recorded for this project, and marked `tier: 'word'` so they stay off the
+  // browse list (see `tier` above and docs/DATASET_40WORDS.md).
+  //
+  // Four of the corpus's forty words survive the pipeline's quality screen as
+  // NEW signs. The other thirty-six are not here because they cannot be built,
+  // not because they were skipped: their footage is head-and-shoulders crops
+  // with the hips out of frame, and the hips are the reference view space is
+  // root-centred and scaled by. Admitting them would mean averaging over a
+  // hallucinated scale. The measurement is in the doc.
+  //
+  // These sit OUTSIDE the studio corpus's quality envelope -- wider take
+  // spread, more hand repair -- which is the honest reason they are passive
+  // and not promoted alongside the recorded signs.
+  //
+  // FRIEND built too, and is deliberately NOT here. Its hands interpenetrate
+  // in a configuration the clearance pass cannot open at all -- it collides
+  // and the solver moves it by nothing -- which `handClearance.test.ts`
+  // catches as a sign that collided but was never altered. That is the test
+  // doing its job, so the asset is withheld rather than the gate relaxed.
+  // See docs/DATASET_40WORDS.md for its numbers and how to rebuild it.
+  { gloss: 'HOSPITAL', path: '/skeleton/hospital.json', words: ['hospital', 'hospitals'], tier: 'word' },
+  { gloss: 'MARKET',   path: '/skeleton/market.json',   words: ['market', 'markets'],     tier: 'word' },
+  { gloss: 'SCHOOL',   path: '/skeleton/school.json',   words: ['school', 'schools'],     tier: 'word' },
+
+  // --- Bulk ingest, 2026-10-30 -------------------------------------------
+  //
+  // 26 signs averaged from the public `isl-isolated-40words` corpus, almost all
+  // of it ISL500. Shipped on an explicit call to take them as they are, with
+  // rollback as the safety net -- see docs/BULK_INGEST_ROLLBACK.md for the one
+  // command that removes them.
+  //
+  // WHAT IS WRONG WITH THEM, stated here because it is not visible from the
+  // files: the ARM path is sound, the HANDSHAPE is not. Across these clips the
+  // finger channel carries LESS variation between signers than the arm channel
+  // does (ratio 0.62-0.81, where real handshape variation reads above 1.0),
+  // the tracker saw a hand in 76% of frames against INCLUDE's 100%, and 29% of
+  // what is there was reconstructed rather than observed. None of the 35 built
+  // signs clears the quality envelope the recorded corpus sets.
+  //
+  // In ISL handshape is phonemic, so a correct arm path with a reconstructed
+  // hand is a DIFFERENT sign, not a rougher one. They are `tier: 'word'`, so
+  // they stay off the browse list and are reached only by typing them.
+
+  { gloss: 'COME', path: '/skeleton/come.json', words: ['come', 'coming'], tier: 'word' },
+  { gloss: 'DRINK', path: '/skeleton/drink.json', words: ['drink', 'drinking'], tier: 'word' },
+  { gloss: 'EAT', path: '/skeleton/eat.json', words: ['eat', 'eating'], tier: 'word' },
+  { gloss: 'FATHER', path: '/skeleton/father.json', words: ['father', 'dad', 'papa'], tier: 'word' },
+  { gloss: 'FOOD', path: '/skeleton/food.json', words: ['food'], tier: 'word' },
+  { gloss: 'FRIEND', path: '/skeleton/friend.json', words: ['friend', 'friends'], tier: 'word' },
+  { gloss: 'GO', path: '/skeleton/go.json', words: ['go', 'going'], tier: 'word' },
+  { gloss: 'GOODBYE', path: '/skeleton/goodbye.json', words: ['goodbye', 'bye'], tier: 'word' },
+  { gloss: 'HELP', path: '/skeleton/help.json', words: ['help', 'helping'], tier: 'word' },
+  { gloss: 'MOTHER', path: '/skeleton/mother.json', words: ['mother', 'mom', 'mumma'], tier: 'word' },
+  { gloss: 'NO', path: '/skeleton/no.json', words: ['no', 'not'], tier: 'word' },
+  { gloss: 'PLEASE', path: '/skeleton/please.json', words: ['please'], tier: 'word' },
+  { gloss: 'READ', path: '/skeleton/read.json', words: ['read', 'reading'], tier: 'word' },
+  { gloss: 'SISTER', path: '/skeleton/sister.json', words: ['sister'], tier: 'word' },
+  { gloss: 'SIT', path: '/skeleton/sit.json', words: ['sit', 'sitting'], tier: 'word' },
+  { gloss: 'SORRY', path: '/skeleton/sorry.json', words: ['sorry'], tier: 'word' },
+  { gloss: 'STOP', path: '/skeleton/stop.json', words: ['stop'], tier: 'word' },
+  { gloss: 'STUDENT', path: '/skeleton/student.json', words: ['student'], tier: 'word' },
+  { gloss: 'TEA', path: '/skeleton/tea.json', words: ['tea'], tier: 'word' },
+  { gloss: 'TEACHER', path: '/skeleton/teacher.json', words: ['teacher'], tier: 'word' },
+  { gloss: 'TODAY', path: '/skeleton/today.json', words: ['today'], tier: 'word' },
+  { gloss: 'WATER', path: '/skeleton/water.json', words: ['water'], tier: 'word' },
+  { gloss: 'WHAT', path: '/skeleton/what.json', words: ['what'], tier: 'word' },
+  { gloss: 'WHERE', path: '/skeleton/where.json', words: ['where'], tier: 'word' },
+  { gloss: 'WRITE', path: '/skeleton/write.json', words: ['write', 'writing'], tier: 'word' },
+  { gloss: 'YES', path: '/skeleton/yes.json', words: ['yes'], tier: 'word' },
 ];
 
 /** One recognised sign in a sentence, with the text that selected it. */
@@ -102,7 +233,13 @@ export function matchSigns(text: string): SignMatch[] {
   return out.filter((m, i) => i === 0 || m.entry !== out[i - 1].entry);
 }
 
-/** Every written form the library understands, for the UI hint. */
+/**
+ * Written forms for the "Knows: ..." hint strip.
+ *
+ * Browsable entries only. The hint is a one-line sample of what to type, and
+ * passive word entries would bury the phrases it exists to advertise under a
+ * dictionary. They still perform when typed -- see `tier`.
+ */
 export function knownPhrases(): string[] {
-  return SIGN_LIBRARY.map((e) => e.words[0]);
+  return SIGN_LIBRARY.filter((e) => !isPassive(e)).map((e) => e.words[0]);
 }
