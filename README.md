@@ -1,40 +1,44 @@
-# avatar-engine
+# AvatarEngine-ISL
 
-An Indian Sign Language avatar, in three parts:
+An Indian Sign Language (ISL) avatar. Type a phrase, or load a recorded lecture, and a 3D avatar signs it.
+The product is one web page, **`learn.html`**, with three tabs:
 
-1. **Text → sign (authored)** — type English text and a 3D VRM avatar signs it, using hand-authored `.vrma` clips and falling back to fingerspelling for words it has no sign for.
-2. **Text → sign (captured)** — the same avatar and text bar, but every sign is skeletal motion captured from real ISL video. No `.vrma`, no fingerspelling, no backend.
-3. **Video → skeleton** — the motion-capture pipeline that produces those captured signs: drop in a video, MediaPipe extracts pose + hands, and the motion retargets live onto the avatar.
+| Tab | What it does | Needs |
+|---|---|---|
+| **Signs** | Type English; the avatar signs the matching words. 61 signs, with play / pause / replay, five speeds, and a draggable timeline. | the web page only |
+| **Lecture** | Upload a video or paste a link; it is transcribed in timed chunks and the avatar signs along with it. | lecture service (:8002) |
+| **Studio** | Add a new sign, replace one, or add clips to one, from short videos. Local use only. | studio service (:8003) |
 
-```
-  Text  ──►  Backend (FastAPI)  ──►  Gestures  ──►  Frontend (three.js + VRM)
-             recognise → map           HELLO           avatar signs, caption
-             → fingerspell             LETTER_H…       follows along
+Better translation of whole sentences (negation, questions, names) uses the gloss service (:8000) and, optionally,
+a local language model. Without it the page still works and signs the words it can match exactly.
 
-  Video ──►  pipeline (MediaPipe) ──►  skeleton JSON ──►  VRM avatar signs
-             pose + hands 2.5D          source_skeleton.v1   arms · hands · fingers
-```
-
----
-
-## Requirements
-
-- **Node 18+** and **Python 3.11 or 3.12** (3.13 works, but MediaPipe wheels are patchier)
-- **Docker Desktop** only if you use the Docker path
-- Windows, macOS, or Linux
+> **Status.** A working prototype. No sign has been reviewed by an ISL expert, and the system has not been tested with
+> Deaf or ISL-fluent users. Every sign card is badged *unverified*. Words with no sign are reported, not guessed.
 
 ---
 
-## First-time setup
+## 1. Quick start (Signs tab only)
 
-Run once. Everything after this is just starting servers.
+You need **Node 18+**. Nothing else.
+
+```powershell
+npm --prefix frontend install
+npm --prefix frontend run dev
+```
+
+Open **http://localhost:5173/learn.html** (http://localhost:5173/ redirects there).
+Click a sign in the Vocabulary list, or type a phrase such as `good morning, how are you` and press **Sign**.
+Space plays or pauses, **R** replays.
+
+## 2. Full setup (all three tabs)
+
+You need **Python 3.11 or newer** as well. From the repo root:
 
 **Windows (PowerShell)**
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m pip install -r pipeline\requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt -r lecture/requirements.txt -r offline/requirements.txt -r offline/smplx/requirements.txt
 npm --prefix frontend install
 ```
 
@@ -42,232 +46,92 @@ npm --prefix frontend install
 
 ```bash
 python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m pip install -r pipeline/requirements.txt
+.venv/bin/python -m pip install -r requirements.txt -r lecture/requirements.txt -r offline/requirements.txt -r offline/smplx/requirements.txt
 npm --prefix frontend install
 ```
 
-> Tunables live in `config.yaml` — ports, CORS, validation, animation, playback speeds. Env vars override it; see `.env.example`.
+Then start the services, **one per terminal**, each from the repo root. Start only the ones you need.
 
----
+| Terminal | Command (Windows) | Port | Gives you |
+|---|---|---|---|
+| 1 | `npm --prefix frontend run dev` | 5173 | the page |
+| 2 | `.\.venv\Scripts\python.exe -m uvicorn backend.app:app --port 8000` | 8000 | sentence translation |
+| 3 | `.\.venv\Scripts\python.exe -m uvicorn lecture.app:app --port 8002` | 8002 | Lecture tab |
+| 4 | `.\.venv\Scripts\python.exe -m offline.studio.server` | 8003 | Studio tab |
 
-## Running it
+On macOS / Linux replace `.\.venv\Scripts\python.exe` with `.venv/bin/python`.
 
-Each pipeline is a separate server. Run them from the repo root, one per terminal tab.
+Then open **http://localhost:5173/learn.html**. The Studio tab appears only while service 4 is running.
 
-### Pipelines 1 & 2 — the avatar and its text bar
+### Optional extras
 
-These two share a frontend, so one Vite server serves both. Only pipeline 1 needs the backend.
-
-**Terminal 1 — backend (pipeline 1 only)**
-
-```powershell
-.\.venv\Scripts\python.exe -m uvicorn backend.app:app --host 127.0.0.1 --port 8000 --reload
-```
-
-**Terminal 2 — frontend (both pipelines)**
-
-```powershell
-npm --prefix frontend run dev
-```
-
-On macOS/Linux the backend line is `.venv/bin/python -m uvicorn backend.app:app --host 127.0.0.1 --port 8000 --reload`; the frontend line is identical.
-
-Or start both at once, in a single tab — `Ctrl+C` stops both:
-
-```powershell
-npm run dev:all
-```
-
-| URL | Pipeline | Needs backend? |
-|---|---|---|
-| http://localhost:5173/ | **1** — authored `.vrma` clips, with fingerspelling | yes, `:8000` |
-| http://localhost:5173/signer.html | **2** — captured motion only | **no** |
-| http://localhost:5173/skeleton-viewer.html | debug clip player | no |
-
-Because pipeline 2 does its own text matching in the browser, `signer.html` runs with Vite alone — skip Terminal 1 entirely if that's all you need.
-
-### Pipeline 3 — video → skeleton → avatar
-
-Self-contained: its own FastAPI app, serving its own dashboard. No Node, no backend, no Vite.
-
-```powershell
-.\.venv\Scripts\python.exe -m uvicorn pipeline.app:app --port 8001
-```
-
-Open **http://localhost:8001/**, drop a video, pick an extractor, hit **Run**. Three panes show the source video, the extracted skeleton, and the avatar retargeted live and synced to the video.
-
-Each run writes `<name>.json`, `<name>_skeleton.mp4`, and `<name>_overlay.mp4` into `pipeline/outputs/`, downloadable from the dashboard.
-
-**Extractors.** `mediapipe` (pose + hands) is the default and the one the shipped clips were made with. `hybrid_yolo_mediapipe` uses YOLO for the body and MediaPipe for the hands. The two SMPL-X modes return **501** — they are stubs, and are not wired to run even with the model files present.
-
-**First run downloads models.** The `mediapipe` extractor fetches `pose_landmarker_lite.task` and `hand_landmarker.task` (~13 MB) into `pipeline/.models/` — needs internet once. `hybrid_yolo_mediapipe` does *not* download them: if they are missing it silently runs body-only with no hands, which is useless for sign language. Run `mediapipe` once first, or fetch them yourself:
-
-```powershell
-curl -sSL -o pipeline\.models\pose_landmarker_lite.task "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task"
-curl -sSL -o pipeline\.models\hand_landmarker.task "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task"
-```
-
-The 3D panes load `three` / `@pixiv/three-vrm` from a CDN, so the browser needs internet on first load. The avatar model is committed.
-
-### Adding a captured sign
-
-1. Extract the video on `:8001` and download the JSON.
-2. Save it as `public/skeleton/<sign>.json`.
-3. Add one line to `frontend/signer/SignLibrary.ts`:
-
-```ts
-{ gloss: 'GOOD_EVENING', path: '/skeleton/good_evening.json', words: ['good evening', 'evening'] },
-```
-
-`words` are the written forms that select the sign; phrases may contain spaces, and the longest phrase always wins, so `good evening` performs one sign rather than `good` + `evening`. Nothing else needs changing — the match window sizes itself from the library.
+- **Smarter translation.** Install [Ollama](https://ollama.com) and run `ollama pull qwen3:8b`. The gloss service
+  uses it only to *propose* signs; every proposal must pass a rule check, and every word is reported as signed,
+  dropped on purpose, or unsupported. Without Ollama the rules and exact matching still run.
+- **GPU for lectures.** The lecture service uses a CUDA GPU if present and otherwise the CPU (slower, still works).
+  A 6-minute lecture transcribes in about a minute; there is no separate ffmpeg install.
+- **Rebuilding signs in the Studio** needs the SMPL-X body model `SMPLX_MALE.npz`, placed at
+  `pipeline/.models/smplx/`. It is licence-restricted and **not in this repo**: download it from
+  <https://smpl-x.is.tue.mpg.de> after accepting their licence. The signs already in the library need nothing.
+  On first use the extractor downloads two small MediaPipe model files (needs internet once).
 
 ### Docker
 
 ```bash
-docker compose up --build   # frontend nginx on http://localhost, backend on http://localhost:8000
-docker compose down         # stop and remove containers
+docker compose -f infra/docker-compose.yml up --build
 ```
 
-**Access:** `http://localhost` (nginx serves `dist` and proxies `/api/` → backend). No `:5173` in Docker — that's local Vite only. Custom port: `FRONTEND_PORT=3000 docker compose up --build`.
+serves the page on http://localhost and the gloss service on :8000. The lecture and Studio services are not part of
+that stack; run them as above.
 
-Rebuild after changing code (`frontend/`, `backend/`, `public/`, `Dockerfile`); for a `config.yaml`-only change, `docker compose restart backend` is enough since it is mounted. Compose waits for `backend` to be healthy (`GET /ready`) before starting the frontend.
-
----
-
-## Try it
-
-**Pipeline 1** — http://localhost:5173/
-
-| Type this | What happens |
-|---|---|
-| `hello` | One sign |
-| `yes yes no` | Three signs, repeats preserved |
-| `hello please. thank you!` | Multiple sentences |
-| `please help me` | `help` fingerspells, caption highlights letters |
-| `banana` | Fully fingerspelled |
-
-**Pipeline 2** — http://localhost:5173/signer.html
-
-Knows nine captured signs: `hello · alright · good morning · good afternoon · good evening · good night · how are you · thank you · pleased`
-
-| Type this | What happens |
-|---|---|
-| `good evening` | One sign, not `good` + `evening` |
-| `hello thank you` | Two signs in sequence |
-| `nice to meet you` | Four-word phrase → `PLEASED` |
-| `banana thank you` | Unknown word skipped, no fingerspelling |
-
-Both pages: drag to orbit, scroll to zoom, and the bottom-right button cycles playback **1x → 5x** (from `animation.playback_speeds` in `config.yaml`). `signer.html` also takes `?smooth=0.93` to tune finger smoothing live.
-
----
-
-## Other commands
+## 3. Check that it works
 
 ```powershell
-npm --prefix frontend run dev        # Vite dev (no type-check)
-npm --prefix frontend run build      # tsc && vite build (emits dist/)
-npm --prefix frontend run preview    # serve dist
+npx --prefix frontend tsc --noEmit -p frontend          # type-check, expect no output
+npm --prefix frontend test                              # frontend tests
+.\.venv\Scripts\python.exe -m unittest tests.test_semantic_gloss tests.test_studio tests.test_lecture_long
+.\.venv\Scripts\python.exe -m unittest offline.tests.test_finger_smoothing offline.tests.test_hand_screen offline.tests.test_quality_records
 ```
 
-Type-check — must run from `frontend/`, since that is where TypeScript is installed:
+## 4. Embedding the avatar in another site
 
-```powershell
-cd frontend; npx tsc --noEmit
-```
+`frontend/widget.html` is a small standalone player meant for an `<iframe>`. See [docs/WIDGET.md](docs/WIDGET.md).
 
----
-
-## Troubleshooting
-
-**`port 8000/8001/5173 in use`**
-
-```powershell
-Get-NetTCPConnection -LocalPort 5173 -State Listen | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }
-```
-
-On macOS/Linux: `lsof -ti:5173 | xargs kill`.
-
-**`npm` / `node` not recognised** — Node is installed but not on this shell's PATH. Use the full path, or add it for the session:
-
-```powershell
-$env:Path = "C:\Program Files\nodejs;$env:Path"
-```
-
-**Avatar spins forever on `/`** — the backend is down. Check `curl http://localhost:8000/health` and `/ready`. `signer.html` never needs it.
-
-**`signer.html` says "No captured sign for that"** — the phrase is not in `SignLibrary.ts`. The known list is printed under the input bar.
-
-**Pipeline extracts but the avatar barely moves** — the hand model is missing, so only the body was tracked. See *First run downloads models* above.
-
-**Blank page** — check the browser console. A missing `public/models/AvatarSample_C.vrm` or malformed `config.yaml` logs there.
-
----
-
-## Project layout
+## 5. What is in the repo
 
 ```
-├── frontend/               Vite frontend (npm --prefix frontend)
-│   ├── index.html          pipeline 1 — authored .vrma clips
-│   ├── main.ts             its composition root
-│   ├── signer.html         pipeline 2 — captured motion
-│   ├── signer/             its composition root + SignLibrary
-│   ├── skeleton-viewer.html debug clip player
-│   ├── vite.config.ts      three entry points; proxies /api/* → backend
-│   └── avatar/, motion/, skeleton/, ui/, core/, config/
-├── data/                   motion_manifest.json (pipeline 1 vocabulary)
-├── backend/                FastAPI, pipeline 1 only (:8000)
-├── pipeline/               video → skeleton dashboard (:8001)
-│   ├── app.py              /api/extract, serves its own frontend
-│   ├── extractor/          MediaPipe / YOLO extractors, normalize, smooth
-│   ├── frontend/           the dashboard
-│   └── outputs/            extraction artifacts (gitignored)
-├── public/                 models/*.vrm, animations/*.vrma, skeleton/*.json
-├── infra/                  Docker + deploy
-├── docs/                   ARCHITECTURE.md, PIPELINE.md, CHANGELOG.md
-└── config.yaml             universal config (env overrides)
+frontend/        the page: learn.html (+ learn/, studio/, lecture/), widget.html, signer/ (sign list + translation client)
+public/          the 3D signs the page plays: smplx/*.glb (avatar + motion), skeleton/*.json (source motion)
+backend/         gloss service: English -> sign names, with a meaning-preserving rule check
+lecture/         lecture service: chunked speech-to-text, background jobs, link download
+offline/         how signs are made: canonical/ (average many takes), smplx/ (bake to GLB),
+                 studio/ (the Studio service), studio_library/ (its clips and records), tools/
+pipeline/        extractor/ - video -> skeleton (MediaPipe) used by the Studio
+data/            sign list and per-sign quality records
+docs/            write-ups: how the Studio works, translation design, widget, measurements, experiments
+report/          the end-semester report (LaTeX) and presentation
+tests/           Python tests;   offline/tests/ and frontend/**/*.test.ts for the rest
 ```
 
-### Further reading
+How a sign is made, in one line: several video takes of one sign -> skeleton extracted with MediaPipe -> aligned and
+averaged (DTW barycenter averaging) -> retargeted onto an SMPL-X body -> baked into one `.glb` the browser plays.
 
-| Document | Covers |
-|---|---|
-| [`backend/PIPELINE.md`](backend/PIPELINE.md) | How text becomes gestures |
-| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Single-source manifest decision |
-| [`AGENTS.md`](AGENTS.md) | Architecture and agent rules |
-| [`docs/CHANGELOG.md`](docs/CHANGELOG.md) | Every file modification |
+## 6. History and removed code
 
+This repo was trimmed to the learn page. The earlier prototypes (hand-authored `.vrma` alphabet and fingerspelling
+page, captured-motion signer page, skeleton viewer, demo and comparison pages, the continuous-signing experiments,
+the Android shell, and the research notebooks) are not in the working tree, but are all kept in git history. To see
+or restore any of it:
 
-Run it yourself in the Zed terminal
+```bash
+git checkout pre-trim-snapshot            # the full tree before the trim
+git show pre-trim-snapshot:path/to/file   # a single file
+```
 
-Three servers, one per terminal tab, all from the repo root.
+Documents under `docs/` that describe those removed parts are kept as a record; their file references point at the
+`pre-trim-snapshot` tag.
 
-Tab 1 — backend (only needed for the .vrma pipeline):
+## 7. Licences and data
 
-.\.venv\Scripts\python.exe -m uvicorn backend.app:app --host 127.0.0.1 --port 8000 --reload
-
-Tab 2 — frontend (serves both avatar pages):
-
-npm --prefix frontend run dev
-
-Tab 3 — extraction pipeline (fully standalone):
-
-.\.venv\Scripts\python.exe -m uvicorn pipeline.app:app --port 8001
-
-Tab 1 — lecture backend (port 8002)
-
-.\.venv\Scripts\python.exe -m uvicorn lecture.app:app --port 8002
-
-Tab 2 — frontend (port 5173)
-
-npm --prefix frontend run dev
-Then:
-
-URL	What
-http://localhost:5173/	Pipeline 1 — authored .vrma + fingerspelling
-http://localhost:5173/signer.html	Pipeline 2 — your 9 captured signs
-http://localhost:8001/	Pipeline 3 — video → skeleton dashboard
-
-Two shortcuts worth knowing: signer.html needs no backend, so if that's all you're working on, skip Tab 1 entirely — Vite alone is enough. And npm run dev:all starts the backend and frontend together in one tab, with Ctrl+C stopping both (I verified the module path it uses actually resolves).
-
-If Zed's terminal says npm isn't recognised, Node is installed but off that shell
+The SMPL-X model, the public ISL corpora and the data provider's recordings each carry their own terms. Check them
+before publishing any derived asset; the recordings show signers' faces.

@@ -114,3 +114,9 @@ offline/studio_library/
 
 # Mobile build output
 dist-mobile/
+
+# Office lock files
+~$*
+
+# Removed Android shell (leftover local build output)
+frontend/android/

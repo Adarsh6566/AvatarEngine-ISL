@@ -4,7 +4,6 @@ WORKDIR /app
 COPY frontend ./frontend
 COPY public ./public
 COPY data ./data
-COPY packages ./packages
 COPY config.yaml ./
 COPY infra/config.yaml ./infra/config.yaml
 RUN npm ci --prefix frontend && npm --prefix frontend run build
