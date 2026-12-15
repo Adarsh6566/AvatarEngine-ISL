@@ -1,0 +1,565 @@
+% End-Semester Practice School II report -- AvatarEngine-ISL
+% Build: pdflatex main && pdflatex main   (twice, for the contents and references)
+% Anything in [square brackets] on the cover pages is a placeholder to fill in.
+
+\documentclass[12pt,a4paper]{report}
+
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+
+\setstretch{1.15}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\setlist{itemsep=0.2em,topsep=0.3em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small AvatarEngine-ISL}
+\fancyhead[R]{\small End-Semester PS-II Report}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Short names used throughout
+\newcommand{\isl}{ISL}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\begin{document}
+
+% ===== chapters/00_cover =====
+% Title page and the Practice School Division information page.
+\begin{titlepage}
+\centering
+\vspace*{1.2cm}
+{\Large\bfseries A REPORT}\\[0.4cm]
+{\large ON}\\[0.6cm]
+{\LARGE\bfseries AVATARENGINE-ISL: A MOTION-CAPTURE-DRIVEN\\[0.2cm] 3D AVATAR FOR INDIAN SIGN LANGUAGE}\\[0.3cm]
+{\large\itshape from typed text and recorded lectures}\\[1.0cm]
+{\large BY}\\[0.5cm]
+
+\begin{tabular}{lll}
+\toprule
+\textbf{Name(s) of the student(s)} & \textbf{ID No(s).} & \textbf{Discipline(s)}\\
+\midrule
+V.\ Adarsh Chakravarthy & 2023A7PS0089H & B.E.\ Computer Science\\
+\bottomrule
+\end{tabular}
+
+\vspace{1.4cm}
+Prepared in partial fulfillment of the\\
+Practice School--II Course\\[0.5cm]
+AT\\[0.5cm]
+{\bfseries WILP Digital Learning}\\
+Practice School--II Station of\\[0.8cm]
+{\large\bfseries BIRLA INSTITUTE OF TECHNOLOGY \& SCIENCE, PILANI}\\[0.8cm]
+{\large [Month, Year of submission]}
+\end{titlepage}
+
+\newpage
+\thispagestyle{empty}
+\begin{center}
+{\large\bfseries BIRLA INSTITUTE OF TECHNOLOGY \& SCIENCE, PILANI}\\[0.2cm]
+{\bfseries Practice School Division}
+\end{center}
+\vspace{0.4cm}
+
+\begin{tabular}{@{}p{4.2cm}p{10.3cm}@{}}
+\textbf{Station:} & WILP Digital Learning \hfill \textbf{Centre:} BITS Pilani Hyderabad campus, Hyderabad\\[0.3cm]
+\textbf{Duration:} & 6 months \hfill \textbf{Date of start:} 30th July 2026\\[0.3cm]
+\textbf{Date of submission:} & [DD/MM/YY]\\[0.3cm]
+\textbf{Title of the project:} & AvatarEngine-ISL --- A Motion-Capture-Driven 3D Avatar for Indian Sign Language, with Semantic English-to-Gloss Translation, a Sign Training Studio and Lecture-to-Sign Mode\\[0.3cm]
+\textbf{ID No(s), Name(s) and Discipline(s) of the student(s):} & 2023A7PS0089H, V.\ Adarsh Chakravarthy, B.E.\ Computer Science\\[0.3cm]
+\textbf{Name(s) and Designation(s) of the expert(s):} & Dinesh Nangia, Senior Manager\\[0.3cm]
+\textbf{Name(s) of the PS faculty member(s):} & Prof.\ Pradeep Kumar\\[0.3cm]
+\textbf{Keywords:} & Indian Sign Language; signing avatar; monocular motion capture; MediaPipe; retargeting; dynamic time warping; DTW barycenter averaging; inverse kinematics; VRM; SMPL-X; speech recognition; lecture accessibility\\[0.3cm]
+\textbf{Project area(s):} & Computer Graphics; Computer Vision; Human--Computer Interaction; Assistive Technology\\[0.5cm]
+\end{tabular}
+
+\textbf{Abstract:} see the next page.
+\clearpage
+
+
+\pagenumbering{roman}
+% ===== chapters/00_abstract =====
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+This project builds a prototype that renders Indian Sign Language (\isl) on a 3D avatar by replaying motion captured from ordinary single-camera video, instead of hand-authoring animation. An offline pipeline extracts a body-and-hand skeleton from monocular clips, aligns many takes of each sign in time, and combines them into one representative motion. That motion is retargeted onto a rigged avatar with joint-angle extraction, inverse kinematics for correct hand placement, hand clearance and temporal smoothing.
+
+Over the six months the system grew from a 17-sign greetings-and-pronouns demonstrator into a 61-sign library and added three capabilities: (i)~a \emph{semantic} English-to-gloss pipeline in which a local language model may only \emph{propose} signs, every proposal must be licensed by a rule, and every input word is accounted for as signed, deliberately dropped, or reported as unsupported; (ii)~a Sign Training Studio that lets a non-technical person add a new sign, replace a sign, or add clips to an existing sign, with the result visible on the avatar without further steps; and (iii)~a lecture mode that transcribes recorded lectures in timed chunks and signs along with the transcript (designed for several hours; the longest recording tested was 47 minutes). A small embeddable widget and a scrubbable timeline were added at the end. Several offline experiments, including an evaluation of three ways of building a sign and a series on continuous signing, were run to decide what \emph{not} to change, and are reported with their negative results.
+
+The system runs on a laptop; transcription uses a GPU when present and falls back to the CPU. It has not been evaluated for intelligibility with \isl-fluent users, and none of the 61 signs has been reviewed by an \isl{} expert, so every result reported here is a technical measurement and not a measure of human comprehension. The Studio collects clips and processes motion; it does not train a neural-network model, and the report does not describe it as doing so.
+
+% ===== chapters/00_ack =====
+\chapter*{Acknowledgements}
+\addcontentsline{toc}{chapter}{Acknowledgements}
+
+I am grateful to my Practice School faculty mentor, G.\ Venkateswaran, for his guidance and feedback during the earlier stages of this work. I also thank my current Practice School faculty in-charge, Prof.\ Pradeep Kumar, for his guidance and support, and my industry expert, Dinesh Nangia, for his continued technical guidance throughout the project.
+
+I thank the Practice School Division of the Birla Institute of Technology \& Science, Pilani, for the opportunity and the structure within which this project was carried out, and my colleagues at WILP Digital Learning for their support. I am also grateful to the provider of the \isl{} recordings, whose data the signs in this report are built from.
+
+Finally, this project builds on freely available research and open-source software --- MediaPipe, Whisper, three.js, and the VRM and glTF ecosystems --- together with the published methods named in this report. I acknowledge their authors and maintainers.
+
+\vspace{2cm}
+\hfill Signature of the student(s)
+
+
+\tableofcontents
+\clearpage
+\listoftables
+\clearpage
+\listoffigures
+\clearpage
+
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ===== chapters/01_introduction =====
+\chapter{Introduction}
+
+\section{Background and motivation}
+Indian Sign Language (\isl) is a primary means of communication for a large part of the Deaf and hard-of-hearing community in India. It is a full natural language rather than a manual code for English, a point Chapter~\ref{ch:lit} develops because it is the reason a word-for-word mapping from text to signs will not do. Much of its meaning is carried by the hands --- their shape, placement and movement --- and also by non-manual elements such as facial expression. Text remains a barrier for many signers, and one way to help is a signing avatar: a 3D character that performs signs on demand.
+
+Compared with pre-recorded human video, an avatar is compact and reusable and can be re-posed, re-lit and re-timed; compared with hand-drawn animation, it can in principle be driven directly by real signing. A classroom adds a second need. Lectures are long, spoken, and mostly not available as sign-language video, so a system that can follow a recorded lecture and sign along would address a concrete gap. This project is a step in that direction, scoped honestly as a working prototype rather than a finished product.
+
+\section{The problem}
+Producing signing motion that is actually readable is difficult. Hand-authoring each sign by keyframe is slow, does not scale to a real vocabulary, and tends to look stiff. The alternative pursued here is to capture motion from ordinary single-camera \isl{} video and replay it on the avatar --- a monocular, video-based form of motion capture that needs no special hardware, only a camera clip and a landmark detector. This convenience has a cost: monocular capture is noisy and depth-ambiguous, different signers perform the same sign differently, and motion captured from a human body does not map cleanly onto an avatar whose limbs are proportioned differently.
+
+Two further problems appeared once the avatar worked and were the main subject of the second half of the project.
+\begin{itemize}
+\item \textbf{Meaning.} A language model that is asked to turn an English sentence into signs will sometimes return a sign that exists but means something else, or silently drop words. A signing avatar that does this misleads its viewer more than one that says ``I cannot sign this''.
+\item \textbf{Scale and ownership.} A vocabulary of a few dozen signs is built by one developer running scripts. It only grows if people who are not developers can add signs, and if the avatar can perform a new sign immediately.
+\end{itemize}
+
+\section{Objectives}
+The objectives of the first half of the project (reported at the mid-semester stage) were:
+\begin{itemize}
+\item to build an offline capture pipeline that turns monocular \isl{} video into clean, avatar-ready skeletal motion for each sign;
+\item to combine many recorded takes of a sign into one representative motion;
+\item to retarget that motion onto a rigged avatar so the hands land where they should, without interpenetrating and without visible jitter;
+\item to provide a text-to-sign prototype; and
+\item to explore a higher-fidelity body model (SMPL-X) as a strictly additive experiment.
+\end{itemize}
+The objectives added in the second half are:
+\begin{itemize}
+\item to ingest further signs from public \isl{} corpora and from a data provider, and to record honestly what survives screening and why;
+\item to make English-to-gloss translation preserve meaning --- negation, questions, names, quantities --- and to report what it cannot sign;
+\item to provide a Sign Training Studio so that a non-technical user can create, replace and extend signs, with the avatar able to perform the result at once;
+\item to provide a lecture mode that transcribes recorded lectures of any realistic length and signs along with them; and
+\item to test, by controlled experiment, whether proposed improvements to the capture and rendering pipeline are real, and to record the ones that are not.
+\end{itemize}
+
+\section{Scope and status}
+The library holds 61 signs: the original 17 greetings and pronouns, signs built from a studio recording session, and signs ingested from public corpora (Appendix~\ref{app:vocab}). This is still a constrained-vocabulary demonstrator and not a general English-to-\isl{} translator: it signs the words it has signs for and reports the rest. The shipping avatar is the VRM model \code{isl-avatar.vrm}, which replaced the temporary placeholder after the mid-semester report; the SMPL-X body remains an experimental, development-only path.
+
+The following are \emph{not} claimed anywhere in this report: that any sign has been validated by an \isl{} expert; that the avatar is intelligible to \isl{} users; that the system recognises signing (it works in one direction only, from text and speech to signs); or that the Studio trains a machine-learning model. The limitations are set out in Section~\ref{sec:limits}.
+
+\section{Organisation of the report}
+Chapter~\ref{ch:lit} reviews the methods and tools the project builds on. Chapter~\ref{ch:method} describes the system design and how each stage works, with the lecture-to-sign pipeline in Section~\ref{sec:lecture}. Chapter~\ref{ch:results} presents measurements and discusses them, including negative results and limitations. Chapter~\ref{ch:concl} draws conclusions and lists future work, and Chapter~\ref{ch:reco} gives practical recommendations. The appendices list the sign vocabulary, the steps to reproduce the system, and the month-by-month timeline of the work.
+
+% ===== chapters/02_literature =====
+\chapter{Literature review}\label{ch:lit}
+
+This chapter places the project against existing work and names the building blocks it reuses. The aim is to be accurate about what is established and what is this project's own engineering.
+
+\section{Sign languages and \isl}
+Sign languages are full natural languages with their own phonology, grammar and word order, a view established by Stokoe's structural analysis of American Sign Language in 1960~\cite{stokoe1960} and developed since for many sign languages. Zeshan's typological outline of Indo-Pakistani Sign Language~\cite{zeshan2003} documents a grammar that differs markedly from English: word order is topic-first, and there is neither a copula nor an article system. This is why a word-for-word mapping from English text to signs is inadequate, and it is the constraint the gloss-selection stage in Chapter~\ref{ch:method} has to respect. It is also the reason this project does \emph{not} invent grammar rules of its own: where \isl{} grammar is not established by a source the team can cite, the system keeps the source order and says so.
+
+\section{Signing avatars}
+Rendering sign language with animated 3D avatars is an established line of work; the study of signing avatars and their comprehensibility by Kipp, Heloir and Nguyen~\cite{kipp2011} is representative. Broadly, systems either animate from a symbolic notation of each sign or replay captured or authored motion. This project takes the captured-motion route and concentrates on making inexpensive single-camera capture usable. An industry reference architecture for text-to-sign generation on a cloud platform was also read and compared with this system's design (recorded in the project's documentation).
+
+\section{Monocular motion capture}
+Extracting body and hand pose from ordinary video has become practical with learned landmark detectors; this project uses Google's MediaPipe framework~\cite{mediapipe2019}. Such detectors give per-frame joint estimates but only weak depth from a single camera, which is the root cause of several corrections described in Chapter~\ref{ch:method}. A second consequence, found during the dataset work of this period, is that the detector emits a joint for every frame whether or not it saw one: an occluded or out-of-frame joint arrives as a plausible-looking prior and not as a gap, so the framing of the source video, rather than a tunable threshold, decides whether a clip is usable.
+
+\section{Parametric body models}
+Parametric human models represent body shape and pose compactly. SMPL~\cite{smpl2015} covers the body; SMPL-X~\cite{smplx2019} extends it with articulated hands and a face, which is directly relevant to signing. This project uses SMPL-X only as an alternative body to render on, driven by the same captured motion, not as a fitting target.
+
+\section{Time alignment, averaging and rendering}
+Dynamic Time Warping, introduced by Sakoe and Chiba for speech recognition~\cite{sakoe1978}, supplies a distance and a correspondence between two sequences that run at different speeds. DTW Barycenter Averaging, due to Petitjean, Ketterlin and Gan\c{c}arski~\cite{petitjean2011}, builds on it to estimate a single representative sequence for a set of them. Orientations are averaged by the quaternion method of Markley and colleagues~\cite{markley2007}, which returns a valid rotation rather than an arithmetic mean of coordinates. The runtime renders in the browser with three.js; avatars use the glTF skinning model, with the shipping avatar in the VRM humanoid format.
+
+\section{Speech recognition for lectures}
+The lecture mode relies on Whisper~\cite{whisper2023}, an encoder--decoder speech-recognition model trained on a large amount of weakly supervised multilingual audio, run through the CTranslate2-based \code{faster-whisper} implementation. Whisper is designed for audio windows of about thirty seconds, so long recordings are transcribed piecewise; where the pieces are cut matters, because a cut in the middle of a word loses or duplicates it. Section~\ref{sec:lecture} describes how this project cuts at pauses.
+
+\section{Indian Sign Language data}
+Datasets for \isl{} have begun to appear. The INCLUDE dataset~\cite{include2020} provides isolated signs filmed full-body; the other sources in the 40-word corpus used in this project (a CISLR-derived and an ISL500-derived part) are filmed closer to the upper body. As Chapter~\ref{ch:results} shows, this difference in framing, not the number of clips, determined how many of the signs in the provider's corpus could be used.
+
+% ===== chapters/03_methodology =====
+\chapter{Methodology}\label{ch:method}
+
+This chapter describes the system and how each stage works. It keeps mathematics to the minimum needed to be precise; the emphasis is on what each stage does and why. Sections~\ref{sec:overview}--\ref{sec:render} cover the capture, combination, retargeting and rendering stages, which were largely settled by the mid-semester stage and are summarised; Sections~\ref{sec:ingest}--\ref{sec:continuous} cover the work of the second half.
+
+\section{System overview}\label{sec:overview}
+The system separates a slow, offline producer from a fast, online consumer. The producer turns raw \isl{} video into one representative motion file per sign; the consumer renders those files on the avatar in response to typed text or a lecture. The two halves share nothing but the motion files and the sign vocabulary, so the capture pipeline can be changed or re-run without touching the runtime.
+
+Three small web services sit around that core (Figure~\ref{fig:arch}). All are written in Python with FastAPI; the browser front end is TypeScript with three.js.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  node distance=0.9cm and 1.1cm,
+  box/.style={draw,rounded corners=2pt,align=center,minimum height=1.0cm,minimum width=2.7cm,font=\small},
+  svc/.style={box,fill=black!6},
+  arr/.style={-{Stealth[length=2.2mm]},thick}]
+\node[box] (clips) {Signer video\\clips};
+\node[svc,right=of clips] (extract) {Extraction and\\screening\\(MediaPipe)};
+\node[svc,right=of extract] (build) {Align and average\\(DTW, DBA)};
+\node[box,right=of build] (lib) {Sign library\\(61 signs)};
+\node[box,below=1.3cm of lib] (avatar) {Avatar in the\\browser};
+\node[svc,left=of avatar] (gloss) {Gloss service\\:8000};
+\node[svc,left=of gloss] (lect) {Lecture service\\:8002};
+\node[box,left=of lect] (in) {Text or\\lecture audio};
+\draw[arr] (clips) -- (extract);
+\draw[arr] (extract) -- (build);
+\draw[arr] (build) -- (lib);
+\draw[arr] (lib) -- (avatar);
+\draw[arr] (in) -- (lect);
+\draw[arr] (lect) -- (gloss);
+\draw[arr] (gloss) -- (avatar);
+\node[above=0.15cm of build,font=\scriptsize\itshape] {offline producer (Studio :8003)};
+\node[below=0.15cm of gloss,font=\scriptsize\itshape] {online consumer};
+\end{tikzpicture}
+\caption{System overview. The producer (top) turns signer clips into a sign library; the consumer (bottom) turns text or lecture audio into a gloss sequence and plays the matching signs on the avatar.}
+\label{fig:arch}
+\end{figure}
+
+\section{Capture and extraction}\label{sec:capture}
+Each sign is recorded as several short video takes. A standalone extraction service runs a per-frame MediaPipe pass to obtain body and hand landmarks, and normalises every frame into a common frame of reference: the skeleton is rooted at the hips, the vertical axis is fixed, and the whole body is scaled so that the mean hip-to-head length is one. This normalisation makes takes from different signers and camera distances directly comparable, because body size and camera distance divide out. Each take is stored as a per-frame list of joint positions (not rotations), sampled at 25 frames per second.
+
+Takes are then screened. A take is rejected if a wrist drops out for more than $2\%$ of its frames, if the hands leave the frame, or if the clip cannot be trimmed to a clean start and end. The Studio (Section~\ref{sec:studio}) reuses exactly these screens, so a sign added by a non-technical user passes the same checks as the shipped ones.
+
+\section{Combining takes into one motion}\label{sec:dba}
+Signers perform at different speeds, so the takes of a sign are first aligned in time with Dynamic Time Warping. The representative motion is then computed with DTW Barycenter Averaging (DBA), which approximates the sequence that is, on average, closest to all the takes under the DTW distance:
+\begin{equation}
+c^{*} \approx \arg\min_{c} \sum_{k=1}^{K} \mathrm{DTW}(c, s_k)^{2},
+\label{eq:dba}
+\end{equation}
+for $K$ takes $s_k$. DBA repeatedly warps every take onto the current estimate and replaces each estimate frame by a robust, trimmed average of the take-frames aligned to it, starting from the most central take. Hand orientations are averaged as rotations rather than as raw coordinates, because the plain average of joint positions can fall off the space of valid rotations and fold fingers into shapes no hand can make. Occasional depth flips from the single-camera tracker --- where a hand appears to rotate implausibly fast between two frames --- are treated as tracking artefacts and replaced by interpolation between the nearest trusted frames.
+
+A sign with fewer than three takes cannot be averaged meaningfully. Such signs are built from a single take (``single-take'' signs) and are marked as such in their quality record.
+
+\section{Retargeting to the avatar}\label{sec:retarget}
+The combined motion is a set of joint positions; the avatar is driven by joint rotations. Each bone's rotation is recovered by \emph{swing extraction}: the rotation that turns the bone's rest direction onto the observed direction between the corresponding captured joints, applied down the skeleton from parent to child. Two corrections follow.
+\begin{itemize}
+\item \textbf{Inverse kinematics.} Because the avatar's arms are longer than the signer's, copied angles misplace the hand, so the elbow is solved rather than copied: given the fixed shoulder and the target wrist, the elbow angle is found from the law of cosines, with the shoulder-to-wrist reach first clamped to the arm's valid range so a solution always exists.
+\item \textbf{Hand clearance.} When the two hands would intersect, their wrist targets are pushed apart along a chosen axis by the smallest amount that restores a target separation, obtained in closed form (a single quadratic root).
+\end{itemize}
+
+\section{Smoothing and handshape}\label{sec:smooth}
+Per-frame retargeting, and the clearance push switching on and off between frames, can leave a faint high-frequency shake. This is reduced with a temporal smoother whose width is chosen per sign: shake is characterised by jerk (the third time-derivative of position), and the width is set to the smallest value that brings peak jerk under a fixed ceiling. An absolute ceiling forces a trembling sign to be damped while leaving an already-smooth sign untouched.
+
+In the second half of the project the handshape was examined separately. The original quality gate measured finger movement in world space, where half a metre of arm travel swamps the couple of centimetres of finger movement that carry the meaning, so a sign whose fingers never moved could still score near $100\%$. Finger articulation is now measured in a \emph{hand-local} frame --- finger joints relative to the wrist, rescaled by that hand's own size --- in which arm travel and camera distance both cancel.
+
+\section{Rendering}\label{sec:render}
+The shipping path renders the captured motion on a VRM avatar with three.js, applying the retargeting, inverse kinematics, clearance and smoothing above, and holding the body, legs and face at rest so attention stays on the hands. An additive, development-only path renders the same motion on an SMPL-X body: the motion is converted to SMPL-X joint rotations offline and baked into a skinned glTF (GLB) file, so the browser performs standard skinning with no extra runtime dependency. The Studio uses this baked path for the signs it builds, so a new sign appears on the avatar as soon as its file exists.
+
+\section{Ingesting signs from public corpora}\label{sec:ingest}
+To grow the vocabulary beyond the studio recordings, a provider-supplied corpus of 642 clips covering 40 glosses, aggregated from four upstream sources, was passed through the same pipeline. The pipeline's reference for normalisation is the hips, so the measurement that mattered was whether the hips are visible in the source (Section~\ref{sec:r-ingest}). Clips from sources filmed head-and-shoulders cannot be normalised honestly, and the screen reports this rather than hiding it. A later, explicit decision shipped 26 signs averaged from the head-and-shoulders ISL500-derived clips as they are, with a documented rollback; and four more signs that had only one to three usable clips each were built as single-take signs. These are \emph{passive word} entries: they perform like any other sign and are used by the translator and the lecture mode, but they are not given a card in the phrase list until the user searches for them.
+
+Each shipped sign carries a small provenance and quality record (source, number of takes, which screens it passed, which gates it failed, and a flag that no \isl{} expert has reviewed it). These records are what the front end displays as the ``unverified'' badge on every sign card.
+
+\section{Semantic English-to-gloss translation}\label{sec:semantic}
+The mid-semester system asked a language model to choose glosses from the vocabulary and dropped any gloss not in the vocabulary. An audit in this period found that this single check --- ``does this gloss exist?'' --- lets a real but wrong sign through, and lets every unsigned word vanish without a trace. With the local model used (\code{qwen3:8b}) on the shipped vocabulary, for example, ``I am not hungry'' came back as \code{IM\_SORRY NO IM\_HUNGRY}; ``Yesterday I went to school'' as \code{TODAY SCHOOL GO}; and ``I work at night'' as \code{I GOOD\_NIGHT}.
+
+The replacement pipeline has three stages, applied in the same order to every sentence.
+\begin{enumerate}
+\item \textbf{Propose.} A deterministic matcher proposes signs first, using the longest match against the vocabulary's written forms. A language model is consulted only for the words the matcher leaves over, and is instructed to copy words from the input; it can propose but never decide.
+\item \textbf{Licence.} A proposed sign is allowed only if one of the following licenses it: (a)~the word is a listed written form of the sign; (b)~it is a regular inflection of a listed word (for example a plural or past form, through stem candidates and an irregular-form map); or (c)~it is a reviewed whole-phrase equivalent. Rules in a policy file additionally refuse a sign in the wrong context --- for example a first-person sign such as \code{IM\_HUNGRY} when the subject is not ``I'', or a statement sign when the clause is a question. These rules are data, each is marked \code{unreviewed}, and none is a claim about \isl{} grammar.
+\item \textbf{Account.} Every input token ends in exactly one of three states: \emph{signed}, \emph{elided} on purpose (articles and the copula, which \isl{} does not use), or \emph{unsupported} and reported. Negation is signed with \code{NO} or reported. Tense and time words are reported, since only \code{TODAY} exists. The response carries a fidelity label --- \emph{complete}, \emph{partial} or \emph{none} --- and source order is kept.
+\end{enumerate}
+The response format only gained fields; existing clients keep working, and an environment switch restores the previous pipeline. A batch guard applies the same checks to the transcript lines of a lecture.
+
+\section{Sign Training Studio}\label{sec:studio}
+Adding a sign by hand means running several scripts. The Sign Training Studio is a separate tab of the learning page, served by its own local service on port 8003 that accepts connections from the same machine only, so that a non-technical person can do it in the browser. It has three kinds of task.
+\begin{itemize}
+\item \textbf{New sign:} choose a name and drop in clips. The clips are extracted, trimmed and screened with the pipeline of Section~\ref{sec:capture}, averaged (Section~\ref{sec:dba}) and baked, and the sign appears as a clickable card beside the shipped signs.
+\item \textbf{Replace a sign:} a new set of clips for an existing word (for example \textsc{pleased}) \emph{replaces} the old version once built.
+\item \textbf{Add clips to a sign:} new clips are averaged \emph{together with} the existing takes. Where the original takes are on disk, the Studio first rebuilds the sign from them and compares the result with the shipped motion; only if they agree within tolerance are the originals used as individual takes. Otherwise the existing average is used as one take, which the Studio says plainly.
+\end{itemize}
+Processing is automatic: when clips are added the Studio extracts, screens and builds without further buttons, and reports in plain language why any clip was rejected. It warns when the clips fall into two distinct groups, or when the average is worse than its best single take, and it flags the same video appearing under two signs. It never states that a model has been trained: the collecting of clips, the processing of motion and the building of a sign are shown as separate stages, and the stored record says explicitly that no training took place.
+
+\section{Lecture-to-sign pipeline}\label{sec:lecture}
+The lecture mode takes a recorded lecture --- an uploaded file or a link to a video page --- and produces a timed transcript whose lines the avatar signs as the video plays. A lecture may run for hours, so the design is built around two facts: transcription time grows with length, and a single web request cannot stay open that long.
+
+\paragraph{Audio and chunking.} The audio is extracted once to 16\,kHz mono. It is then cut into chunks of about ten minutes. Each cut is placed at the quietest moment near the nominal boundary, within a window of at most thirty seconds, so that a cut does not fall in the middle of a word. Each chunk is transcribed independently and its timestamps are shifted by the chunk's start time, so the transcript lines up with the full recording. The language is detected once on the first chunk and then fixed for the rest, which prevents a quiet chunk from being mislabelled.
+
+\paragraph{Background jobs.} Upload and link routes start a background job and return an identifier immediately. The page polls the job for its stage (downloading, preparing audio, transcribing), for how many seconds of audio have been done out of the total, and shows a percentage and an estimate of the time left. One job runs at a time. The earlier single-request routes are kept so an older page still works. Limits are 8 hours and 8\,GB for a local run and 5 hours and 2\,GB for a shared deployment, set by environment variables.
+
+\paragraph{Lecturer.} A speaker-detection step finds the lecturer so that the page can show who is speaking beside the avatar.
+
+\paragraph{From transcript to signs.} Each transcript line is passed through the semantic pipeline of Section~\ref{sec:semantic}, and the glosses are scheduled against the line's timestamps; the avatar may lag the video slightly and the page pauses the video when the avatar cannot keep up. Words without a sign are reported against each line, not silently skipped. A link that the downloader cannot read produces a plain message, since some sites disable downloads for their owners' files and a lecture behind such a link cannot be fetched by any means this project is willing to use.
+
+\section{Front end and embeddable widget}\label{sec:frontend}
+The browser front end is TypeScript with three.js. The student-facing learning page has three tabs (Signs, Lecture and, when its local service is running, the Studio), a searchable vocabulary with an ``unverified'' badge on every sign, and playback controls: play and pause, replay, five speeds, and a progress bar that can be dragged or stepped frame by frame with the keyboard to inspect a handshape. A separate widget page packages the avatar, an optional text box and the same controls for use inside another site's \texttt{iframe}; a host page can send it phrases and receive start and finish events. The widget has its own code and reuses the translator and the sign files read-only, so the learning page's behaviour is unchanged.
+
+\section{Continuous signing and quality experiments}\label{sec:continuous}
+In addition to building features, a series of offline experiments, numbered M1 to M2.16 in the project's changelog, asked whether specific improvements were real before they were put into the avatar. They share a rule: a hypothesis, the data and the pass/fail criterion are fixed \emph{before} the measurement, and a result that fails is recorded as such and not tuned until it passes. They fall into three groups.
+\begin{itemize}
+\item \textbf{Which averaging method.} Best single take, medoid and DBA were compared with signer-held-out evaluation (Section~\ref{sec:r-ablation}).
+\item \textbf{Where the quality is lost.} Per-sign quality records, an investigation of left hands that fall below the camera frame, and a handshape-clarity study (Section~\ref{sec:r-hand}).
+\item \textbf{Continuous signing.} The avatar currently plays each sign from rest to rest. A prototype for blending directly from one sign into the next was built behind a feature flag that is \emph{off} by default, with deterministic visual and numerical evaluation of the joins, and a series of finger-interpolation designs was tested against it (Section~\ref{sec:r-cont}).
+\end{itemize}
+
+% ===== chapters/04_results =====
+\chapter{Results and discussions}\label{ch:results}
+
+Every number in this chapter is a measurement on the produced motion, on text, or on running software. None is a measure of human comprehension. Where a result is negative, it is reported as such, because those results decided what was \emph{not} changed.
+
+\section{Dataset and setup}
+At the mid-semester stage the pipeline had been exercised on 17 signs --- common greetings and pronouns --- built from 329 screened takes, roughly 18 to 21 per sign, from at least three signers, at 25 frames per second. Between then and the end of the project the library grew to 61 signs (Appendix~\ref{app:vocab}). The additional signs come from three places: further studio recording sessions (for example \code{today\_s\_lecture} and \code{you\_did\_a\_mistake}, with five or six takes each); and the 40-word public corpus described in Section~\ref{sec:r-ingest}. The experiments of Section~\ref{sec:r-ablation} and \ref{sec:r-hand} are deterministic (fixed averaging procedure and decoding), so each comes from a single representative run.
+
+\section{Measurements carried over from the mid-semester report}
+On the demanding sign \emph{we}, in which both hands come together in front of the chest, DBA reduced the aggregate DTW cost of Equation~\ref{eq:dba} by about $8\%$ relative to the best single take; the retargeted pose reproduced the intended bone directions to within numerical precision (mean direction cosine $\approx 1.0$); hand clearance raised the closest hand-to-hand distance from $0.47$\,cm to $1.62$\,cm; and smoothing removed about $59\%$ of fingertip jitter while keeping about $86\%$ of the range of motion. These are unchanged and are not repeated as new results.
+
+\section{Ingesting a public corpus}\label{sec:r-ingest}
+The provider's corpus held 642 H.264 clips covering 40 glosses. The first ingest shipped \textbf{3 of the 40 words}. The cause was not the strictness of the screens but the framing of the footage: 405 of the 642 clips are head-and-shoulders crops, and the pipeline's normalisation reference is the hips. Table~\ref{tab:framing} gives the median hip visibility measured directly from the pose landmarker, one clip per source.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lrll@{}}
+\toprule
+Source & Hip visibility (median) & Framing & Usable for hip-rooted normalisation\\
+\midrule
+INCLUDE & 0.997 & full body & yes\\
+CISLR & 0.085 & upper body, $480\times480$ & no\\
+ISL500-derived & 0.008 & head and shoulders & no\\
+\bottomrule
+\end{tabular}
+\caption{Hip visibility by source of the 40-word corpus. The detector outputs a joint for every frame whether or not it saw one, so a hidden hip appears as a confident prior; the cropped sources therefore show \emph{less} body-size variation than the full-body source, which is what a constant looks like and not a measurement.}
+\label{tab:framing}
+\end{table}
+
+The wrist-dropout screen rejects those takes because the same loss of visibility hits the wrists; it reports the framing problem and does not cause it, and lowering the visibility threshold would admit the hallucinated hips together with the wrists. As a cross-check, three signs (\emph{hello}, \emph{thank you}, \emph{okay}) were present both in the studio session and in the INCLUDE footage. The studio canonical represented the INCLUDE takes better than the canonical built from those takes, on all three signs, despite never having seen that footage (for \emph{hello}: $0.495$ against $0.508$ for the INCLUDE-built canonical, with the takes' own spread at $0.637\pm0.279$); the comparison is tilted against the studio, since the INCLUDE canonical was scored on the very takes it was averaged from.
+
+Later, 26 signs from the ISL500-derived clips were shipped as passive words on an explicit decision to take their motion as it is, and four signs with one to three clips each were built as single-take signs; a check of the 40 words against the matcher showed that 36 were already resolved and only four were missing.
+
+\section{Which averaging method: a held-out ablation}\label{sec:r-ablation}
+The question was whether the DBA barycenter should be replaced by the medoid (the single take closest to all the others). A preliminary result appeared to favour the medoid, but on inspection it was \emph{circular}: the figure compared the barycenter against the best single take, using the same distance on the same takes that the medoid is chosen to minimise, so the medoid cannot lose by construction. The experiment was therefore redone with each signer held out in turn. Under paired per-fold tests, \textbf{DBA beat the medoid} on held-out distance ($p=0.0001$), finger error ($p=0.0062$) and palm orientation ($p=0.027$). The verdict was NO-GO: no production change was made.
+
+A second experiment, on three signs from a single studio signer and using leave-one-take-out (an easier test, so its numbers are optimistic), gave a mixed result: one sign inconclusive, one favouring the medoid, one favouring DBA. No significance was claimed, because five or six folds cannot support it; the conclusion is that three signs from one signer cannot overturn the held-out result.
+
+\section{Handshape clarity}\label{sec:r-hand}
+Signs recorded on a phone have hands spanning only 50--67 pixels, against 132--147 pixels in the studio session; MediaPipe's hand model is trained at 224 pixels. The existing quality gate reported 96--102\% finger range retained for every such sign, but it measured world space (Section~\ref{sec:smooth}). Re-measured in the hand-local frame, a first estimate that the canonicals kept only 25--42\% of their takes' articulation proved to be wrong, because it compared against uncorrected takes whose palm-flip artefacts inflate articulation; against the takes as production actually uses them, retention is 52--351\%. Values above $100\%$ matter as much as those below: the average had \emph{invented} finger movement that no take performed. The shipped change improved measured clarity by $17\%$ and held-out handshape error by $6.7\%$. It does not make the fingers crisp, and the dominant limit is not fixable in software: the detail was never captured, and the remedy is footage with larger hands.
+
+\section{Continuous signing experiments}\label{sec:r-cont}
+Continuous signing was prototyped behind a feature flag that remains \emph{off}. The series asked, in turn, whether the avatar could be moved directly from one sign into the next without returning to rest, and whether the joins were good enough to ship. The outcomes were negative, and are summarised honestly.
+\begin{itemize}
+\item A proportion difference between the signer and the avatar was investigated and found not to reach the avatar, so no runtime refit was needed.
+\item A missing hand in a take is a limit that duration adaptation cannot cross; four such cases were shown to be unrecoverable from the data, and nine collapsed left hands turned out to lie below the camera frame.
+\item The shipped transitions fail a static-handshape gate for one shared, traced cause. Three families of finger-smoother policy and a family of blend-ramp schedules each traded one defect for another, and the schedule family is exhausted.
+\item Two finger-interpolation designs were tested on fresh, independently selected boundaries. The first failed outright; the corrected one cleared every distortion guard but was rejected by a single guard on the joins, by one hand in 400, and the guard was not loosened after the fact.
+\end{itemize}
+The decision is to keep continuous signing off. The case for one further, pre-registered replication is strong; the case for a prototype is not yet made.
+
+\section{Translation fidelity}\label{sec:r-sem}
+The semantic pipeline of Section~\ref{sec:semantic} was evaluated on 76 cases covering negation, questions, names, quantities, tense, possessives, role-shifting pronouns and phrase equivalence, together with equivalence groups that must give the same result. The 59 automated tests in the suite pass. To check that the tests themselves are sensitive, 13 deliberate breakages were introduced into the matcher one at a time; 12 were caught, and the survivor was an unreachable defensive sort.
+
+Table~\ref{tab:sem} shows representative before-and-after behaviour for the local model on the shipped vocabulary.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}p{3.3cm}p{4.3cm}p{6.3cm}@{}}
+\toprule
+Input & Before & After\\
+\midrule
+I am not hungry & \code{IM\_SORRY NO IM\_HUNGRY} & \code{I NO}; \emph{hungry} refused (the first-person sign cannot be assumed when other words surround it) and reported; fidelity \emph{partial}\\
+He is hungry & \code{HE IM\_HUNGRY} & \code{HE}; \emph{hungry} refused for the same reason and reported; \emph{partial}\\
+Yesterday I went to school & \code{TODAY SCHOOL GO} & \code{I GO SCHOOL}; \emph{yesterday} reported (the only time sign is \code{TODAY}) and a warning that the signs carry no tense; \emph{partial}\\
+Do you have a question? & \code{DO\_YOU\_HAVE\_A\_PROBLEM} & \code{YOU}; \emph{have} and \emph{question} reported as having no sign; marked as a question; \emph{partial}\\
+I work at night & \code{I GOOD\_NIGHT} & \code{I}; \code{GOOD\_NIGHT} refused because ``night'' counts as that farewell only as a whole utterance; \emph{work}, \emph{at} and \emph{night} reported; \emph{partial}\\
+I am hungry & \code{IM\_HUNGRY} & \code{IM\_HUNGRY}; \emph{complete}\\
+\bottomrule
+\end{tabular}
+\caption{Examples from the audit. The legacy pipeline accepted any gloss that existed; the semantic pipeline accepts a sign only when a rule licenses it and reports everything else. The ``before'' column was recorded with the local language model on the shipped vocabulary; the ``after'' column was produced by running the semantic pipeline in its deterministic (rules-only) mode on the same sentences, and the live response also carries the full trace.}
+\label{tab:sem}
+\end{table}
+
+The rule that decides these cases is deliberately conservative. A shorter or more fluent-looking sign sequence is never preferred over a faithful one, and the system makes no claim that the output is grammatical \isl: it keeps source order and reports what it could not sign.
+
+\section{Coverage of real lectures}\label{sec:r-cov}
+Coverage was measured early in the project and is a cautionary result. On three real lectures (160 segments, 1,580 words, transcribed with Whisper \code{base}) and the then 25-sign vocabulary, the application reported \textbf{72.5\%} of segments as ``signable'', but only \textbf{12.2\%} of the spoken words actually received a sign. The reported figure counted a segment as signable if it contained any matched sign, and $68.1\%$ of segments matched on pronouns alone, which are function words that tell a viewer nothing about the sentence they came from; only 3 of 160 segments (1.9\%) had half their words covered. The figure on screen overstated what reached the viewer by about six times. Both numbers were arithmetically right and measured different things, and the one displayed was the flattering one. The measurement tool is in the repository (\code{offline/tools/coverage.py}); coverage with the present 61-sign library has not been re-measured for this report, and word coverage will remain low until the vocabulary grows by a large factor.
+
+\section{Sign Training Studio}\label{sec:r-studio}
+The Studio was tested end to end on real recordings and with 98 automated tests. Extraction of three clips took about 35 seconds. For existing signs, the check that decides whether the original takes can be reused rebuilds the sign from the takes on disk and compares it with the shipped motion, with a tolerance of $0.03$. Of the 61 shipped signs, 46 have their takes on disk and 15 greetings and pronouns do not. Representative differences were $0.000$ for \emph{tea}, $0.008$ for \emph{eat} and $0.018$ for \emph{I help you}; \emph{hello}, whose takes were matched by name, differed by $0.118$ and so is extended using its existing average as one take. In use, a new sign (\emph{I help you} as spoken by the lecturer), an extension of an existing sign (\emph{do you have a problem}, with five original takes verified) and a replacement (\emph{pleased}) were each carried through to the avatar, and the avatar played the new signs from the Studio's own files immediately.
+
+Use also exposed a data problem rather than a software one: the same recordings had been uploaded under three different signs (\emph{happy}, \emph{hello}, \emph{pleased}), so \emph{happy} played the \emph{pleased} motion. The Studio now flags a video that appears under two signs, which is exactly the situation in which a non-technical user cannot see the mistake.
+
+\section{Lecture transcription at length}\label{sec:r-lecture}
+A 47-minute-44-second lecture was transcribed completely into 499 timed phrases, at about $40\times$ real time on the development laptop's GPU (an RTX 5070 laptop part, 8\,GB) and about $16\times$ on the CPU with 8-bit weights. A six-minute sample lecture is transcribed in about one minute on the page. The 47-minute recording was made by repeating the six-minute sample lecture eight times; every repetition produced within $6\%$ of the same word count, with no stuck repeats and no gaps at the chunk boundaries. On this basis a three-hour lecture is estimated at about 5 minutes on the GPU and 11 minutes on the CPU; this is an extrapolation, not a measurement. Fourteen automated tests cover cut placement, timestamp offsets, language pinning, progress, limits, background jobs, failure reporting and the one-job-at-a-time rule. The longest real recording tested is therefore 47 minutes; the design is for recordings of three hours and more, and the limits (8 hours, 8\,GB) allow it, but a multi-hour recording has not been run and the report does not claim it.
+
+\section{Embeddable widget and scrubbing}\label{sec:r-widget}
+A comparison with a published \isl{} web-avatar system (SignPlug) showed two missing pieces, which were added without changing existing pages: an embeddable signing widget and a scrubbable timeline. In the development server the widget signed a phrase to completion with no console errors, and keyboard scrubbing on both the widget and the Signs tab jumped to a frame, held still, and resumed on Play. The type-check shows no errors and the production build includes the widget. It was not tested inside a real third-party site or by touch on a phone, and it does not load signs built in the Studio.
+
+\section{Tests and build health}
+The Python test suites (59 translation, 98 Studio, 14 long-lecture tests) pass. The front end type-checks with 0 errors; its test run has 278 passing and 2 failing tests, both in the hand-clearance module, that predate this work and were not changed. They are reported here rather than hidden.
+
+\section{Discussion and limitations}\label{sec:limits}
+The results are encouraging as engineering measurements, and the pipeline is reproducible. The following limitations bound them.
+\begin{itemize}
+\item \textbf{No user evaluation, and no expert review.} Intelligibility to Deaf or \isl-fluent users has not been measured, and every sign card carries an ``unverified'' badge for this reason. None of the semantic rules is a claim about \isl{} grammar.
+\item \textbf{Small vocabulary.} With 61 signs, most words in a lecture are reported as unsupported. The amount of a lecture that is signed is set by the library and not by the transcription.
+\item \textbf{One direction only.} The system turns text and speech into signs; it does not recognise signing.
+\item \textbf{No non-manual markers.} Only idle blinking and brow posture are animated; facial expression and mouthing, which are grammatically important in \isl, are not signed.
+\item \textbf{Framing of the source video.} Hips out of frame make a clip unusable for hip-rooted normalisation; small hands limit handshape detail; one signer, one session confounds the sign with the signer.
+\item \textbf{Position-based retargeting} cannot recover twist about a bone's own axis, and monocular capture is depth-ambiguous.
+\item \textbf{Studio.} It collects clips and processes motion; it does not train a model, runs locally, and a publish-and-review step for multi-user deployment has not been built.
+\item \textbf{Lecture mode.} Tested up to 47 minutes; the audio quality, accents and subject vocabulary of real classrooms have not been tested; the first translation after the language model starts takes about 30 seconds.
+\end{itemize}
+
+% ===== chapters/05_conclusions =====
+\chapter{Conclusions and future work}\label{ch:concl}
+
+\section{Conclusions}
+This project demonstrates the technical feasibility of producing visually plausible \isl{} signing motion by capturing ordinary single-camera video, combining many takes of each sign into one representative motion, and retargeting it onto a rigged avatar with a small set of well-understood corrections. The design keeps a clean separation between an offline producer and an online consumer and reuses established methods --- DTW, DTW barycenter averaging, quaternion orientation averaging and two-bone inverse kinematics --- rather than ad-hoc tuning.
+
+The second half of the project turned that pipeline into something people other than its developer can use. The library grew from 17 to 61 signs. English-to-gloss translation was changed so that it can no longer change a sentence's meaning silently: every word is signed, deliberately dropped or reported, and a language model may only propose. A Sign Training Studio lets a non-technical person create, replace and extend signs and see them on the avatar at once, without claiming that any model was trained. A lecture mode transcribes recorded lectures in timed chunks, reports progress, and signs along with the transcript; it was shown on a 47-minute lecture and is designed for several hours.
+
+Equally important, controlled experiments were used to decide what \emph{not} to change. The barycenter average was confirmed against the medoid under signer-held-out evaluation, a handshape gate that had been measuring the wrong thing was replaced, and continuous signing was left switched off because the candidates that were built did not pass the guards fixed in advance. The system remains a prototype, bounded by the limitations in Section~\ref{sec:limits}.
+
+\section{Future work}\label{sec:future}
+\begin{itemize}
+\item \textbf{Expert review and evaluation with signers.} The most important next step is a study with \isl-fluent and Deaf participants, and a review of every sign and every translation rule by an \isl{} expert. All signs are currently marked unverified, and all rules in the policy file are marked unreviewed.
+\item \textbf{Grow the vocabulary} by a large factor, which is the main determinant of how much of a lecture is signed. The Studio exists for this purpose; what is needed is footage.
+\item \textbf{Better footage.} Full-body framing with the hips in view, hands large enough in frame, several signers per sign, and clips that start and end cleanly.
+\item \textbf{Fingerspelling} for names and unsupported words; until then unsupported words are reported. A public character-level image dataset (alphabet and digits, still images) was reviewed from its documentation and is not usable for motion; at most it could seed static handshapes, and it was not downloaded or integrated.
+\item \textbf{Show unsupported words on the page.} The backend already returns them; the interface does not yet display them.
+\item \textbf{Test lecture mode on real multi-hour classroom recordings}, with real accents, noise and subject vocabulary, and re-measure word coverage with the 61-sign library.
+\item \textbf{Multi-user Studio.} Logins, HTTPS, a review step before a sign becomes public, and storage, if the Studio is to be run by several people on a server.
+\item \textbf{Non-manual markers and continuous signing.} Facial capture; and a pre-registered replication of the finger-interpolation design before any prototype is shipped.
+\item \textbf{Replace the avatar} with a model chosen for signing, judged on hand articulation and limb proportion.
+\item \textbf{A manual pose-correction tool} for wrist and finger errors, and loading Studio-built signs in the widget.
+\end{itemize}
+
+% ===== chapters/06_recommendations =====
+\chapter{Recommendations}\label{ch:reco}
+
+The items below are decisions and working practices rather than development tasks; the tasks themselves are listed in Section~\ref{sec:future}.
+
+\begin{itemize}
+\item \textbf{Evaluation before expansion.} Geometric measurement cannot tell whether a sign reads correctly. An expert-review loop should exist before the vocabulary is scaled, otherwise a systematic error is replicated across every new sign before anyone notices.
+\item \textbf{Fix the capture protocol in writing.} How many takes, from how many signers, in what framing, under what screening rule, should be settled and recorded, so that signs added later are combined on the same basis as the ones already built. The measurement of Table~\ref{tab:framing} is the strongest argument for putting the framing requirement first.
+\item \textbf{Keep the claims honest.} Describe the Studio as collecting clips and processing motion, not as training; describe the avatar as unverified until an expert says otherwise; report unsupported words rather than substituting a nearby sign.
+\item \textbf{Pre-register experiments.} State the hypothesis, the data and the pass/fail guard before measuring, and do not loosen a guard afterwards. The negative results in this report are the reason the working system was left unchanged.
+\item \textbf{Preserve the offline/online separation.} It keeps the runtime simple and lets the capture pipeline evolve independently.
+\item \textbf{Run the Studio locally until a review step exists.} A sign from an unreviewed clip should not become visible to other users automatically; check also that one set of recordings is not uploaded under several signs.
+\item \textbf{Respect data and model licences.} The SMPL-X model, the public corpora and the provider's recordings carry usage terms that should be checked before any derived asset is published; recordings show signers' faces and should not be shown beyond their intended audience.
+\item \textbf{Warm up before demonstrations.} The first translation after the language model starts takes about 30 seconds; load a lecture transcript in advance.
+\end{itemize}
+
+
+\appendix
+% ===== chapters/A_vocabulary =====
+\chapter{Sign vocabulary}\label{app:vocab}
+
+The library holds the 61 signs in Table~\ref{tab:vocab}, grouped by kind of entry. Each gloss maps to one captured, combined motion file (a skeleton stream and a baked GLB). None has been reviewed by an \isl{} expert. The grouping is for readability and does not record where each sign's footage came from; that provenance is kept in each sign's quality record in the repository.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}p{3.6cm}p{10.6cm}@{}}
+\toprule
+Group & Glosses\\
+\midrule
+Greetings and courtesy & HELLO, ALRIGHT, GOOD\_MORNING, GOOD\_AFTERNOON, GOOD\_EVENING, GOOD\_NIGHT, HOW\_ARE\_YOU, THANK\_YOU, PLEASED\\
+Pronouns & I, YOU, HE, SHE, IT, WE, YOU\_PLURAL, THEY\\
+Sentences and phrases & DO\_YOU\_HAVE\_A\_PROBLEM, DO\_YOU\_UNDERSTAND, DOUBT\_IS\_CLEAR, I\_HAVE\_A\_DOUBT, I\_HELP\_YOU, I\_M\_HUNGRY, I\_M\_SORRY, PLEASE\_COME\_TO\_TATA\_MOTORS, TODAY\_S\_LECTURE, YOU\_ARE\_BEAUTIFUL, YOU\_DID\_A\_MISTAKE\\
+Single words & BROTHER, COME, DRINK, EAT, FATHER, FOOD, FRIEND, GO, GOODBYE, HELP, HOME, HOSPITAL, MARKET, MOTHER, NO, PLEASE, READ, SCHOOL, SISTER, SIT, SORRY, STAND, STOP, STUDENT, TEA, TEACHER, TODAY, WATER, WHAT, WHEN, WHERE, WRITE, YES\\
+\bottomrule
+\end{tabular}
+\caption{The 61 signs in the library. The grouping is by kind of entry and is not a linguistic classification.}
+\label{tab:vocab}
+\end{table}
+
+The written forms that select a sign (for example ``hi'' or ``hey'' for HELLO, ``me'' and ``my'' for I) are kept in the vocabulary manifest and in the alias policy file, and are matched longest phrase first.
+
+% ===== chapters/B_reproduce =====
+\chapter{Reproducing the system}\label{app:repro}
+
+The system is four processes, each started from the project root. The first three serve the learning page; the fourth is the local Sign Training Studio. A local language model (Ollama) must be running for the language-model proposals; without it the translator falls back to its rules.
+
+\begin{itemize}
+\item \textbf{Front end} (serves the avatar and learning pages):\\
+\code{npm --prefix frontend run dev}, then open \code{http://localhost:5173/learn.html}.
+\item \textbf{Gloss backend:}\\
+\code{python -m uvicorn backend.app:app --port 8000}
+\item \textbf{Lecture service:}\\
+\code{.venv/Scripts/python -m uvicorn lecture.app:app --port 8002}
+\item \textbf{Sign Training Studio} (local only):\\
+\code{python -m offline.studio.server}
+\end{itemize}
+
+The Studio tab appears on the learning page only when the Studio service answers its health check. The environment variable \code{GLOSS\_PIPELINE=legacy} restores the original translator; the lecture limits are set with \code{LECTURE\_MAX\_DURATION\_S} and \code{LECTURE\_MAX\_UPLOAD\_MB}.
+
+\paragraph{Tests.}
+\begin{itemize}
+\item \code{python -m unittest tests.test\_semantic\_gloss tests.test\_studio tests.test\_lecture\_long -v}
+\item \code{npx tsc --noEmit} (from \code{frontend/}), and \code{npm --prefix frontend test}.
+\end{itemize}
+
+\paragraph{Measuring coverage.} \code{python offline/tools/coverage.py transcript.json} reports word coverage and the share of segments matched on pronouns alone.
+
+% ===== chapters/C_timeline =====
+\chapter{Timeline of the work}\label{app:timeline}
+
+The table summarises the work month by month. Dates are those of the project's changelog and commit history.
+
+\begin{longtable}{@{}p{2.6cm}p{12cm}@{}}
+\toprule
+Period & Work\\
+\midrule
+\endhead
+August 2026 & The extraction, alignment and retargeting pipeline described in the mid-semester report (first commit 12 August).\\
+September 2026 & Lecture mode begins (download and speaker-detection fixes, avatar lag control, orbit and zoom). Pronoun and plural signs added; palm flips, fingers and hand averaging corrected; elbow solved by inverse kinematics; hands kept apart; smoothing judged on jerk. English-to-gloss translation with a local model. Placeholder avatar replaced; experimental SMPL-X viewer and mid-semester report (18 September).\\
+October 2026 & Coverage measured on real lectures (72.5\% reported against 12.2\% actual). Reference architecture read and compared. Dictionary tooling. The 40-word corpus ingested (3 of 40 shipped at first; framing identified as the cause), handshape clarity studied, studio sessions rebuilt, 26 ISL500-derived signs and 4 single-take signs added (30 October). Per-sign quality records.\\
+Early November 2026 & Controlled experiments M1--M2.16: averaging method ablation, recovery of hand data, continuous-signing prototype behind a flag, blinded review package, and the finger-interpolation designs; none promoted.\\
+Mid November 2026 & Semantic English-to-gloss pipeline (audit, rules, 59 tests). Sign Training Studio (new, replace, extend; automatic processing; live signs on the avatar; 98 tests).\\
+Late November 2026 & Lecture links with a plain message for sites that cannot be read; long-lecture mode (chunked transcription, background jobs with progress, 8-hour limit; 14 tests).\\
+December 2026 & Demonstration script prepared for the data provider; embeddable widget and scrubbable timeline added after a comparison with a published \isl{} avatar system; this report and the presentation.\\
+\bottomrule
+\end{longtable}
+
+
+% ===== chapters/references =====
+\begin{thebibliography}{99}
+\addcontentsline{toc}{chapter}{References}
+
+\bibitem{stokoe1960} W.~C.~Stokoe, \emph{Sign Language Structure: An Outline of the Visual Communication Systems of the American Deaf}, Studies in Linguistics, Occasional Papers 8, University of Buffalo, 1960.
+
+\bibitem{zeshan2003} U.~Zeshan, ``Indo-Pakistani Sign Language grammar: a typological outline,'' \emph{Sign Language Studies}, vol.~3, no.~2, pp.~157--212, 2003.
+
+\bibitem{kipp2011} M.~Kipp, A.~Heloir and Q.~Nguyen, ``Sign language avatars: animation and comprehensibility,'' in \emph{Intelligent Virtual Agents (IVA)}, Lecture Notes in Computer Science, vol.~6895, Springer, 2011, pp.~113--126.
+
+\bibitem{mediapipe2019} C.~Lugaresi \emph{et al.}, ``MediaPipe: a framework for building perception pipelines,'' arXiv:1906.08172, 2019.
+
+\bibitem{smpl2015} M.~Loper, N.~Mahmood, J.~Romero, G.~Pons-Moll and M.~J.~Black, ``SMPL: a skinned multi-person linear model,'' \emph{ACM Transactions on Graphics (Proc.\ SIGGRAPH Asia)}, vol.~34, no.~6, 2015.
+
+\bibitem{smplx2019} G.~Pavlakos \emph{et al.}, ``Expressive body capture: 3D hands, face, and body from a single image,'' in \emph{Proc.\ IEEE/CVF CVPR}, 2019.
+
+\bibitem{sakoe1978} H.~Sakoe and S.~Chiba, ``Dynamic programming algorithm optimization for spoken word recognition,'' \emph{IEEE Transactions on Acoustics, Speech, and Signal Processing}, vol.~26, no.~1, pp.~43--49, 1978.
+
+\bibitem{petitjean2011} F.~Petitjean, A.~Ketterlin and P.~Gan\c{c}arski, ``A global averaging method for dynamic time warping, with applications to clustering,'' \emph{Pattern Recognition}, vol.~44, no.~3, pp.~678--693, 2011.
+
+\bibitem{markley2007} F.~L.~Markley, Y.~Cheng, J.~L.~Crassidis and Y.~Oshman, ``Averaging quaternions,'' \emph{Journal of Guidance, Control, and Dynamics}, vol.~30, no.~4, pp.~1193--1197, 2007.
+
+\bibitem{whisper2023} A.~Radford \emph{et al.}, ``Robust speech recognition via large-scale weak supervision,'' in \emph{Proc.\ ICML}, 2023.
+
+\bibitem{include2020} A.~Sridhar, R.~G.~Ganesan, P.~Kumar and M.~Khapra, ``INCLUDE: a large scale dataset for Indian Sign Language recognition,'' in \emph{Proc.\ ACM Multimedia}, 2020.
+
+\end{thebibliography}
+
+
+\end{document}

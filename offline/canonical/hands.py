@@ -55,11 +55,22 @@ MAX_DEG_PER_S = 900.0
 # degrees, which is what the first version of this module let through.
 MAX_FINGER_DEG_PER_S = 700.0
 
-# Floor on the hand's rotation-space smoothing width, in frames. The barycenter
-# steps between adjacent reference frames wherever warp membership changes, and
-# that is present even where the per-sign width comes out at 0 — which is chosen
-# on whole-clip jitter, a statistic a single-frame step barely moves.
-MIN_HAND_SMOOTH = 1.2
+# Floor on the hand's rotation-space smoothing width. The barycenter steps
+# between adjacent reference frames wherever warp membership changes, and that
+# is present even where the per-sign width comes out at 0 — which is chosen on
+# whole-clip jitter, a statistic a single-frame step barely moves.
+#
+# Stated in MILLISECONDS, not frames. A warp step spans one reference frame
+# whatever the rate, but ramping it is a question of how long the eye is given
+# to accept the movement, which is physical. 1.2 frames was tuned at 25fps, so
+# the floor is 48ms and a 50fps clip got 24ms — half the ramp for the same
+# artefact. 25fps still resolves to exactly 1.2 frames.
+MIN_HAND_SMOOTH_MS = 48.0
+
+
+def min_hand_smooth(fps: float) -> float:
+    """The rotation-smoothing floor in frames, at this clip's rate."""
+    return MIN_HAND_SMOOTH_MS / 1000.0 * fps
 
 # A take whose hand could not be solved for most of its frames is not a noisier
 # input, it is a wrong one — the same reasoning the dropout screen already
@@ -385,7 +396,7 @@ def stabilize_hands(
         # follow rather than a cliff it can never catch up with. Run the other
         # way round, the limiter met the cliff first and lagged so far behind
         # that it was still climbing when the hold arrived.
-        width = max(smooth, MIN_HAND_SMOOTH)
+        width = max(smooth, min_hand_smooth(fps))
         q = _smooth_quat(q, width)
         dirs = _smooth_unit(dirs, width)
 
@@ -502,16 +513,157 @@ def blend_hands(
     return out
 
 
+# --------------------------------------------------------------------- screening
+#
+# A hand may be left out of a take's quality score only when the evidence says it
+# was never in the sign at all. The bar is deliberately high, because the failure
+# mode it guards against -- excusing a SIGNING hand the tracker lost -- silently
+# admits a take whose performance is half missing.
+
+# Share of frames whose finger landmarks sit on top of the wrist. MediaPipe emits
+# a joint whether or not it saw one, so an undetected hand arrives collapsed; this
+# is what "the tracker never found this hand" looks like in the data. Measured:
+# idle untracked hands 95-100%, hands the tracker held 0-11%.
+UNUSED_MIN_COLLAPSE = 0.98
+
+# How high the wrist rides above its own lowest point, in hip->head units, for
+# the hand to count as parked at the side.
+#
+# This is the POSITIVE evidence, and it is needed because "not detected" on its
+# own proves nothing about whether the arm was working -- the wrist comes from
+# the pose model, which tracks independently of the hand model. Measured across
+# the October set: hands that are signing ride 0.21-0.64, idle hands 0.03-0.10.
+# 0.15 sits in that gap.
+#
+# It is NOT sufficient by itself and is never used alone: i_m_hungry's left hand
+# rides at 0.115 while clearly participating, and you_did_a_mistake's left is
+# parked at 0.07 yet fully tracked. Only the conjunction with "never detected at
+# all" separates the cases.
+UNUSED_MAX_HEIGHT = 0.15
+
+
+def _collapse_and_height(data: np.ndarray, index: dict[str, int], side: str) -> tuple[float, float]:
+    """(share of frames with the fingers on the wrist, wrist rise above its floor)."""
+    hand = data[:, index[f"{side}Hand"], :]
+    knuckles = [index.get(f"{side}{f}1") for f in ("Thumb", "Index", "Middle", "Ring", "Pinky")]
+    knuckles = [k for k in knuckles if k is not None]
+    if not knuckles:
+        return 0.0, 1.0
+    spread = np.linalg.norm(data[:, knuckles, :] - hand[:, None, :], axis=2).mean(axis=1)
+    collapse = float((spread < 1e-4).mean())
+
+    wrist = data[:, index[f"{side}Wrist"], 1]
+    if "head" in index and "hips" in index:
+        scale = float(np.linalg.norm(
+            data[:, index["head"], :] - data[:, index["hips"], :], axis=1).mean())
+    else:
+        scale = 1.0
+    rise = float((wrist.mean() - wrist.min()) / max(scale, 1e-9))
+    return collapse, rise
+
+
+def classify_hands(
+    data: np.ndarray,
+    joint_names: tuple[str, ...],
+    parents: dict[str, str | None],
+    fps: float,
+) -> tuple[dict[str, str], dict[str, dict]]:
+    """Label each hand 'active', 'unused' or 'uncertain', with the evidence.
+
+    'unused' requires ALL of:
+      - not one frame produced a usable palm basis (fraction == 1),
+      - that failure is a single unbroken run covering the whole clip, so the
+        hand was absent throughout rather than lost partway,
+      - the fingers are collapsed onto the wrist in essentially every frame,
+      - the wrist stays parked low (see UNUSED_MAX_HEIGHT),
+      - and the OTHER hand was solved at least sometimes, because if neither
+        hand was found there is no sign to keep.
+
+    Anything undetected that fails the positional evidence is 'uncertain', not
+    'unused': the data cannot tell an unused hand from a signing hand the
+    tracker lost, and the caller is expected to reject rather than guess.
+
+    A hand that was detected at all is 'active' however little it moved -- a
+    still hand can be holding a handshape, and `you_did_a_mistake` has a fully
+    tracked left hand parked lower than some blocked signs' signing hands.
+    """
+    index = {n: i for i, n in enumerate(joint_names)}
+    _, report = stabilize_hands(data, joint_names, parents, fps)
+
+    evidence: dict[str, dict] = {}
+    for side in ("l", "r"):
+        r = report.get(side)
+        if r is None:
+            evidence[side] = {"present": False}
+            continue
+        collapse, rise = _collapse_and_height(data, index, side)
+        evidence[side] = {
+            "present": True,
+            "fraction": float(r["fraction"]),
+            "never_solved": r["fraction"] >= 1.0,
+            "one_run": r["longest_run"] >= r["frames"],
+            "collapse": collapse,
+            "wrist_rise": rise,
+        }
+
+    classes: dict[str, str] = {}
+    for side in ("l", "r"):
+        e = evidence[side]
+        other = evidence["r" if side == "l" else "l"]
+        if not e.get("present"):
+            classes[side] = "uncertain"
+            continue
+        if not e["never_solved"]:
+            classes[side] = "active"
+            continue
+        # Never solved. Is there evidence it was simply not in the sign?
+        other_usable = other.get("present") and other.get("fraction", 1.0) < 1.0
+        if (e["one_run"] and e["collapse"] >= UNUSED_MIN_COLLAPSE
+                and e["wrist_rise"] <= UNUSED_MAX_HEIGHT and other_usable):
+            classes[side] = "unused"
+        else:
+            classes[side] = "uncertain"
+    return classes, evidence
+
+
+def screen_unsolved(
+    data: np.ndarray,
+    joint_names: tuple[str, ...],
+    parents: dict[str, str | None],
+    fps: float,
+) -> tuple[float, dict[str, str], dict[str, dict]]:
+    """Unsolved fraction over the ACTIVE hands, plus how each hand was classified.
+
+    Returns (fraction, classes, evidence). The fraction is still the worst over
+    the hands that count, so the existing MAX_UNSOLVED_FRACTION applies to every
+    active hand exactly as before; the only change is which hands count. An
+    'uncertain' hand returns 1.0, which rejects the take.
+    """
+    classes, evidence = classify_hands(data, joint_names, parents, fps)
+    if any(c == "uncertain" for c in classes.values()):
+        return 1.0, classes, evidence
+    active = [evidence[s]["fraction"] for s, c in classes.items()
+              if c == "active" and evidence[s].get("present")]
+    if not active:
+        return 1.0, classes, evidence
+    return max(active), classes, evidence
+
+
 def unsolved_fraction(
     data: np.ndarray,
     joint_names: tuple[str, ...],
     parents: dict[str, str | None],
     fps: float,
 ) -> float:
-    """Fraction of frames whose hand orientation could not be solved.
+    """Fraction of frames whose hand orientation could not be solved, WORST hand.
 
     The screening counterpart to `stabilize_hands`: same test, no repair. High
     values mark the takes where the tracker never held a stable palm.
+
+    Unchanged, and deliberately so: it reports the worst hand whatever that hand
+    was doing. `screen_unsolved` is the one that decides which hands should count
+    toward a take's acceptance. Keeping them separate means this stays a plain
+    measurement that other callers can rely on.
     """
     _, report = stabilize_hands(data, joint_names, parents, fps)
     return max((v["fraction"] for v in report.values()), default=0.0)

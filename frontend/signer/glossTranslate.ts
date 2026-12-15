@@ -39,7 +39,8 @@ export interface GlossResult {
   readonly source: 'llm' | 'matcher';
 }
 
-const BY_GLOSS = new Map(SIGN_LIBRARY.map((entry) => [entry.gloss, entry]));
+// Built per call: the library can grow at runtime (registerSigns).
+const byGloss = () => new Map(SIGN_LIBRARY.map((entry) => [entry.gloss, entry]));
 
 export async function translateToSigns(text: string): Promise<GlossResult> {
   const fallback = (): GlossResult => ({ matches: matchSigns(text), source: 'matcher' });
@@ -69,6 +70,7 @@ export async function translateToSigns(text: string): Promise<GlossResult> {
     // is dropped rather than trusted — the backend already filters, so this is
     // the second of two independent checks on the same guarantee.
     const matches: SignMatch[] = [];
+    const BY_GLOSS = byGloss();
     for (const gloss of data.glosses) {
       const entry = BY_GLOSS.get(gloss);
       if (entry) matches.push({ entry, text: entry.words[0] });

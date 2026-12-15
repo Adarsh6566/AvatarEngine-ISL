@@ -1,0 +1,41 @@
+\chapter{Introduction}
+
+\section{Background and motivation}
+Indian Sign Language (\isl) is a primary means of communication for a large part of the Deaf and hard-of-hearing community in India. It is a full natural language rather than a manual code for English, a point Chapter~\ref{ch:lit} develops because it is the reason a word-for-word mapping from text to signs will not do. Much of its meaning is carried by the hands --- their shape, placement and movement --- and also by non-manual elements such as facial expression. Text remains a barrier for many signers, and one way to help is a signing avatar: a 3D character that performs signs on demand.
+
+Compared with pre-recorded human video, an avatar is compact and reusable and can be re-posed, re-lit and re-timed; compared with hand-drawn animation, it can in principle be driven directly by real signing. A classroom adds a second need. Lectures are long, spoken, and mostly not available as sign-language video, so a system that can follow a recorded lecture and sign along would address a concrete gap. This project is a step in that direction, scoped honestly as a working prototype rather than a finished product.
+
+\section{The problem}
+Producing signing motion that is actually readable is difficult. Hand-authoring each sign by keyframe is slow, does not scale to a real vocabulary, and tends to look stiff. The alternative pursued here is to capture motion from ordinary single-camera \isl{} video and replay it on the avatar --- a monocular, video-based form of motion capture that needs no special hardware, only a camera clip and a landmark detector. This convenience has a cost: monocular capture is noisy and depth-ambiguous, different signers perform the same sign differently, and motion captured from a human body does not map cleanly onto an avatar whose limbs are proportioned differently.
+
+Two further problems appeared once the avatar worked and were the main subject of the second half of the project.
+\begin{itemize}
+\item \textbf{Meaning.} A language model that is asked to turn an English sentence into signs will sometimes return a sign that exists but means something else, or silently drop words. A signing avatar that does this misleads its viewer more than one that says ``I cannot sign this''.
+\item \textbf{Scale and ownership.} A vocabulary of a few dozen signs is built by one developer running scripts. It only grows if people who are not developers can add signs, and if the avatar can perform a new sign immediately.
+\end{itemize}
+
+\section{Objectives}
+The objectives of the first half of the project (reported at the mid-semester stage) were:
+\begin{itemize}
+\item to build an offline capture pipeline that turns monocular \isl{} video into clean, avatar-ready skeletal motion for each sign;
+\item to combine many recorded takes of a sign into one representative motion;
+\item to retarget that motion onto a rigged avatar so the hands land where they should, without interpenetrating and without visible jitter;
+\item to provide a text-to-sign prototype; and
+\item to explore a higher-fidelity body model (SMPL-X) as a strictly additive experiment.
+\end{itemize}
+The objectives added in the second half are:
+\begin{itemize}
+\item to ingest further signs from public \isl{} corpora and from a data provider, and to record honestly what survives screening and why;
+\item to make English-to-gloss translation preserve meaning --- negation, questions, names, quantities --- and to report what it cannot sign;
+\item to provide a Sign Training Studio so that a non-technical user can create, replace and extend signs, with the avatar able to perform the result at once;
+\item to provide a lecture mode that transcribes recorded lectures of any realistic length and signs along with them; and
+\item to test, by controlled experiment, whether proposed improvements to the capture and rendering pipeline are real, and to record the ones that are not.
+\end{itemize}
+
+\section{Scope and status}
+The library holds 61 signs: the original 17 greetings and pronouns, signs built from a studio recording session, and signs ingested from public corpora (Appendix~\ref{app:vocab}). This is still a constrained-vocabulary demonstrator and not a general English-to-\isl{} translator: it signs the words it has signs for and reports the rest. The shipping avatar is the VRM model \code{isl-avatar.vrm}, which replaced the temporary placeholder after the mid-semester report; the SMPL-X body remains an experimental, development-only path.
+
+The following are \emph{not} claimed anywhere in this report: that any sign has been validated by an \isl{} expert; that the avatar is intelligible to \isl{} users; that the system recognises signing (it works in one direction only, from text and speech to signs); or that the Studio trains a machine-learning model. The limitations are set out in Section~\ref{sec:limits}.
+
+\section{Organisation of the report}
+Chapter~\ref{ch:lit} reviews the methods and tools the project builds on. Chapter~\ref{ch:method} describes the system design and how each stage works, with the lecture-to-sign pipeline in Section~\ref{sec:lecture}. Chapter~\ref{ch:results} presents measurements and discusses them, including negative results and limitations. Chapter~\ref{ch:concl} draws conclusions and lists future work, and Chapter~\ref{ch:reco} gives practical recommendations. The appendices list the sign vocabulary, the steps to reproduce the system, and the month-by-month timeline of the work.

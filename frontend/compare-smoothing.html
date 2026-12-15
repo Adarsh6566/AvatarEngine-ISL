@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+      Dev-only smoothing comparison. Deliberately absent from
+      vite.config.ts rollupOptions.input, like smplx.html and rpm.html, so it is
+      served in development and never enters the production bundle.
+    -->
+    <title>smoothing comparison</title>
+    <style>
+      :root { color-scheme: dark; }
+      body {
+        margin: 0; background: #080c14; color: #c9d4e4;
+        font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      header { padding: 10px 14px; border-bottom: 1px solid #1d2635; }
+      h1 { margin: 0 0 2px; font-size: 14px; letter-spacing: .04em; }
+      #status { color: #7f8ea4; }
+      #row { display: flex; gap: 14px; padding: 14px; flex-wrap: wrap; }
+      .cell { display: flex; flex-direction: column; gap: 6px; }
+      .label { color: #7f8ea4; text-align: center; }
+      .bar { padding: 0 14px 14px; display: flex; gap: 12px; align-items: center; }
+      button {
+        background: #16202e; color: #c9d4e4; border: 1px solid #27354a;
+        border-radius: 5px; padding: 5px 12px; font: inherit; cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>SMOOTHING COMPARISON &mdash; production VRM</h1>
+      <div id="status">loading&hellip;</div>
+    </header>
+    <div id="row"></div>
+    <div class="bar">
+      <button id="play" type="button">Play</button>
+      <span id="frame">0 / 0</span>
+      <span style="color:#56657d">?a=&hellip;&amp;b=&hellip;&amp;view=hands</span>
+    </div>
+    <script type="module" src="/experiments/compareSmoothing.ts"></script>
+  </body>
+</html>

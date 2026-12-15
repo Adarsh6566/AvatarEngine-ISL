@@ -244,7 +244,11 @@
       .track {
         flex: 1; height: 6px; border-radius: 999px; background: var(--line);
         position: relative; overflow: hidden;
+        cursor: pointer; touch-action: none;
       }
+      /* The 6px bar is a thin target: the pad extends the hit area, not the look. */
+      .track::before { content: ""; position: absolute; inset: -8px 0; }
+      .track:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
       .track i { position: absolute; inset: 0 100% 0 0; background: var(--primary); transition: right .08s linear; }
 
       .rate {
@@ -345,6 +349,33 @@
         letter-spacing: .07em; color: var(--ink-faint);
         overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
       }
+      /* Validation status. Sits right of the gloss, or takes its place in the
+         two-column words group where the gloss is hidden. Deliberately legible
+         rather than decorative: a sign that has not been checked must not be
+         mistakable for one that has. */
+      .card .st {
+        margin-left: auto; flex: none;
+        display: inline-flex; align-items: center; gap: 4px;
+        font: 500 9px/1.4 "JetBrains Mono", ui-monospace, monospace;
+        letter-spacing: .08em; text-transform: uppercase;
+        color: var(--ink-faint); white-space: nowrap;
+      }
+      .card .st::before {
+        content: ""; width: 5px; height: 5px; border-radius: 50%;
+        background: currentColor; opacity: .55;
+      }
+      /* The unverified badge is hidden: with every sign at that status it was
+         61 identical labels carrying no per-sign information, and the legend
+         above the list already states it once. The element is still in the DOM
+         with its data-status and tooltip, so the moment a sign is promoted its
+         badge appears -- the display rule is on the weakest status, not on the
+         badge itself. */
+      .card[data-status="experimental"] .st { display: none; }
+      .card[data-status="geometrically_reviewed"] .st,
+      .card[data-status="linguistically_reviewed"] .st { color: var(--ink-soft); }
+      .card[data-status="production_validated"] .st { color: var(--primary); }
+      .card[data-status="production_validated"] .st::before { opacity: 1; }
+      .vnote { margin: 0; font-size: 10.5px; line-height: 1.45; color: var(--ink-faint); }
       .empty { padding: 20px 6px; color: var(--ink-faint); font-size: 13px; text-align: center; }
 
 
@@ -715,7 +746,7 @@
             <button class="icon" id="replayBtn" type="button" aria-label="Replay" disabled>
               <svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>
             </button>
-            <div class="track" aria-hidden="true"><i id="bar"></i></div>
+            <div class="track" id="track" role="slider" tabindex="0" aria-label="Position in the current sign" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="bar"></i></div>
             <div class="rate" id="rate" role="group" aria-label="Playback speed"></div>
           </div>
 
@@ -731,6 +762,12 @@
             <span class="n" id="vcount"></span>
           </div>
           <input id="filter" type="search" placeholder="Filter signs…" aria-label="Filter vocabulary" />
+          <!-- Every sign carries a validation status (data/sign_status.json).
+               The legend is here rather than in a tooltip because a badge
+               reading "unverified" on every row invites the reading that
+               something is broken, when what it means is that nobody has
+               certified the sign yet. -->
+          <p class="vnote" id="vnote"></p>
         </div>
         <div class="vlist" id="vlist"></div>
       </aside>
@@ -851,5 +888,7 @@
     <p class="sr" id="live" aria-live="polite"></p>
 
     <script type="module" src="/learn/main.ts"></script>
+    <!-- Sign Training Studio: adds a tab only when the local Studio server answers. -->
+    <script type="module" src="/studio/mount.ts"></script>
   </body>
 </html>

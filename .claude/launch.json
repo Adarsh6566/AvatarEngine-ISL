@@ -6,6 +6,13 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],
       "port": 5173
+    },
+    {
+      "name": "sign-studio",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "offline.studio.server"],
+      "env": { "STUDIO_ROOT": "C:/Users/DELL/AppData/Local/Temp/claude/3675b0e87b2498c6/10094c61-4d24-41a9-bfb8-7265f2901985/scratchpad/studio_e2e_lib" },
+      "port": 8003
     }
   ]
 }

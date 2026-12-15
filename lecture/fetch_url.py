@@ -145,6 +145,15 @@ def fetch(url: str, dest_dir: Path, max_height: int = 480, max_duration: float =
             # not after.
             info = ydl.extract_info(url, download=False)
         except Exception as e:
+            # "Unsupported URL" means yt-dlp has no reader for the site at all
+            # (Frame.io review links, Google Drive previews, most file-sharing
+            # pages): they serve an app, not a video. Say what to do instead of
+            # passing yt-dlp's message through.
+            if "Unsupported URL" in str(e):
+                raise FetchError(
+                    "This site can't be read from a link (it shows a web page, not a video). "
+                    "Download the video from the site, then use “Choose video…”."
+                ) from e
             raise FetchError(f"could not read {url}: {e}") from e
 
         if info is None:

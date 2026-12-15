@@ -4,6 +4,3116 @@ Every file modification in this repository is recorded here. See `AGENTS.md` §5
 
 ---
 
+## 2026-12-15 (publish snapshot)
+
+### `.gitignore`
+- Ignore `dist-mobile/` (29 MB of build output that `npm run build:mobile` regenerates).
+- Whole working tree committed as a full-state snapshot before the learn-page trim, so the trim is reversible.
+
+---
+
+## 2026-12-15 (report fix)
+
+### `report/endsem/chapters/04_results.tex`, `report/endsem_report_single.tex`
+- Fixed six table rows in the translation-fidelity table that ended in `\` instead of `\\`, which would not compile.
+
+---
+
+## 2026-12-14 (report audit) - end-semester report checked against the repository
+
+### `report/endsem/chapters/*.tex`, `report/endsem_report_single.tex`
+- Removed the CISLR reference (its details were not verified) and kept a plain mention of the corpus part; removed
+  "reference architecture informed the design", "Studio signs counted in the library" and "orientation and set-up"
+  (August), none of which the repository shows.
+- Corrected the lecture result to what was recorded (every repetition within 6% of the same word count, no stuck
+  repeats or gaps), marked the three-hour figures as an extrapolation, and softened the abstract's lecture-length claim.
+- Added what was missing: front end and widget section, scrub bar, lecturer detection, idle blinking and brow posture
+  (not "held at rest"), the reviewed character-level dataset as a not-integrated note, and a pose-correction tool as future work.
+
+---
+
+## 2026-12-11 (SignPlug comparison) - embeddable widget and a scrubbable timeline
+
+Compared against the SignPlug project page (ICVGIP 2026). Two missing pieces were added without changing existing
+behaviour; the rest are listed in `docs/WIDGET.md` as not built, with reasons.
+
+### `frontend/widget.html`, `frontend/widget/main.ts` (new)
+- A standalone signing player for iframes: avatar, optional text box, play/replay, scrub bar, speed, caption.
+  Query options and postMessage commands/events are documented in `docs/WIDGET.md`. Reuses `translateToSigns`,
+  `matchSigns` and `SIGN_LIBRARY` read-only; plays the existing baked GLBs.
+- Camera orbit is off by default so an embedded frame does not capture the host page's scrolling.
+### `frontend/embed/signplug-embed.js` (new)
+- Optional plain-JS helper: `SignPlug.mount(target, {src, ...})` returning `sign / play / pause / replay / setSpeed / on / destroy`.
+  Checks the sender's origin and window before trusting a message. Not part of the Vite build; copy it to the host site.
+### `frontend/vite.config.ts`
+- Added `widget: 'widget.html'` to the build inputs (one line); other inputs unchanged.
+### `frontend/learn.html`, `frontend/learn/main.ts`
+- The progress bar is now a keyboard- and pointer-operable slider: drag or press Left/Right (one frame, Shift: ten),
+  Home/End. Scrubbing pauses at that frame; Play resumes. Scrubbing after the last sign has finished re-opens that sign.
+  Playback logic, queue and rest-ramp handling are untouched.
+### `docs/WIDGET.md` (new)
+- Usage, options, messages, limits and a feature-by-feature comparison with SignPlug, including what was not built.
+
+Verified: `tsc --noEmit` 0 errors; production build (to a scratch folder, not `dist/`) includes the widget;
+in the dev server the widget signed "hello" to completion with no console errors, and keyboard scrubbing on both pages
+jumped, held still, and resumed. Not verified: behaviour inside a real third-party page, touch dragging on a phone.
+
+---
+
+## 2026-12-10 (end-semester presentation) - 16-slide deck
+
+### `report/AvatarEngine-ISL_Endsem.pptx` (new)
+- Technical overview deck: problem, architecture, capture and averaging, retargeting, data, controlled experiments,
+  semantic translation, Studio, lecture pipeline, measurement honesty, and two slides of deficiencies mapped to
+  future work. Figures are those in the end-semester report. Built with pptxgenjs from a scratch folder outside the
+  repo; no dependency was added. Not rendered visually (no renderer on this machine); checked structurally only.
+
+---
+
+## 2026-12-10 (end-semester report) - LaTeX source for the PS-II end-semester report
+
+### `report/endsem/` (new)
+- `main.tex`, `chapters/*.tex`, `README.md`: end-semester report in the same structure as the mid-semester
+  report (cover, abstract, six chapters, three appendices, references). Covers the whole project: capture and
+  averaging, ingest of the 40-word corpus, the held-out ablation and negative continuous-signing results,
+  semantic English-to-gloss, the Sign Training Studio, and long-lecture transcription.
+- Every number is taken from the repository's own docs, changelog or a fresh run of the semantic pipeline; none
+  was invented. Cover dates and the CISLR reference are left to be confirmed. Not compiled (no LaTeX on this machine).
+
+---
+
+## 2026-12-01 (demo preparation) - a five-minute script for the dataset provider
+
+### `docs/DEMO_SCRIPT.md` (new)
+- Run of show across the Signs, Studio and Lecture tabs with timings, a plain-language talk track, a pre-demo
+  checklist, what not to claim, and fallbacks. Every phrase in it was run through the live translator and comes
+  back complete.
+- Found while preparing: the first translation after the language model starts takes ~30 s (warm it up first);
+  a 6-minute lecture takes ~1 min to transcribe (load it before sharing); and the Studio library holds the same
+  videos under HAPPY, HELLO and PLEASED, so HAPPY plays the Pleased motion. Nothing in the library was changed.
+---
+
+## 2026-11-24 (long lectures) - the Lecture tab transcribes lectures of three hours and more
+
+A lecture over 10 minutes was refused outright, and a long one would have been decoded into memory whole
+(~700 MB for 3 h) inside a single HTTP request with no progress.
+
+### `lecture/config.py`
+- Default caps: 8 h / 8 GB locally, 5 h / 2 GB with LECTURE_ENV=production (were 10 min / 200 MB). Still
+  overridable with LECTURE_MAX_DURATION_S and LECTURE_MAX_UPLOAD_MB.
+### `lecture/transcribe.py`
+- Audio is extracted once to 16 kHz mono WAV and transcribed in ~10-minute chunks, each cut moved to the nearest
+  pause so no word is split; timestamps are offset per chunk; the language is detected from the first chunk and
+  then pinned; progress is reported per chunk. Memory is one chunk (~40 MB) at any length. The single-pass path
+  remains for a machine without ffmpeg.
+### `lecture/app.py`
+- Background jobs: `POST /api/jobs` (upload), `POST /api/jobs/url`, `GET /api/jobs/{id}` (stage, seconds done of
+  total, result). The original one-request routes are unchanged for older pages.
+### `frontend/lecture/main.ts`
+- Upload with a percentage, then live progress ("Transcribing 1:05:00 of 3:12:40 (34%) - about 8 min left");
+  falls back to the old route when the server has no job routes.
+### `tests/test_lecture_long.py` (new)
+- 14 tests: cuts land in pauses, timestamps offset, language pinned, progress, limits, job lifecycle and failures.
+- Real run through the page: a 47:44 recording (the sample lecture x8) -> 499 phrases, every copy within 6% of the
+  same word count, no stuck repeats or gaps; GPU ~40x real time, CPU int8 16x (3 h ~ 5 min GPU / 11 min CPU).
+
+---
+
+## 2026-11-24 (lecture URL) - a plain message for links yt-dlp cannot read
+
+### `lecture/fetch_url.py`
+- An "Unsupported URL" from yt-dlp (Frame.io review links, Drive previews, file-sharing pages: they serve an app,
+  not a video) now says "This site can't be read from a link ... Download the video from the site, then use
+  Choose video" instead of passing yt-dlp's raw error through. Reported with a next.frame.io share link, which
+  yt-dlp 2026.10.21 has no extractor for.
+
+---
+
+## 2026-11-17 (Sign Training Studio) - a local tab in learn.html for collecting clips and building signs from them
+
+Collecting clips, processing motion and training a model are kept apart in code, on disk and in
+the UI. Only the first two happen; every record says `training.performed: false`.
+
+### `offline/studio/` (new: `__init__.py`, `store.py`, `process.py`, `server.py`)
+- Dataset store under `offline/studio_library/` (override `STUDIO_ROOT`), clip validation (decodes real
+  frames; type, size, duration, fps, resolution, duplicates), replace-without-loss, trash on delete.
+- Processing reuses `offline.canonical.extract.extract_one`, the dropout and unsolved-hand screens,
+  `build.build_sign` (>= 3 takes) and `single_take.build_one` (1-2). A canonical is usable only while it
+  matches the current clip set and the metadata (incl. consent) is complete.
+- Local-only FastAPI on 127.0.0.1:8003 (`python -m offline.studio.server`); one job at a time.
+- Never edits `public/` or `SignLibrary.ts`; offers the entry to apply by hand.
+### `frontend/studio/mount.ts`, `studio.ts`, `studio.css` (new)
+- Studio tab injected only when the Studio server answers; Signs and Lecture are unchanged.
+- Built signs go live at once: the build also bakes the SMPL-X animation (`offline/smplx/build_glb.py`, unchanged,
+  run as a script; refused below self-check 0.99, and nothing is published if it fails). `GET /studio/library` and
+  `/studio/files/{skeleton,smplx}/<slug>` serve usable signs; `frontend/studio/liveSigns.ts` merges them into the
+  page via the new `registerSigns` in `frontend/signer/SignLibrary.ts` (a Studio build of a shipped gloss replaces
+  its motion and keeps its words; stale or deleted signs fall back to the shipped version). `learn/main.ts` now
+  loads each sign's bake from `entry.smplx` when set and redraws the list on library change; `glossTranslate.ts`
+  and `lecture/glossBatch.ts` read the library at call time. No file in public/ is written. Tests: 63 Python,
+  `signer/registerSigns.test.ts` (5).
+- "Not Found" after adding clips (user report): the running Studio server predated `/update`. The server now
+  reports `api` in `/studio/health` and the page asks for a restart when it is older; with an older server the
+  page does the same work as two jobs (process, then build). A clip that is the same video as a clip of another
+  sign is flagged on its card (allowed, but usually a mix-up). Index files are written through a unique temp
+  name with retries, fixing an intermittent clash between a job and a page request on Windows. 98 tests.
+- Automatic: adding clips now starts one job (`POST /studio/signs/{slug}/update`, `process.update_sign`) that
+  extracts and screens the new clips, then averages them and puts the sign live - no buttons to press. If it
+  cannot finish it says why in plain words (permission not ticked, no clip passed, too few clips to combine);
+  ticking permission finishes it. Progress reads "Reading motion from clip 2 of 3", "Averaging 8 clips",
+  "Putting the sign on the avatar". One "Update sign" button remains for retries. Clip cards refresh while
+  the job runs and video players are reused rather than rebuilt. Fixed the "more clips needed" count.
+  Real run: 3 dropped clips went live with nothing pressed (~40 s); a 4th rebuilt it from all 4. 96 tests.
+- The Studio opens on a clean New sign page with no side list of signs (user request). Signs already in the
+  Studio are reached by typing their name, which opens them; the typing bar also finds Studio-only signs.
+  Every sign page has a New sign button. The sign list for the typing bar falls back to the app's own
+  library when the server is older. Fingerprint: `new`/`replace` no longer add a mode marker, so canonicals
+  built before kinds existed are not wrongly marked out of date; `extend` still does.
+- The existing-sign picker is now a typing bar instead of a dropdown: type a sign's name or any word that
+  plays it ("nice to meet you" finds Pleased); suggestions appear as you type, a partial name lists what it
+  could be, and an unknown name is refused with a message. The browser's suggestion arrow is hidden.
+- Studio fixes (user report): choosing "Add clips to a sign" for a sign already in the Studio (e.g. PLEASED) opened
+  a duplicate-id error; it now opens the existing sign and switches it to the chosen kind (server answers 409 with
+  the existing `slug`). The hidden Name field was still `required` and silently blocked that form. The "English
+  words" field is removed: a new sign is selected by its name, an existing sign keeps its shipped words
+  (`create_sign` fills them in). 90 Studio tests.
+- Studio page redesigned for everyday use: a searchable sign list with status dots and one New sign button;
+  each sign shows a three-step progress bar (Clips, Motion, Live), ONE next action and one line saying what to do
+  next; clips in a grid led by an upload tile, with short reasons only when a clip is rejected; details and build
+  notes folded away (details open when permission is missing); brief notifications instead of message blocks.
+  Removed the explanatory banner, the "Model training" step and the manual-export panel (signs go live
+  automatically). `studio.ts` and `studio.css` rewritten; behaviour and API unchanged.
+- Three kinds of sign: `new`, `replace` (rebuilt from the Studio clips only, replaces the shipped motion) and
+  `extend` (more clips for a shipped sign, averaged together with its ORIGINAL takes when a rebuild from them
+  verifiably reproduces the shipped stream, mean joint distance <= 0.03; otherwise with the shipped average as
+  one take). New `offline/studio/existing.py`; `GET /studio/shipped`; "What are you adding?" in the New sign form.
+  Every take is trimmed (`offline/canonical/trim.py`) before screening and resampled to one frame rate per build.
+  Builder quality signals (two-group split, worse than best take) are reported. Real run: 3 new clips + 5
+  verified original takes of DO_YOU_HAVE_A_PROBLEM averaged, baked and live; a new 4-clip sign appears as a card
+  under Phrases and plays. 84 Python tests.
+- Once a sign is built and usable, a "Done — start a new sign" button returns the page to its starting state
+  (no sign selected, empty form, no messages). It only resets the page; the sign, clips and canonical are untouched.
+- Every open sign now has "+ New sign" and "Discard sign" / "Delete sign" beside its title. After creating a
+  sign, the only way out had been a Delete button at the bottom of the details form (user report).
+### `frontend/learn.html`
+- One added `<script type="module" src="/studio/mount.ts">`. `learn/main.ts` is not modified.
+### `tests/test_studio.py` (new)
+- 53 tests. Plus a real MediaPipe run on three project recordings (doc).
+### `docs/SIGN_TRAINING_STUDIO.md` (new), `.gitignore`, `.claude/launch.json`
+- How to run, what enters the usable library, limits. Library folder git-ignored (videos of real people).
+  `sign-studio` launch entry added.
+
+---
+
+## 2026-11-17 (semantic gloss) - English-to-gloss no longer changes meaning silently (backend; frontend display and docs pending)
+
+Audit of `gloss_llm.py` found the only check on a model's answer was "does this gloss exist",
+so a real-but-wrong sign passed, and every unsigned word vanished without a trace. Measured
+with qwen3:8b on the shipped vocabulary: "I am not hungry" -> IM_SORRY, NO, IM_HUNGRY;
+"He is hungry" -> HE, IM_HUNGRY; "Yesterday I went to school" -> TODAY, SCHOOL, GO;
+"Do you have a question?" -> DO_YOU_HAVE_A_PROBLEM; "I work at night" -> I, GOOD_NIGHT.
+
+### `backend/language/semantic_gloss.py` (new)
+- Propose / license / account. Signs are allowed only for listed words, regular inflections or
+  reviewed whole-phrase equivalents; every input word ends up signed, elided or reported.
+- Source order is kept (no reordering); a model can only propose, never decide.
+### `backend/language/alias_policy.json`, `equivalents.json` (new)
+- Reviewable fidelity rules, all marked `unreviewed`. Not ISL grammar claims.
+### `backend/app.py`
+- `/gloss` and `/gloss/batch` use the new pipeline by default; additive response fields
+  (`input`, `fidelity`, `trace`, `unsupported`, `rejected`, `elided`, `warnings`, `meaning`, `refused`).
+  `GLOSS_PIPELINE=legacy` restores the old behaviour. `gloss_llm.py` is unchanged.
+### `tests/test_semantic_gloss.py`, `tests/semantic_cases.json` (new)
+- 59 tests, 76 cases; 12 of 13 deliberate breakages caught (the survivor is unreachable defensive sorting).
+
+---
+
+## 2026-11-05 (M2.16) - bounded finger interpolation: the first implementation failed on fresh boundaries because its coordinates were wrong; the corrected one clears every distortion guard on a second fresh set and is still rejected by one join guard, by one hand
+
+Implemented M2.15's proposal offline (keep production's knuckles so the palm turns as
+it does; interpolate each finger bone's angles relative to its parent, bounded by its
+two end values) and judged it on fresh, independently drawn boundaries. Declarations
+were frozen with a SHA-256 before each fresh set was rendered. No runtime code, M2.12
+threshold, M2.9.1 rule or earlier output was touched; the flag is off.
+
+First candidate, `bounded_angles` (flexion, abduction): REJECTED on the first fresh set
+(200 pairs, none of the 297 M2.14/M2.15 saw; 400 hands). Worse than the variants it was
+meant to fix: shipped-arm detour failures 7 -> 8, 26 hands exceed production's
+overshoot by over 5 deg (worst +47), 21 hands gain a failure. Diagnosed at the
+canonical level: direction-only data has no roll, so signed flexion flips sign when a
+bone's bending plane is on the other side of its parent at the other end (ring PIP
++30 deg at one sign, -99 deg at the other), and a linear path between them passes
+through 0 - the finger straightens, 26 deg below both ends. 23 of the 26 excursions are
+below both ends; my first hypothesis (above) was wrong. M2.15's proposal named
+"flexion, abduction, twist"; the twist was the missing coordinate.
+
+Second candidate, `bounded_polar` (polar angle = the knuckle angle, plus the bending
+plane's azimuth), designed after seeing the first set and so given a SECOND fresh set
+(200 pairs, none of the 497 earlier ones): REJECTED by the frozen rule on one guard.
+Undamped detour failures 52 -> 17 (-67%), shipped 12 -> 4, palm within tolerance on
+99.5% of hands (median 0.19 deg), 0 hands over production's overshoot by 5 deg (worst
++3.8; the comparators: +46 and +25), no speed spike or backtracking, incoming head exact.
+The failed guard is D5 (joins, zero slack declared): shipped-arm exit-ok 12 -> 11 of 400,
+one hand (hospital -> good_evening, left) moving from 1.809 to 1.886 deg across the
+1.8625 limit. Not loosened. But the shipped exit snap is perturbed both ways (median
+-0.02, +7.6 worst, -6.0 best; 16 hands grow by over L, 47 shrink), and on the three
+sets it was designed against, nine hands (every one in the thumb, worst +11.6 deg) would
+have failed the distortion guard; reported as not-independent. The descriptor cannot see
+the bending-plane azimuth the candidate sweeps. Recommendation: no runtime prototype;
+one pre-registered replication on a third fresh draw (D5 restated, thumb treated, a roll
+metric declared first). `docs/M2_16_BOUNDED_FINGER_INTERPOLATION.md`.
+
+### `frontend/experiments/boundedFingers.ts`
+- New, dev-only: `bounded_angles` and `bounded_polar`. They keep the wrist, hand point
+  and every knuckle as `blendPose` places them and re-place only the later finger joints.
+  Not imported by the signer, avatar or skeleton modules.
+
+### `frontend/experiments/boundedFingers.test.ts`
+- New, 14 tests: exact ends, rigid bones, only post-knuckle joints differ, the palm the
+  knuckles define is production's, a hand that only turns keeps its handshape, finite on
+  degenerate hands and falling back to production where a palm frame cannot be built,
+  and the two cases that matter: constructed hands where production, `palm_frame` and
+  `kept_knuckles` overshoot a knuckle angle by 38 and 69 deg while the bounded
+  interpolation does not, and the flipped-bending-plane case that straightens a finger
+  under `bounded_angles` and not under `bounded_polar`.
+
+### `frontend/harness/boundedCapture.ts`, `frontend/harness/boundedCapture.test.ts`
+- New. Re-plans a boundary over the M2.16 registry with production's own plan; `current`
+  reproduces production frame for frame. 6 tests.
+
+### `frontend/harness/main.ts`
+- Added dev-only `measureWithBlend16`, inserted outside the text pinned by the M2.13,
+  M2.14 and M2.15 probe hashes (all unchanged).
+
+### `frontend/package.json`
+- Added the two new test files to the `test` script.
+
+### `offline/tools/m2_16_select.py`, `m2_16_bounded.py`, `m2_16_diagnose.py`, `m2_16b_polar.py`, `m2_16b_postcheck.py`, `m2_16_report.py`
+- New. The first fresh draw; frozen declarations, evaluator and rules D1-D6 (M2.15's
+  "within 5 deg of production" guard, found to measure the bow, is not carried over);
+  the failure diagnosis; the second fresh draw with its own frozen declarations
+  (thresholds imported from the first, asserted identical); post-hoc joins, residual
+  overshoot and design-set checks; figures and provenance.
+- A refactor of the evaluator to accept another pair set was checked byte-identical
+  against a copy of the frozen result taken before the edit.
+
+### `offline/tests/test_m2_16.py`
+- New, 44 tests: both frozen declarations (a loosened bar is refused by both passes),
+  the fresh sets disjoint from everything seen and production-allowed, controls
+  (M2.15's renders reproduced 72 of 72; `bounded_angles` re-rendered with the final code
+  24 of 24), both verdicts and the diagnosis pinned, reproducibility from the tools, and
+  isolation. Six deliberate breakages of the evaluator were all caught.
+
+### `docs/M2_16_BOUNDED_FINGER_INTERPOLATION.md`
+- New. Decision, the fresh sets, rules, both results, the failed guard and what it
+  means, the residual overshoot, limits, errors, recommendation.
+
+### `offline/output/m2_16/`
+- New: frozen declarations and pairs for both passes, `evaluation.json`, `hands.csv`,
+  `diagnosis.json`, `b/postcheck.json`, `provenance.json`, `plots/`, and the renders
+  (`blend/` 2,666 + 994; `b/blend/` 1,624; hard-cut references).
+
+### `CHANGELOG.md`, `docs/CHANGELOG.md`
+- This entry.
+
+Unchanged: `public/`, `data/`, `frontend/signer/`, `frontend/avatar/`,
+`frontend/skeleton/` (including `blendPose.ts`), the M2.9.1 policy, the M2.12 reference
+and thresholds, the feature flag, and every earlier experiment output.
+
+---
+
+## 2026-11-05 (M2.15) - blend curvature: the detour is finger flexion bulging when the palm turns; two interpolations remove most of it but change the palm's turn and hyperflex a minority of hands, so: reject for a runtime prototype
+
+Found which joints and frames carry the detour, tested the mechanism on constructed
+geometry, and compared the production blend with two alternative finger
+interpolations on all 109 fixture hands and 400 held-out hands, on two smoothing
+arms (undamped blend; as shipped). Candidates, guards and the decision rule were
+frozen with a SHA-256 before any variant was rendered. No runtime code, M2.12
+threshold, M2.9.1 rule or earlier output was touched; the flag is off.
+
+Task 1: all of the residual in the failing undamped blends is finger flexion (PIP
+52-60%, MCP 40-48%; spread and thumb abduction 0%), carried by the four long
+fingers, peaking mid-blend. `blendPose` slerps each bone direction independently in
+world space, so a turning palm sends every finger bone about a different axis; on a
+constructed hand whose handshape never changes, production's flexion drifts 0.7,
+2.9, 10 and 45 deg for palm turns of 30, 60, 100 and 150 deg, and both variants hold
+it at 0.
+
+Result (frozen rules): `palm_frame` and `chain_local` cut undamped detour failures
+28->11 / 38->17 and 28->13 / 38->19 and leave wrist position, joins and the
+incoming head untouched, but fail the intent guard on both sets: the hand bone's
+orientation differs from production's by a median 9 deg (fixtures) / 3 deg (held out),
+up to 57 / 30 deg (the palm turns differently; wrist position moves 0.00 mm), and a
+minority of hands (7 of 109, 7 of 400) get a finger joint swung up to 37 deg further
+past its own end values than production does (e.g. a ring PIP 48 -> 98 deg between
+signs, 165 deg mid-blend). Production itself overshoots on most hands and the variants
+reduce it overall (held-out hands over 20 deg: 57 -> 26), so this is a minority
+regression, not a general one. `chain_local` is no better than `palm_frame`. Verdict:
+reject.
+
+Post-hoc (outside the verdict): `kept_knuckles` keeps production's knuckles so the
+palm turns exactly as it does (arm/wrist within tolerance for 100% of hands) and keeps
+the path gain, but the overshoot minority and 8-10 new-failure hands remain. One
+guard ("stay within 5 deg of production where it passed") was found to measure the
+very bow being removed (Spearman 0.91 / 0.79) and is miscalibrated; it is reported,
+not changed. A change of interpolation does not touch the shipped exit-join snap
+(98-99% of hands), which is smoother lag. `docs/M2_15_BLEND_CURVATURE.md`.
+
+### `frontend/experiments/blendVariants.ts`
+- New, dev-only: `palm_frame`, `chain_local` and the post-hoc `kept_knuckles`. They
+  re-place finger joints only; every other joint is production's `blendPose`
+  output, bit for bit. Not imported by the signer, avatar or skeleton modules.
+
+### `frontend/experiments/blendVariants.test.ts`
+- New, 10 tests: exact ends, rigid bones, nothing outside the fingers changes,
+  finite on degenerate hands, falls back to production where a palm frame cannot be
+  built, `kept_knuckles` keeps the knuckles, and the mechanism itself (a hand that
+  only turns keeps its handshape under the variants, not under production).
+
+### `frontend/experiments/m2_15_rigidity.ts`
+- New. Checks bone-length, end-pose and non-finger identity on all 297 real
+  boundaries at the canonical level (errors ~4e-16; 0 non-finger difference; no
+  fallback on the held-out set).
+
+### `frontend/harness/blendCapture.ts`, `frontend/harness/blendCapture.test.ts`
+- New. Re-plans a boundary with a chosen interpolation using production's own plan
+  (count, rate, timing, display expansion); `current` reproduces production frame for
+  frame. 5 tests.
+
+### `frontend/harness/main.ts`
+- Added dev-only `measureWithBlend` (inserted outside the text pinned by the M2.13 and
+  M2.14 probe hashes, which are unchanged).
+
+### `frontend/package.json`
+- Added the two new test files to the `test` script.
+
+### `offline/tools/m2_15_audit.py`, `m2_15_blend.py`, `m2_15_palm.py`, `m2_15_overshoot.py`, `m2_15_report.py`
+- New. Audit of joints/frames/mechanism; frozen declarations, evaluator and decision
+  rule (with a separate `--extra` path for post-hoc variants, whose edit left the
+  frozen evaluation byte-identical); palm orientation against the shortest turn;
+  overshoot and what the change guard measures; figures and provenance.
+
+### `offline/tests/test_m2_15.py`
+- New, 42 tests: pure measures on constructed paths, the frozen declarations (a
+  moved one is refused), the decision rule, the `current` control reproducing M2.14
+  on 297 of 297 boundaries, the audit, the verdict and every finding pinned and
+  re-derived, and isolation. Seven deliberate breakages of the evaluator were all
+  caught.
+
+### `docs/M2_15_BLEND_CURVATURE.md`
+- New. Decision, audit, rules, results, what the failing guards saw, the post-hoc
+  lead, errors, limits, recommendation.
+
+### `offline/output/m2_15/`
+- New: `candidates.json` (+`.sha256`), `evaluation.json`, `evaluation_extra.json`,
+  `audit.json`, `palm.json`, `overshoot.json`, `rigidity.json`, `hands.csv`,
+  `provenance.json`, `plots/`, `blend/` (2,376 renders).
+
+### `CHANGELOG.md`, `docs/CHANGELOG.md`
+- This entry.
+
+Unchanged: `public/`, `data/`, `frontend/signer/`, `frontend/avatar/`,
+`frontend/skeleton/` (including `blendPose.ts`), the M2.9.1 policy, the M2.12
+reference and thresholds, the feature flag, and every earlier experiment output.
+
+---
+
+## 2026-11-04 (M2.14) - blend-ramp validation: another controlled experiment, not a runtime prototype; the schedule family is exhausted
+
+Reproduced M2.13's ramp frame for frame (97 of 97 boundaries), audited why it
+fails the blend-path check on more hands, froze seven ramp schedules and every
+acceptance threshold with a SHA-256 BEFORE evaluating any of them, and judged them
+(with M2.13's three policies, on identical metrics) on the 109 fixture hands and on
+400 held-out hands from 200 boundaries the shipped M2.9.1 policy would actually
+transition. No runtime code, M2.12 threshold, M2.9.1 rule or earlier output was
+touched; the flag is off.
+
+Audit: the undamped blend (smoothing 0) fails the detour check on 28 fixture hands
+and 38 held-out hands against 14 and 12 for reset, and 15 of 16 / 17 of 18 of the
+ramp's new failures are hands where the undamped blend already fails. The detour is
+the blend's own curvature, which the 0.9 smoother had been straightening; entry lag
+(Spearman 0.04 / 0.22) and travel bin (0 of 34) do not explain it.
+
+Result (frozen rule): no schedule passes on both sets; two (`lin_last8_e0`,
+`lin_last4_e0`) meet the "worth another experiment" bar -> verdict "experiment".
+Whole-blend ramps reach the joins and keep the head exact but double the C3
+failures; late ramps keep C3 at reset's level (`lin_last4_e0`: exactly 14 / 12, no
+fixture regression) but release the lag in a few frames, so only 53-55% of hands
+avoid a speed spike; ramps ending at 0.45 do not reach the join. Relaxing the
+spike limit to 3 x L would let `lin_last4_e0` pass, but that exceeds the largest
+step any real hand makes in the corpus, so it is reported and not used. Next
+experiment should change the mechanism (blend curvature, or a rate-limited
+release), not tune another schedule. Reset snaps on 98% of production-eligible
+hands (median 6.4 deg). `docs/M2_14_BLEND_RAMP_VALIDATION.md`.
+
+### `frontend/harness/main.ts`
+- Added dev-only `measureWithSchedule`: a finger-smoothing schedule across the
+  transition frames (end value, span, power), plus the M2.13 incoming-sign policy
+  surface and a hard-cut option. Builds its OWN retargeter; the M2.13
+  `measureWithPolicy` is untouched (its text is hash-pinned) and neither is in the
+  build.
+
+### `offline/tools/m2_14_select.py`
+- New. Exploratory = the 97 fixture pairs; held out = a seeded draw (20261105) of 200
+  from the 1,474 production-allowed, planned boundaries not in the fixtures.
+
+### `offline/tools/m2_14_audit.py`
+- New. Tests three explanations of the 28-vs-14 detour failures on both sets.
+
+### `offline/tools/m2_14_ramp.py`
+- New. The candidates, thresholds and decision rule are constants written to
+  `candidates.json` with a SHA-256; the evaluator refuses a moved file. Hand rules
+  G1-G7 (both joins, exact head, per-check no-regression, no speed spike, no
+  backtracking, stable arms), set rules A1-A4, and the decision rule are applied
+  as frozen.
+- Bug found by a test and fixed: `hands.csv` had an empty `good` column because the
+  writer stripped per-hand results from the dict it then read; the evaluation is
+  byte-identical before and after.
+
+### `offline/tools/m2_14_report.py`
+- New. Post-hoc sensitivity of the verdict to the spike limit (cannot change the
+  decision), Wilson intervals, two figures, and `provenance.json`.
+
+### `offline/tests/test_m2_14.py`
+- New, 48 tests: path metrics on constructed paths, the frozen declarations (a moved
+  candidate is refused), the decision rule on constructed judgements, frame-for-frame
+  reproduction, the audit and every finding pinned, the held-out set (disjoint from
+  the fixtures, production-allowed, reproducible), and isolation. Seven deliberate
+  breakages of the evaluator were all caught.
+
+### `offline/tests/test_m2_13.py`
+- The harness check pinned the SHA of the whole harness file, which any later probe
+  breaks; it now pins the text of the M2.13 probe itself. M2.13's outputs were not
+  touched.
+
+### `docs/M2_14_BLEND_RAMP_VALIDATION.md`
+- New. Decision, reproduction, audit, declarations, exploration vs validation,
+  results, why a schedule cannot do it, errors, limits.
+
+### `offline/output/m2_14/`
+- New: `candidates.json` (+`.sha256`), `pairs.json`, `evaluation.json`, `audit.json`,
+  `sensitivity.json`, `hands.csv`, `provenance.json`, `plots/`, `schedule/` (3,370
+  renders).
+
+### `CHANGELOG.md`, `docs/CHANGELOG.md`
+- This entry.
+
+Unchanged: `public/`, `data/`, `frontend/signer/` (including the smoother reset),
+`frontend/avatar/`, `boundaryEligibility.ts`, `signTransition.ts`, the M2.9.1
+policy, the M2.12 reference and thresholds, the feature flag, and every earlier
+experiment output.
+
+---
+
+## 2026-11-04 (M2.13) - finger-smoother policies: the exit snap and the incoming onset trade one-for-one; no policy of the three is safe to prototype
+
+Compared three policies at the incoming sign - clear the finger smoother (the
+signer today), never clear it, and a controlled decay (declared before any result:
+pull 25% of the remaining state on incoming frames 1-8) - on all 109 hands M2.12
+could evaluate, measuring BOTH the exit join and the incoming sign's first frames
+against the same sign played alone. No runtime code, M2.12 threshold, M2.9.1 rule
+or fixture was touched; the flag is off.
+
+Reset: 1 of 109 hands good (exit join ok on 1; the incoming head is exact).
+No reset: exit join ok on 105, but the incoming onset is within limits on only 26
+(median 6.8 deg off the source, worst 39; 16 frames to settle) -> 26 good.
+Decay: settles sooner (5 frames) but not lower, and relocates the snap (catch-up
+step over the limit for 73 hands) -> 29 good. The trade is the smoother's own
+algebra, not a tuning accident: measured join-step ratios 0.099 / 0.324 / 0.553
+against predicted 0.100 / 0.325 / 0.550 for 0 / 25 / 50% reset. At best 89 of 109
+hands are good under any onset limit tried (bar: 90%). One exploratory lead outside
+the three (ramp the smoothing down across the blend so it ends lag-free) makes all
+109 good on both sides but bends the blend (C3 fails on 28 hands vs 14), so it is a
+direction for a later milestone, not a result.
+`docs/M2_13_SMOOTHER_POLICY_EVALUATION.md`.
+
+### `frontend/harness/main.ts`
+- Added dev-only `measureWithPolicy`: renders a boundary through its OWN
+  retargeter under a named smoother policy (reset / keep / partial reset / decay /
+  exploratory blend ramp), plus a `hardCut` option. Never touches the signer's
+  retargeter and is not in the build (no `harness.html` in `dist/`).
+- Its `reset` re-capture reproduces the preserved shipped fixture frame for frame
+  on 101 of 101 boundaries, and its no-reset re-capture reproduces M2.12's
+  counterfactual on 101 of 101.
+
+### `offline/tools/m2_13_policy.py`
+- New. The rules are constants at the top, declared before evaluation: good =
+  exit step <= the M2.12 step limit (1.8625 deg) AND no relocated snap AND onset
+  peak <= the corpus 5th-percentile between-sign distance (6.0 deg) AND settled in
+  <= 12 frames. A prototype candidate needs >= 90% good, no larger exit step than
+  reset, and no regression on any M2.12 check, check by check.
+- The last rule was first written at the hand-verdict level, which protects only
+  the 1 hand that passes under reset; the exploratory ramp looked clean under it
+  while failing C3 on 28 hands. Tightened to per-check after that was seen; applies
+  to every policy; both versions are recorded.
+- Pure `join_metrics` split out for testing; the refactor was checked
+  byte-identical against a copy taken before the edit.
+
+### `offline/tools/m2_13_report.py`
+- New. Two figures and `provenance.json` (SHA-256 of every input, tool, harness,
+  rule and capture set; controls; environment).
+
+### `offline/tests/test_m2_13.py`
+- New, 37 tests: join metrics on paths whose answer is known by hand, the rules
+  and M2.12 thresholds pinned, the controls, every finding pinned (with the
+  candidate rule re-derived independently), and isolation. Six deliberate
+  breakages of the tool were all caught.
+
+### `docs/M2_13_SMOOTHER_POLICY_EVALUATION.md`
+- New. Verdict, method, per-policy results, the lag-size breakdown, the
+  exploratory lead, controls, errors found along the way (a wrong push-axis
+  explanation, a wrong arm baseline, a weak rule), limits, recommendation.
+
+### `offline/output/m2_13/`
+- New: `evaluation.json`, `hands.csv`, `provenance.json`, `plots/`, `policy/`
+  (873 captured series).
+
+### `CHANGELOG.md`, `docs/CHANGELOG.md`
+- This entry.
+
+Unchanged: `public/`, `data/`, `frontend/signer/` (including the smoother reset),
+`frontend/avatar/`, `boundaryEligibility.ts`, `signTransition.ts`, the M2.9.1
+policy, the M2.12 reference and thresholds, the feature flag, and every earlier
+experiment output.
+
+---
+
+## 2026-11-04 (M2.12) - a static-handshape gate; the shipped transitions fail it for one shared, traced cause
+
+Built an absolute, scale-aware handshape gate (14 joint angles in degrees; a
+corpus reference frozen with its SHA-256 before any boundary was evaluated) with
+four distinct verdicts, including `not-evaluable` for a hand with no source
+handshape. It resolves all 109 evaluable hands (0 indeterminate) where M2.8/M2.10
+left 63 of 202 rows unresolved - and 60 of those 63 were never a scale problem at
+all but hands with no source handshape at one end or both. Reliability, with no
+labelled errors to test against: ~2-3 deg detected at a join, 5-8 deg mid-blend,
+3.6% false alarms on valid real motion measured out of sample.
+
+Run on the shipped M2.6 transitions it fails 108 of 109 hands on ONE check (the
+exit-join handshape step, median 7.5 deg against a 1.86 deg corpus limit). Traced
+and tested rather than assumed: the signer clears the finger smoother at the
+incoming sign, so fingers that lagged through the blend snap. Changing only that,
+the median step falls 4.86 -> 0.48 deg and 100 of 109 pass. No runtime change was
+made. The gate is reliable as an instrument; it is not yet a release gate.
+Flag still OFF. `docs/M2_12_STATIC_HANDSHAPE_EVALUATION.md`.
+
+### `offline/tools/m2_12_audit.py`
+- New. Tests M2.11's "static hands give the reference no scale" hypothesis
+  against the source state of each hand in the 63 indeterminate rows: 60 had no
+  source handshape at an endpoint, 3 were genuinely stationary.
+- My first reading was 9, not 3: it judged the incoming hand alone, and six of
+  those nine have a collapsed OUTGOING hand. Corrected to require both endpoints.
+
+### `offline/tools/m2_12_handshape.py`
+- New. The 14-angle descriptor (10 flexion, 3 spread, 1 thumb abduction), RMS
+  distance in degrees, and the corpus reference built only from sign-alone
+  captures of source-present hands (61 signs, 100 hands, 15,014 frames).
+- Replaces M2.8's vector, which added fingertip reach times 1000 (millimetres) to
+  angles (degrees). Tested invariant to hand size, wrist orientation and position.
+- A refactor of the reference builder damaged it and my first "byte-identical"
+  check was vacuous (the build had crashed before writing, so it compared the file
+  with itself). Repaired and re-verified for real against a copy taken before the
+  edit.
+
+### `offline/tools/m2_12_gate.py`
+- New. Checks: C0 not undriven, C1 join steps, C2 inside the range real hands
+  reach, C3 detour binned by travel, C4 paired incoming head. Thresholds are
+  named rules (corpus percentile or stated margin), declared before evaluation.
+- Four verdicts: pass, fail, indeterminate, and not-evaluable - which is never a
+  pass, because a rendered hand with no source is undriven or stale and a gate
+  comparing it with itself would report agreement.
+- Evaluates the shipped arm and a counterfactual (smoother left running), runs a
+  sensitivity sweep on both, and refuses to run against a moved reference.
+
+### `offline/tools/m2_12_reliability.py`
+- New. Sensitivity by injecting errors of known size into 100 clean baselines;
+  specificity by running the gate over real windows of real signing judged against
+  a reference built WITHOUT that sign (leave-one-sign-out). The "0 false alarms"
+  that choosing passing baselines gives is an artefact; 3.6% is the honest figure.
+
+### `offline/tools/m2_12_report.py`
+- New. Three figures and a provenance record: SHA-256 of every input, tool and
+  rig-series set, library versions, seeds, and the measured determinism (instrument
+  noise 0.0 deg over 153 hands).
+
+### `frontend/harness/main.ts`
+- Added dev-only `measureWithSmoothing`, which builds its OWN retargeter at a given
+  finger-smoothing strength and with the incoming-sign clear on or off. Never
+  touches the signer's. Its control reproduces all 12 preserved fixtures with
+  max |dq| = 0.0.
+- It reads the pre-promotion streams for the nine signs M2.11.1 re-encoded: a
+  fresh capture against the promoted corpus refuses `come -> thank_you`
+  structurally and renders a hard cut, which made 78 hands read not-evaluable until
+  caught.
+
+### `offline/tests/test_m2_12.py`
+- New, 75 tests: the descriptor on a synthetic hand whose angles are known by
+  construction (including the thumb), invariance, each check on constructed paths,
+  the four-verdict rule against the artefact AND live through `evaluate_boundary`,
+  the reference frozen and reproducible, and every measured finding pinned.
+- Mutation-tested: disabling the join limit, the detour limit or the undriven
+  guard, and swapping the thumb columns are all caught. The thumb mutation was
+  first MISSED - the synthetic hand only checked four fingers - and the test was
+  added.
+- Records and `public/` are guarded by what the tools can do (no path into either
+  tree) plus a fresh-build comparison, not by mtime, which fails after any
+  legitimate byte-identical regeneration.
+
+### `docs/M2_12_STATIC_HANDSHAPE_EVALUATION.md`
+- New. The audit, the gate, results as shipped and with the smoother kept, the
+  nine residual failures, reliability, what went wrong, a verdict, and seven
+  blockers.
+
+### `CHANGELOG.md`, `docs/CHANGELOG.md`
+- This entry.
+
+Unchanged: `public/`, `data/`, `frontend/signer/` (including the smoother reset),
+`boundaryEligibility.ts`, `signTransition.ts`, `blendPose.ts`,
+`SkeletonRetargeter`, `offline/tools/m2_8_evaluate.py` and its handshape gate, the
+feature flag, the M2.7.1 package, and every M1/M2 experiment output.
+
+---
+
+## 2026-11-02 (M2.11.1) - the nine null re-encodings promoted; two open consumer problems found
+
+The nine re-encodings (an unobserved left hand written as null instead of a
+collapsed point) are now in `public/skeleton/`. 222 audit checks, 0 failed: the
+active hand is byte-identical in every frame, the wrist is kept, null is
+all-or-nothing and only where the original held a point, nothing was invented.
+Rendered through the real VRM retargeter every one is indistinguishable from the
+old encoding (equal to a same-stream control), the SMPL-X bakes are byte-identical
+for all nine, and the RPM tracks are identical for all nine. No sign's status
+moved; none is above `experimental`. Zero newly eligible boundaries - this is a
+data-correctness change and is not counted as transition coverage.
+
+It also found two things it did not set out to. (1) `offline/canonical/rest.py`
+zero-fills a null joint and writes it back as a COLLAPSED POINT in every frame -
+the exact defect this removes - for the nine AND for the four signs that were
+already null. It is recorded as an unsupported consumer. (2) In the live VRM
+signer an undriven hand keeps the PREVIOUS SIGN'S POSE, frozen, 63-89 degrees off
+rest, for the whole next sign. Identical under the old encoding and for the four
+existing one-handed signs, so the promotion neither introduces nor changes it;
+13 signs share it. Not fixed: the obvious fix is a neutral-hand substitution.
+
+I ran `--promote` after the file audit and before either of those was measured.
+The decision was re-examined with the evidence and kept, but the first
+promotion criterion (every consumer has explicit, tested null semantics) is met
+only on a reading, and is flagged as such. `--revert` exists, is tested, and
+refuses to overwrite an edited file. Flag still OFF.
+`docs/M2_11_1_NULL_REENCODING_PROMOTION.md`.
+
+### `public/skeleton/{brother,come,eat,father,go,mother,no,please,when}.json`
+- Replaced with the audited re-encoding; each is byte-identical to
+  `offline/output/m2_11/streams/<sign>.json`. Originals preserved at
+  `offline/output/m2_11/streams_original/` with hashes in the manifest.
+- Footprint measured: exactly these nine files in `public/` changed.
+
+### `data/sign_defects.json`
+- One finding added, `hand-outside-camera-frame-2026-11-02`, covering the nine
+  and the four already-null signs: the left wrist sits a median 1.39 frame
+  heights below the picture. States it is NOT a resting hand that was measured,
+  and that whether it belongs in frame needs an ISL-proficient reviewer.
+- The quality record carried a structural defect that no longer exists in the
+  stream; leaving it would describe a file `public/` no longer holds.
+
+### `data/sign_quality.json`, `data/sign_status.json`
+- Regenerated. Exactly 13 signs differ, in three fields (`structural`,
+  `known_defects`, `status_blocked_by`); no status changed; none above
+  `experimental`; no other sign or top-level key moved.
+
+### `offline/tools/m2_11_1_promote.py`
+- New. A 222-check audit that gives the same answer before and after promotion,
+  `--promote` (refuses to run twice, refuses on any failed check), and
+  `--revert`. The audit now gates on a same-stream control and on the stale-pose
+  sequence run, which the first version did not.
+
+### `offline/tools/m2_11_1_consumers.py`
+- New. The per-consumer null-semantics matrix as regenerable data: 15
+  consumers, each with what null means to it, a status, and what was executed.
+  9 supported, 1 documented limitation, 1 unsupported, 2 not exercised, 2 not
+  applicable. Runs `rest.py --apply` on scratch copies and checks the saved rest
+  pose is unchanged.
+
+### `offline/tools/build_quality_records.py`
+- The exclusion list of experiment trees replaced by a prefix rule (`m1_*`,
+  `m2_*`).
+- A second leak of the kind M2.8 fixed: scratch copies of shipped streams under
+  `m2_11_1/rest_check/` carry the shipped take lists, which is what attribution
+  matches on, and changed the provenance message for four signs. A named list
+  fails the first time a milestone adds a tree.
+
+### `offline/tools/m2_8_select.py`
+- Reads the pre-promotion copies of the nine instead of `public/`.
+- `public/` now has 13 absent-hand signs rather than 4, so its cross-check
+  against M2.8's captured survey failed (1248 predicted vs 456 refused). M2.8
+  measured the corpus as it was; this restores reproducibility without touching
+  M2.8's outputs.
+
+### `frontend/harness/main.ts`
+- Added `compareStream` (render both encodings, with a self-comparison control)
+  and `compareSequence` (play a previous sign, then a null-hand one, WITHOUT
+  resetting the rig - which is how the signer works - and measure how far the
+  undriven hand sits from where the previous sign left it). Dev-only.
+- `compareStream` cannot answer the stale-pose question because it resets the
+  rig before every render; that is why `compareSequence` exists.
+
+### `frontend/experiments/nullHandConsumers.test.ts`
+- New, 7 tests: null survives loading, `lerpJoints` and `blendPose`; the two
+  encodings are refused by different rules; and the baked RPM track is identical
+  for all nine (verified to bake all nine, 34 bones each, not merely one).
+
+### `frontend/signer/{boundaryEligibility,transitionEligibility,signTransition,signQuality}.test.ts`, `frontend/experiments/{reencodedStreams,directionalEligibility}.test.ts`
+- Assertions that named `public/` as carrying a collapsed hand now read the
+  preserved pre-promotion copy where they need a collapsed fixture (the policy's
+  `collapsed` branch still has to be tested), or assert the promoted state where
+  that is the point. The corpus tally moved from {collapsed 9, absent 4} to
+  {absent 13}, with a comment saying why.
+- One assertion ("some shipped sign has a structural defect and no finding")
+  held only while nine signs were collapsed; replaced by one that tests the
+  validator's independence against the preserved originals.
+
+### `offline/tests/test_m2_11_1.py`
+- New, 40 tests: the active hand byte-identical frame by frame, null
+  all-or-nothing, nothing invented, schema unchanged, every manifest hash
+  matching the file it names, a second promotion refused, `--revert` restoring
+  originals byte for byte (idempotent, never touching `public/`), the 13-record
+  footprint and unchanged statuses, the prefix rule, every consumer present with
+  evidence, `rest.py` named unsupported with the collapsed-point evidence, the
+  stale pose identical for the nine and the four, and a tripwire that fails if
+  any shipped stream ever regains a collapsed hand.
+
+### `offline/tests/test_m2_11.py`, `offline/tests/test_quality_records.py`
+- Two M2.11 assertions pinned the pre-promotion state (designed to fail on a
+  deliberate promotion) and now assert the audited re-encoding. The
+  quality-records independence test is re-founded on the preserved originals.
+
+### `docs/M2_11_1_NULL_REENCODING_PROMOTION.md`
+- New. The consumer matrix, the nine validated with hashes, the stale pose, the
+  unsupported consumer, the criteria scored honestly (one met only on a
+  reading), and an explicit list of what remains unsupported.
+
+### `CHANGELOG.md`, `docs/CHANGELOG.md`
+- This entry.
+
+Unchanged: `boundaryEligibility.ts`, `signTransition.ts`, `blendPose.ts`, the
+duration heuristic, `SkeletonRetargeter`, `RpmRetargeter`,
+`offline/canonical/rest.py`, `offline/smplx/`, `offline/vrma/`, `public/smplx/`,
+the feature flag default, the per-take extraction tree, the M2.7.1 review
+package, and every M1/M2 experiment output.
+
+---
+
+## 2026-11-02 (M2.11) - the nine collapsed left hands are below the camera frame
+
+None of the nine is recoverable, and the cause is the camera, not the tracker.
+In 110 of 113 takes the left wrist sits BELOW THE BOTTOM EDGE of the picture -
+median 1.39 frame heights down - and 1285 of 1341 detection refusals are `patch
+smaller than 24 px`, meaning the hand box is off the frame. Five extraction
+configurations were compared on the 18 takes where the wrist IS in frame; none
+beat the production baseline. They are also one-handed signs: 93 of 108
+classified takes are `l: unused, r: active`, and the two takes with a visible
+left hand are MIRROR-HANDED performances, not two-handed ones. So the defect was
+never missing motion - it is that an unobserved hand was written as a collapsed
+POINT instead of as ABSENT, and a point is what `classifyBoundary` reads as
+present data. Experimental re-encoded streams were built and verified against
+the unchanged M2.9.1 policy: they add ZERO eligible boundaries, and they move
+the refusal from the data-quality policy to the structural check, before any
+plan exists. Nothing shipped was touched; flag still OFF.
+`docs/M2_11_LEFT_HAND_RECOVERY.md`.
+
+### `offline/tools/m2_11_visibility.py`
+- New. Walks the ORIGINAL videos, not the extracted landmarks: locates the left
+  wrist with the production pose model, places the production hand box, runs the
+  production ROI detection, and writes 363 annotated frames and 4x hand crops.
+- Every constant is copied from `offline/cropped/extract.py` with its source
+  named, so the baseline hit rate is the production pipeline's own. All 113
+  take hashes re-computed and all 113 match the dataset's own record.
+- Classifies every take A/B/C/D with the evidence that decided it, per take
+  rather than per sign, because the brief forbids assuming a uniform cause.
+
+### `offline/tools/m2_11_extraction.py`
+- New. Five configurations - production baseline, 384 px patch, 0.1
+  confidences, forearm-upright rotation, widened centre guard - on identical
+  frames with identical ROI placement, one lever each.
+- Scoped to the 18 takes where the wrist is in frame at least sometimes, with
+  the reason stated: no configuration recovers a hand outside the picture.
+  Result: nothing beats the baseline, and a test pins that.
+
+### `offline/tools/m2_11_reencode.py`
+- New. Writes the unobserved hand as `null` instead of a collapsed point, for
+  the nine signs, into `offline/output/m2_11/streams/`. The WRIST is kept - it
+  was tracked, with 0.70-0.82 visibility, below the frame - and only the hand
+  root and finger joints become null, which is the shape the four known
+  one-handed signs already have.
+- Only a hand that is a point in EVERY frame is re-encoded. Originals copied
+  beside the re-encodings with hashes recorded. Nothing invented, nothing in
+  `public/` touched.
+
+### `frontend/experiments/reencodedStreams.test.ts`
+- New, 11 tests feeding the experimental streams to the SHIPPED `handState`,
+  `decideBoundary`, `classifyBoundary` and `planTransition`: the nine read
+  `absent` where they read `collapsed`, the right hand and the wrist survive,
+  the refusal becomes structural rather than policy-level, and NOT ONE boundary
+  becomes eligible.
+- Also asserts the shipped streams still carry the collapsed encoding, so a
+  later promotion has to be deliberate.
+
+### `frontend/package.json`
+- The new experiment test file registered.
+
+### `offline/tests/test_m2_11.py`
+- New, 22 tests: every take audited against its own verified source hash and
+  classified with a reason, the dominant refusal is the hand being off the
+  picture, every configuration ran on the same frames, none was tuned against
+  one sign, no alternative beat the baseline, the re-encoding is a re-encoding
+  and says so, originals preserved, and `public/` still collapsed - asserted by
+  CONTENT, not by timestamp.
+
+### `docs/M2_11_LEFT_HAND_RECOVERY.md`
+- New. The per-sign and per-take audit, the extraction comparison, the
+  re-encoding, the re-evaluated eligibility, the static-handshape follow-up, and
+  a verdict for each of the nine: 0 recovered, 0 partially recovered, 9
+  unrecoverable from the available footage.
+
+### `CHANGELOG.md`, `docs/CHANGELOG.md`
+- This entry.
+
+Unchanged: the M2.9.1 production eligibility policy, `boundaryEligibility.ts`,
+`planTransition`, the transition interpolation and duration, the handshape gate,
+`signer/main.ts`, the feature flag default, every shipped canonical stream,
+everything under `public/`, all quality and status records, the legacy `.vrma`
+pipeline, the RPM and SMPL-X paths, the M2.7.1 review package, and the M2.8 /
+M2.9 / M2.9.1 / M2.10 outputs.
+
+---
+
+## 2026-11-02 (M2.10) - directional collapsed-hand eligibility: hypothesis right, policy still no
+
+`collapsed -> present` is ~39x worse at the join than `present -> collapsed`
+(median entry step 3749 vs 95 deg/s over 75 boundaries) and fails the join gate
+on 37 of 37, against 0 of 38 the other way. The hypothesis was right. And NO
+candidate policy has a single passing boundary: the safe direction admits 38 and
+passes 0, with 19 rejected on arm-continuity gates that have nothing to do with
+the collapse and 19 unjudgeable because a static hand gives the handshape gate
+no scale. This also OVERTURNS M2.9's own recommendation: `hospital -> mother` and
+`good_evening -> go`, its two favourable examples, come out inconclusive here,
+not passing. No production change; strict M2.9.1 policy stands, flag still OFF.
+`docs/M2_10_DIRECTIONAL_ELIGIBILITY.md`.
+
+### `offline/tools/m2_10_select.py`
+- New. 85 boundaries from a seed: every one of the 9 collapsed signs in BOTH
+  directions against the same 4 seeded clean partners, plus the 4 boundaries
+  M2.8/M2.9 named, plus 10 collapsed -> collapsed controls.
+- Pairing both directions with the same partners is the point: a difference
+  between the directions then cannot be a difference of partner. Hand states
+  come from the shipped TypeScript policy via `m2_9/policy.json`, so this
+  script classifies nothing itself.
+
+### `offline/tools/m2_10_evaluate.py`
+- New. Imports `m2_8_evaluate.evaluate_boundary` ITSELF - the same function
+  object, asserted by a test - so M2.8's thresholds, references and guards apply
+  unmodified and nothing is retuned.
+- Adds four gates, all prefixed `M2_10:`: the join must beat its own hard cut,
+  the degenerating hand must not rotate faster than that same hand does while
+  signing, the size change must be monotonic, and no blended frame may be drawn
+  with a hand that has no direction. Every limit is a control, a reference from
+  the signs themselves, or an invariant. No new tolerance.
+- The join step is never pooled with the blend interior.
+
+### `offline/tools/m2_10_media.py`
+- New. 75 labelled hard-cut-vs-transition videos and 75 two-panel plots - arm
+  angular velocity on a LOG axis, because the two directions differ by 39x and a
+  linear axis draws one of them as a flat line, plus the canonical hand extent
+  against the 0.01 collapse threshold.
+
+### `frontend/experiments/directionalEligibility.ts`
+- New, experimental. The four candidate policies as data, reusing the shipped
+  `handState` so the experiment and production cannot disagree about what a
+  collapsed hand is. No policy permits collapsed -> collapsed; all four reject
+  absent and unknown.
+- Not imported by any runtime module, and a test walks the runtime directories
+  to prove it.
+
+### `frontend/experiments/directionalEligibility.test.ts`
+- New, 21 tests: the end label is the worse of two hands, policy A agrees with
+  the shipped `decideBoundary` over 800+ pairs, no policy admits
+  collapsed -> collapsed or any absent/unknown state, each directional policy
+  admits exactly what it is named for, and production still refuses every
+  collapsed boundary in both directions.
+
+### `frontend/harness/main.ts`
+- `measurePair`, `measureSign`, `trace` and `run` gained a `root` and/or
+  `unchecked` option so M2.10 can write into its own tree and measure boundaries
+  the production policy refuses.
+- `run` not taking `unchecked` was a real defect found mid-milestone: the first
+  25 video captures came back as hard cuts on BOTH arms, because `run` planned
+  through the gated `planTransition`. Caught by reading a capture manifest;
+  stale frames discarded and all 75 boundaries recaptured.
+
+### `frontend/package.json`
+- The new experiment test file registered.
+
+### `offline/tests/test_m2_10.py`
+- New, 22 tests on the experiment's properties: the M2.8 gate function is the
+  same object and not a copy, the added gates are labelled and disjoint from
+  M2.8's, no aggregate score, the coverage limit is recorded, every collapsed
+  sign appears in both directions, the two directions share their clips, a
+  policy is only a candidate when every admitted boundary passes, none did, the
+  direction effect is at least 10x in the hypothesised direction, and a large
+  effect is still not a pass.
+
+### `docs/M2_10_DIRECTIONAL_ELIGIBILITY.md`
+- New. The result, the per-policy impact table, why B fails despite clean joins,
+  the directional mechanism measured, the guards against circular validation,
+  and a recommendation to fix the 9 defective clips rather than the policy.
+
+### `CHANGELOG.md`, `docs/CHANGELOG.md`
+- This entry.
+
+Unchanged: `planTransition` and its strict policy, `boundaryEligibility.ts`,
+`blendPose.ts`, the duration heuristic, smoothing and EMA, `SkeletonRetargeter`,
+`RenderEngine`, `signer/main.ts`, the feature flag default, every canonical
+stream, everything under `public/`, all quality and status records, the legacy
+`.vrma` pipeline, the RPM and SMPL-X paths, the M2.7.1 review package, and the
+M2.8 / M2.9 / M2.9.1 outputs.
+
+---
+
+## 2026-11-02 (M2.9.1) - runtime eligibility integration
+
+The wiring was already in place from M2.9. This milestone found one real defect
+in it: the policy was being evaluated TWICE on every allowed boundary, once to
+gate and once to record on the plan - wasted work and two places that could
+drift. Now computed once and handed on, verified byte-identical across the
+policy survey, the impact table and the entry-step diagnosis. 31 integration
+tests added against `planTransition()` itself, including the nine-row state
+matrix and a frame-hash-exact flag-equivalence check on every newly refused
+boundary. Flag still OFF; the strict policy is not widened.
+`docs/M2_9_1_RUNTIME_ELIGIBILITY_INTEGRATION.md`.
+
+### `frontend/signer/signTransition.ts`
+- `planTransition` now hands its eligibility decision to
+  `planTransitionUnchecked` instead of letting it recompute the same verdict
+  from the same frames; the unchecked planner takes it as an optional fourth
+  argument and still takes its own when called directly.
+- One rule, one evaluation. The duplicate was two chances for the policy to
+  disagree with itself on the path that matters.
+
+### `frontend/signer/transitionEligibility.test.ts`
+- New, 31 tests against the PRODUCTION entry point rather than the planner:
+  the nine-row state matrix, unknown against every other state in both
+  directions, a defect on the right hand, refusal generating no frames,
+  refusal being pose-for-pose identical to the flag-OFF capture, no extra
+  retargeter reset, unchanged playback order, the structural refusal still
+  coming first, and tripwires that `come -> when`, `hospital -> mother` and
+  `good_evening -> go` stay refused despite M2.8's favourable numbers.
+- Three tests pin the requirement a whole-clip summary would fail: a stream
+  with a collapsed INTERIOR and valid boundaries is allowed, the converse is
+  refused, and a rest-padded stream whose final frame is collapsed is judged on
+  the interior endpoint `playRange` actually plays.
+
+### `frontend/signer/boundaryEligibility.test.ts`
+- The synthetic `unknown` hand moved from an extent of 0.004 to 0.002.
+- 0.004 lands the ratio on 0.2999999999999998, inside the band by 2e-16, and a
+  vertical offset in another fixture rounded it over 0.30. A fixture sitting on
+  a threshold is a fragile test, not a policy question.
+
+### `frontend/package.json`
+- The new test file registered in the test script.
+
+### `docs/M2_9_1_RUNTIME_ELIGIBILITY_INTEGRATION.md`
+- New. The exact runtime call path, the decision flow, before/after at the
+  fallback, the test inventory, and the limitations - including that the strict
+  policy gives up measured continuity on seven of the eight refused boundaries.
+
+### `CHANGELOG.md`, `docs/CHANGELOG.md`
+- This entry.
+
+Unchanged and verified so: `boundaryEligibility.ts` thresholds and
+classification, `blendPose.ts`, the duration heuristic, `SkeletonRetargeter`,
+`RenderEngine`, `signer/main.ts`, the feature flag default, every canonical
+stream, everything under `public/`, all quality and status records, the legacy
+`.vrma` pipeline, the RPM and SMPL-X paths, the M2.7.1 review package, and every
+M2.7 / M2.8 / M2.9 experiment output.
+
+---
+
+## 2026-11-02 (M2.9) - conservative eligibility, and the entry step explained
+
+The 3237 deg/s entry step on `come -> thank_you` is DEFECTIVE SOURCE DATA, not a
+code defect: six candidate causes eliminated by measurement, one confirmed.
+`come`'s left hand is a single point at the boundary and `thank_you`'s is a real
+hand, so the blend has to grow a hand from nothing - and a zero-length bone has
+no direction for the retargeter to read. No interpolation, duration or smoothing
+change was made, because none is warranted. A new conservative policy permits
+1482 of 3660 ordered pairs, down from 3204, and removes all 14 of M2.8's gate
+failures; the eight refused boundaries fall back to hard cuts that step HARDER
+than the transitions they replace, which this report states rather than hides.
+Flag still OFF. `docs/M2_9_ELIGIBILITY_AND_ENTRY_STEP.md`.
+
+### `frontend/signer/boundaryEligibility.ts`
+- New. `handState` classifies one hand in one boundary frame as present,
+  collapsed, absent-by-design or unknown; `decideBoundary` permits a transition
+  only when all four hands of a boundary are present.
+- Hand size is measured as the widest joint-to-joint distance over the FOREARM
+  length in the same frame - scale-free, available at runtime, and the forearm is
+  always observed when a hand is. Over 236 hands the ratio is trimodal (exactly
+  0.0; 0.035-0.21; 0.41-0.79) and both thresholds sit in the empty gaps.
+- Absent-by-design carries its own reason and is never reported as a defect.
+  Source-quality records can only WITHHOLD a verdict, never supply one, and on
+  this corpus they carry no per-sign confirmed hand-state evidence at all.
+
+### `frontend/signer/signTransition.ts`
+- `planTransition` now consults the policy after the structural check and before
+  anything is scheduled; `planTransitionUnchecked` is split out as the
+  measurement-only path, named as such. Added `boundaryReason`.
+- Split so the policy and the geometry stay independently testable: the
+  arithmetic must keep working on a boundary the policy refuses, or this
+  milestone could not measure what refusing it bought. `TransitionPlan` now
+  carries the decision that permitted it.
+
+### `frontend/signer/main.ts`
+- The hard-cut log line names the rule that produced it instead of saying
+  "unsupported".
+
+### `frontend/signer/boundaryEligibility.test.ts`
+- New, 27 tests: all four states on both sides, all 256 state combinations
+  across a boundary (exactly one is allowed), the shipped clips each state
+  really occurs in with the corpus tally pinned, the runtime path, and a
+  regression test for the entry step that also keeps the defect demonstrable
+  through the unchecked planner.
+
+### `frontend/harness/capturePlan.ts`, `frontend/harness/capturePlan.test.ts`
+- `buildCapture` gained an `unchecked` flag so a boundary the policy now refuses
+  can still be traced and measured. One new test: four refused boundaries
+  capture identically with the flag on and off. The duration-bound test moved
+  from `come -> when`, which the policy refuses, to a policy-clean pair that
+  also hits the 400 ms ceiling.
+
+### `frontend/signer/signTransition.test.ts`
+- Ten tests about blend geometry, duration arithmetic, frame shape and joint
+  presence retargeted to `planTransitionUnchecked`. Same assertions, same
+  fixtures; only the entry point moved, because the policy is not what they are
+  about. The three source-scan guards still name `planTransition`.
+
+### `frontend/harness/main.ts`
+- Added `trace`, a seven-stage per-frame record of one boundary (canonical pose
+  hash, hand extent ratio, retargeted rotations, damper state, update order),
+  and `policy`, which runs the shipped eligibility rule over every ordered pair.
+- So the before/after comparison is computed by the shipped rule rather than by
+  a second implementation of it in Python, and so each candidate cause could be
+  eliminated by a measurement instead of an argument.
+
+### `offline/tools/m2_9_entry_step.py`
+- New. Reproduces the step from an independent capture and eliminates the seven
+  candidate causes one at a time. Also measures the asymmetry: only
+  collapsed -> present spikes (3237), while present -> collapsed (107, 163) and
+  collapsed -> collapsed (43) do not - the DIRECTION of the collapse is the
+  defect, not its presence.
+
+### `offline/tools/m2_9_policy_impact.py`
+- New. Before/after per boundary and corpus-wide. Reports the hard cut each
+  refused boundary falls back to beside the transition it replaces, because the
+  policy removes gate failures by construction and that alone would be a
+  flattering way to put it.
+- Fixed an off-by-one found while writing it: indexing a hard cut by the first
+  incoming frame reads the step AFTER the cut, which reported
+  `come -> thank_you`'s cut as 26 deg/s against a measured 3617.
+
+### `offline/tests/test_m2_9.py`
+- New, 18 tests: every candidate cause accounted for and exactly one confirmed,
+  every verdict backed by its own data, the spike reported as a single step and
+  never a percentile, the fallback not claimed to be smooth, absent-by-design
+  never described as a defect, the policy agreeing with the hand states it was
+  derived from, the corpus cost stated, M2.8's outputs and the M2.7.1 package
+  byte-identical, and the runtime still taking the gated planner.
+
+### `docs/M2_9_ELIGIBILITY_AND_ENTRY_STEP.md`
+- New. The diagnosis, the policy, the per-boundary eligibility table with
+  reasons, what the policy does NOT achieve, and the one-rule next step it
+  deliberately does not take.
+
+### `CHANGELOG.md`, `docs/CHANGELOG.md`
+- This entry.
+
+---
+
+## 2026-11-02 (M2.8) - automated transition evaluation, no reviewer in the loop
+
+The transition beats the hard cut on all 16 eligible boundaries, by 4x to 30x
+(median arm angular velocity p99 of 243 deg/s against 3186). It is not yet
+defensible everywhere: 406 gates over 19 boundaries, 350 pass, 14 fail, 13
+indeterminate, and EVERY failure sits on a clip already known to carry a
+collapsed or absent hand. All six held-out two-handed boundaries pass every
+gate with scale. Flag still OFF; nothing here is evidence about ISL.
+`docs/M2_8_AUTOMATED_TRANSITION_EVALUATION.md`.
+
+### `frontend/harness/measure.ts`
+- New. Samples the posed rig - one local rotation and one world position per
+  humanoid bone - at the instant `renderOnce()` draws it, plus the source
+  joints that were null that frame.
+- Every earlier milestone measured the CANONICAL stream. Swing extraction,
+  armIK, hand clearance and the finger damper all sit between that and the
+  viewer, so these are the first numbers taken from what is actually drawn.
+
+### `frontend/harness/main.ts`
+- Added `survey`, `measurePair` and `measureSign` to the harness API, writing
+  JSON rig series under `offline/output/m2_8/`. `run` gained an output `root`
+  so a later milestone can capture beside M2.7 rather than inside it.
+- Dev-only, as before: `harness.html` is not a build input.
+
+### `frontend/harness/capturePlan.ts`
+- `buildCapture` gained an optional `context` (defaulting to `CONTEXT_FRAMES`,
+  so M2.7's captures are unchanged); added `buildSignCapture`.
+- M2.8 draws its within-sign reference from the same expansion, interpolation
+  and reset policy as the boundary captures, rather than a second code path,
+  and needs a wider window than ten frames to sample that reference from.
+
+### `frontend/harness/capturePlan.test.ts`
+- Four tests: the default context reproduces the existing captures exactly, a
+  wider context changes only sign frames, and a single-sign capture is
+  deterministic and carries no transition.
+
+### `frontend/vite.config.ts`
+- The dev-only capture sink's root widened from `offline/output/m2_7/frames` to
+  `offline/output`; still confined, and a path escaping it is still refused.
+- So M2.8 can write beside M2.7 instead of inside it.
+
+### `offline/tools/m2_8_metrics.py`
+- New. One rig series to per-frame scalars: quaternion step magnitudes and
+  their derivatives, finger flexion, curl, spread, fingertip reach, palm
+  normal, bone lengths, hand-hand and hand-body clearance, window selection.
+- Separate from the evaluator so measurement and judgement are different
+  files. Nothing here reads a threshold.
+
+### `offline/tools/m2_8_select.py`
+- New. Fixes the evaluation set from a seed over clip properties - endpoint
+  hand presence, collapsed bones, eligibility - BEFORE any quality metric
+  exists, so the six M2.7.1 pairs cannot be tuned on and then reported as
+  validation. Cross-checks its absence derivation against the harness's survey
+  of all 3660 ordered pairs and fails if it disagrees with the 456 refusals.
+
+### `offline/tools/m2_8_evaluate.py`
+- New. 25 gates per boundary across continuity, handshape, geometric integrity
+  and plausibility, each labelled reference / control / invariant / declared.
+  Missing evidence is indeterminate, never a pass; a gate with nothing to judge
+  is not-applicable, which is a third thing. No single overall score, by
+  design, and a test asserts there is none.
+- Two degeneracy guards were added mid-analysis, after two failures turned out
+  to be comparing against a reference with no scale; both publish the verdict
+  they suppressed.
+
+### `offline/tools/m2_8_videos.py`
+- New. 19 labelled side-by-side hard-cut-vs-transition comparisons for
+  engineers. Reuses M2.7's frames read-only for the exploratory six.
+- Deliberately the opposite of a blinded package, and says so.
+
+### `offline/tools/build_quality_records.py`
+- `EXCLUDED_SUBTREES` extended from the `m1_*` trees to the `m2_*` trees.
+- A defect this milestone created: M2.8 writes one series per sign as
+  `<slug>.json`, and the artefact scan attached 73 experiment files to 73
+  shipped signs - the substitution the exact-take-list rule exists to prevent.
+  The leak is now 0 and the records regenerate byte-identical.
+
+### `offline/tests/test_m2_8.py`
+- New, 20 tests on the PROPERTIES of the evaluation rather than its
+  conclusions: missing evidence never passes, a supported verdict cannot hold a
+  failure, no overall score exists, no gate note says anything linguistic, the
+  two sets share no clip, the selection is reproducible, no experiment file can
+  reach a quality record, and the M2.7.1 package is byte-identical.
+
+### `docs/M2_8_AUTOMATED_TRANSITION_EVALUATION.md`
+- New. Results, the gate catalogue, the per-boundary table, what the evaluation
+  itself cannot do, and the five questions that still need fluent ISL
+  reviewers.
+
+### `CHANGELOG.md`, `docs/CHANGELOG.md`
+- This entry.
+
+---
+
+## 2026-11-02 (M2.7.1) - the review package was not blinded; audited and rebuilt
+
+M2.7's package was blinded in its filenames and nowhere else. Two defects each
+predicted the treated arm PERFECTLY. Both fixed by rebuilding the package from
+the SAME captures - no re-render, no re-capture, no change to the transition.
+`docs/M2_7_1_REVIEW_HANDOFF.md`.
+
+### Defect 1: the contact sheets drew the answer in red
+The assembler marks transition frames with a red border so a developer can find
+the join, and those sheets shipped to the reviewer. Red-pixel counts predicted
+the treated arm in **5 of 5** supported pairs, with both arms of the control at
+zero. Reviewer-facing sheets are now drawn with one neutral border on every
+tile; the marked ones stay in `offline/output/m2_7/sheets/`.
+
+### Defect 2: duration and file size ranked the arms
+A transition adds frames, so the treated clip was longer in every supported
+pair - 32 vs 24, 64 vs 40, 69 vs 45, 61 vs 38, 58 vs 50. Fixed in two steps:
+**pre-roll** (the shorter arm holds its first frame until the counts match, so
+the motion ends together and the extra time is a still moment BEFORE anything
+happens), and **byte padding** with an MP4 `free` box, because even at equal
+length the treated arm compressed larger and still predicted the arm 5 of 5. All
+six pairs are now identical in width, height, fps, frame count AND byte size,
+and still decode.
+
+Stated as a mitigation, not a cure: the thing under test changes how long the
+boundary takes, so two clips showing it cannot be identical in every respect and
+still show it. What is removed is the trivial cue.
+
+### Defect 3: the reviewer text named the method
+`FORM.md` used "transition" and "blend", `README.md` used "transition". Both
+rewritten; the audit now scans every shipped text file against a word list.
+
+### Not a defect, and worth recording
+The first audit flagged the bytes `_off` inside every clip. They appear in BOTH
+arms of all six pairs - chance in the H.264 bitstream, carrying no information.
+The check now tests for ASYMMETRY (present in one arm, absent from the other).
+Testing presence alone would have had us chasing a coincidence.
+Also renamed a check that printed `PASS` for `file_size_predicts_arm == True`,
+which was the defect reading as success.
+
+### Reviewer instructions corrected
+`review/README.md` now says, in plain language, that **some pairs will look
+almost identical and that is expected** - in several recordings the hands have
+already returned to rest by the time the first sign ends, so there is little
+movement for anything to happen in, and "no difference" is a real finding. It
+also states that one pair is a control (without saying which), that looking
+smooth is not the same as being right, that understandability is for
+ISL-proficient reviewers only, and that `not_assessable` is valid everywhere.
+The six judgement criteria are the six rows of every form table. **No expected
+winner is stated anywhere.**
+
+### Blinding verified
+Key stays one level above the package; the audit FAILS if any file named *key*
+appears inside `review/`. Proven by copying and archiving: 26 files, 0 matching
+"key", 4.8MB. One residual stated rather than hidden - anyone with this
+repository can unblind by hashing a clip against `frames/`; the package is
+blinded for its recipient, which is who it is for.
+
+### `offline/tools/m2_7_1_package.py` (new)
+`--audit` (8 checks, writes `package_audit.json`, exits non-zero on failure) and
+`--build --seed` (rebuilds the package and `package_integrity.json` with
+per-file sizes and SHA-256).
+
+### Unchanged
+The transition implementation, the feature flag and its default, the captures in
+`frames/`, the videos and marked sheets in `videos/` and `sheets/`, every
+canonical stream, everything under `public/` (0 files with today's mtime), all
+quality and status records, the legacy `.vrma` pipeline, and every M1/M2
+artefact. No test, type-check or build input was touched, so M2.7's results
+stand: `tsc` 0, `npm test` 136/134/2 (the two long-standing hand-clearance
+failures), `npm run build` clean with no `harness.html` in `dist/`.
+
+---
+
+## 2026-11-02 (M2.7) - deterministic visual harness; the "nobody has watched it" blocker is gone
+
+Every milestone M2.1-M2.6 ended on the same caveat. There are now advancing
+videos of the real VRM avatar from the real runtime path, flag off and on, and
+a blinded package ready for a reviewer. **Nothing has been reviewed yet and the
+flag stays OFF.** `docs/M2_7_VISUAL_VALIDATION.md`.
+
+### How the blocker fell
+A hidden page gets no `requestAnimationFrame`, so the canvas never advanced -
+which is why no still from the preview ever showed motion.
+`RenderEngine.renderOnce()` already existed for exactly this and had no caller.
+The harness steps at a FIXED 1/60s - the rate `SMOOTHING_REF_HZ` calibrates the
+finger damper at - applies the pose, updates the VRM and draws. No clock, no
+frame callback.
+
+### `frontend/harness.html` + `harness/main.ts` + `harness/capturePlan.ts` (new, dev-only)
+Not in `vite.config.ts`'s build inputs; `dist/` has no `harness.html`. Exercises
+the REAL `VrmLoader`, shipped `isl-avatar.vrm`, `SkeletonRetargeter` (armIK,
+hand clearance, finger EMA), `RenderEngine`, `loadSkeletonStream`/`toViewSpace`,
+`playRange`, `lerpJoints`, `planTransition`/`transitionStream`. Re-expressed:
+the cursor advance and the reset policy, both asserted by tests.
+
+### `frontend/skeleton/lerpJoints.ts` (extracted)
+Lifted out of `signer/main.ts` so the harness interpolates with the identical
+code rather than a copy that could drift. Behaviour unchanged.
+
+### `frontend/vite.config.ts`
+`harnessCapture()`, a `apply: 'serve'` plugin that writes POSTed PNGs under
+`offline/output/m2_7/frames/`. Absent from `vite build`; paths that escape the
+capture directory are refused. A `/__harness/clear` companion stops a shorter
+capture leaving a longer one's tail behind - which it did once, and the
+assembler stitched two runs into one video without noticing.
+
+### Two real sources of non-determinism, found by measurement failing
+**Spring bones carry over.** `retargeter.reset()` clears the finger damper but
+not the VRM's springs, so a capture following another began with hair still
+moving: the same unsupported boundary differed by up to **216 levels** over its
+first ten frames, decaying to zero by frame 14. Fixed with
+`springBoneManager.reset()`.
+
+**Undriven bones keep the last pose.** `setNormalizedPose` writes only the bones
+the retargeter drove, so a bone left undriven - for an absent-hand sign, the
+whole hand - keeps whatever the previous capture put there.
+
+**That second one corrects M2.4 and M2.5.** Both measured the null boundary in
+an offline harness that built a FRESH rig per capture, so absent bones sat at
+the avatar's REST pose and the step measured 75.33deg. In the live signer those
+bones hold THE PREVIOUS SIGN'S pose instead, so the real discontinuity is
+between two hands, not between rest and a hand, and its size depends on which
+signs. The conclusion that a transition cannot blend that boundary is
+unaffected; the 75.33deg figure is not the runtime's.
+
+### Determinism and equivalence, measured
+Two runs of a capture: identical frame hashes. Flag-OFF vs flag-ON on the
+unsupported boundary: **max per-channel difference 0 over the whole clip**.
+Outgoing prefix of every supported pair: **0**. Plus 8 automated plan-level
+tests that need no GPU.
+
+### Six captures, identical framing between arms
+`short` hello->thank_you (3f/123ms), `long` i_help_you->you (19f/387ms),
+`bound` come->when (12f/**400ms, ceiling**), `unsupported` i_m_sorry->thank_you
+(**37f both**, hard cut), `absent_absent` i_m_sorry->do_you_understand
+(6f/129ms), `collapsed` come->thank_you (12f/400ms). Camera derived from the
+avatar's own `crownY`/`signingFloorY` at fov 30 with a 12% margin - three
+attempts by eye cropped the head or shrank the hands to 40px.
+
+### What the captures show that the numbers did not
+**The rest-padded clips come to rest INSIDE their playable window.** `hello`
+peaks at wrist height +0.801 but its last ten playable frames sit at -0.043, and
+`thank_you` starts at -0.083. So a boundary between two padded signs is already
+at rest on both sides and a transition has almost nothing to cover - which is
+why that pair asks 123ms for 0.054 units of travel. The unpadded October clips
+end and begin with the hands up (+0.131 to +0.446). **The visible difference
+will be on those pairs and close to nil on the padded ones**, and a reviewer has
+to be told or they will conclude the feature does nothing.
+
+### Review package
+`offline/output/m2_7/review/` - `pair_N_candidate_{A,B}.mp4`, contact sheets,
+README and a BLANK form covering naturalness, both handshapes, wrist/arm
+continuity, unintended contact, blending-rather-than-signing and
+understandability. Every item accepts `not_assessable`; the understandability
+question is marked ISL-proficient reviewers only. The A/B key is seeded and
+lives OUTSIDE the package.
+
+### Status
+`npx tsc --noEmit` 0. `npm test` **136 tests, 134 pass, 2 fail** - the same two
+pre-existing hand-clearance failures. Python: 26/26, 11/11, 13/13, 10/10, 8/8.
+`npm run build` succeeds and `dist/` contains no `harness.html`. No file under
+`public/` modified; no canonical, quality record, status, duration heuristic or
+legacy `.vrma` change; flag still OFF by default with pixel-identical
+flag-OFF behaviour.
+
+---
+
+## 2026-11-02 (M2.6) - continuous-signing prototype, flag-gated and OFF by default
+
+First milestone in this series to touch runtime code. It changes nothing unless
+`/signer.html?transitions=1` is opened. `docs/M2_6_RUNTIME_PROTOTYPE.md`.
+
+**No canonical refitting, no neutral-hand substitution, no reconstruction of the
+four one-handed signs, nothing under `public/`, no quality-record or status
+change, no legacy `.vrma` change, no SMPL-X work.** All M1-M2 artefacts
+preserved; M2.1's parity harness still drives the same blend file and still
+passes (TS vs Python 2.751e-16).
+
+### `frontend/skeleton/blendPose.ts` (moved, unchanged)
+Promoted from `frontend/experiments/`. It operates on the interchange format and
+nothing else - no three.js, no renderer types, no rotations - so it belongs
+beside `SkeletonStream` and `toViewSpace`. `experiments/blendPoseCli.ts` still
+imports it, so the check against the shipped rest ramps still runs against this
+exact file.
+
+### `frontend/signer/signTransition.ts` (new)
+- **Eligibility per HAND, not per joint**, decided from both complete endpoint
+  poses BEFORE any frame exists: `planTransition` returns null for an
+  unsupported boundary, so a caller cannot start a blend and then fall back at a
+  pose neither sign ends on.
+- **A collapsed hand is not absent.** It is present data asserting a point, and
+  the zero-length guard expands or contracts it smoothly; conflating the two
+  would hide a known corpus defect behind a fallback.
+- **Duration is M2.4's rule unchanged** - endpoint distance over the MEDIAN of
+  both clips' per-wrist medians, bounded [80, 400]ms, at the faster rate. An
+  early draft used the MAXIMUM of the two speeds, which shortens every
+  transition (`come->when` asks 388ms under the max against 644 under the
+  median); M2.4's bounds were measured against the median, so the max would have
+  been a new heuristic smuggled in as an implementation detail. A test pins it.
+- A synthesised frame carries the LOWER of its two endpoints' confidences, not
+  1.0: a blend cannot be more trustworthy than what it came from.
+
+### `frontend/signer/main.ts`
+- `TRANSITIONS` from `?transitions=1`, default OFF.
+- `playSign` gains `{ reset }`, defaulting to reset. **Every sign still resets
+  before it**; only the transition passes `reset: false`, and a test asserts
+  there is exactly one such call site. This is the policy M2.4 measured against
+  the alternatives - resetting before the transition instead leaves the next
+  sign opening 27deg away and never converging.
+
+### Measured live through the prototype
+| boundary | distance | speed | asked | applied | frames |
+|---|---|---|---|---|---|
+| `hello->thank_you` | 0.054 | 0.441/s | 123ms | 123ms | 3 |
+| `i_help_you->you` | 0.175 | 0.453/s | 387ms | 387ms | 19 |
+| `come->when` | 0.183 | 0.284/s | 644ms | **400ms (max)** | 12 |
+| `i_m_sorry->thank_you` | - | - | - | - | **unsupported, hard cut** |
+
+Deliberate difference from M2.4's offline figures: the prototype takes its
+endpoints from the frames it will actually PLAY, through `playRange`, which
+trims a padded clip's rest ramps for an interior sign. The runtime number is the
+right one and the gap appears only on padded clips.
+
+### Browser-verified, both ways
+Flag off, "hello thank you": HELLO + THANK_YOU, **no transition line**. Flag on,
+same input: plus `transition 3f @ 25fps (123ms, asked 123ms; distance 0.054,
+speed 0.441/s)`. Flag on, "i am sorry thank you": `transition skipped - boundary
+unsupported, hard cut`. No console errors in any run.
+
+### `frontend/signer/signTransition.test.ts` (new, 29 tests)
+All twelve required cases on the real shipped streams, including the four
+legitimately one-handed signs by name in three groups - one of which asserts
+**nothing is reconstructed for them**. Plus: the legacy app is asserted not to
+reference the prototype, and the transition module is asserted to mention
+neither refitting nor a neutral pose outside its comments.
+
+### RPM assessed, NOT claimed
+`rpm/main.ts` does not retarget a stream at playback - it bakes a rotation track
+per sign and plays that. A transition stream could be baked the same way, but
+the path runs `smoothStream` (zero-phase) over each clip first, and its
+behaviour on a 3-frame transition is not the same as on a 60-frame sign and has
+not been measured; `rpm.html` is also not in the production build and the
+prototype has no RPM tests. Recorded as a follow-up with a named first
+measurement, not as working.
+
+### Visual validation still blocked
+The M2.4 §4 harness does not exist, so **no visual claim is made** and no
+exports were produced. What was verified in the browser is behavioural, not
+visual. The export list is ready to produce the moment the harness lands.
+
+### Status: experimental, default must not change yet
+Proven: the mechanism (M2.1), that the data concern is not real at the renderer
+(M2.3), that the duration rule discriminates (M2.4), that the four one-handed
+signs are correct as they are (M2.5), and that the integration is flag-gated,
+reversible and tested. Not proven: **nobody has watched it.** Whether a 123ms
+blend reads as fluency or as mush is the first thing a viewer would notice and
+the one thing no measurement here touches.
+
+### Verification
+`npx tsc --noEmit` 0. `npm test` **128 tests, 126 pass, 2 fail** - the same two
+pre-existing hand-clearance failures; 48 new tests all pass (was 99/97/2).
+Python: `test_quality_records` 26/26, `test_m1_1_isolation` 11/11,
+`test_m1_3_blinding` 13/13, `test_hand_screen` 10/10,
+`test_finger_smoothing` 8/8. `npm run build` succeeds. M2.1 parity PASSED,
+M2.2 still recommends C_symmetric. No file under `public/` modified.
+
+---
+
+## 2026-11-02 (M2.5) - the missing hand is not missing; all four unrecoverable
+
+Investigated the four shipped canonicals carrying genuine nulls. The left hand
+is NOT signing and is at or below the bottom edge of the frame: there is no
+motion to recover, nothing was reconstructed, and nothing would be defensible.
+`docs/M2_5_MISSING_HAND_RECOVERY.md`; manifests
+`offline/output/m2_5/recovery_manifest.json` and `boundary_metrics.json`.
+
+**This refutes a recommendation I made in M2.4** - "rebuild the four
+null-carrying signs with a solved second hand" - which assumed a data defect the
+evidence says does not exist.
+
+**No production asset, canonical, shipped stream or SOURCE VIDEO modified.**
+Nothing under `public/` written (0 files with today's mtime, and 0 under the
+recordings folder); no status promoted, no hand substituted into anything that
+ships, no trajectory invented.
+
+### Three independent lines of evidence
+1. **The pose landmarker, which did succeed.** Left wrist rise 0.056-0.091 and
+   top +0.001 to +0.068 - it never gets above the hips.
+2. **Controls from the same session and cache.** A signing left hand here rises
+   **0.39-0.78** and reaches +0.37 to +0.68. The threshold used (0.25) is not
+   tuned; any cut between 0.10 and 0.39 gives the same answer. `why_are_you_late`
+   and `this_is_my_laptop` are the contrast that matters - their left hands
+   genuinely sign (rise 0.58, 0.49) and are detected only 41-42% of the time.
+   THAT is what a lost hand looks like, and it is not what these four look like.
+   Same figures on the UNTRIMMED cache across all 19 takes, so `trim.py` did not
+   cut away a two-handed section.
+3. **The source video.** Left wrist at **93-102% of frame height** (`i_m_sorry`
+   median 1.022, past the bottom edge) against the right wrist at 58-74%, and
+   **0 of 12** targeted crops contained a detectable hand.
+
+So: outside the frame and intentionally stationary. Not occluded, and not merely
+undetected.
+
+### Recovery options A-D
+A re-extraction - no, the hand is below the frame edge. B alternative detection
+- no, a better detector cannot find what is not in the picture. C another view -
+unavailable, the October session is single-camera and the only multi-view
+material is the dropped phone session. **D for all four**, and not because the
+source is inadequate: because there is nothing to recover.
+
+**The nulls are correct.** They record a hand that is not part of the sign.
+Removing them would make the data worse. Phases 3 and 4 are therefore not
+applicable - no reconstruction, so no recovery percentage, confidence or
+coverage to report, and reporting any would mean manufacturing them.
+
+### `i_have_a_doubt` needed a second look
+Two of its five takes were classified left-hand ACTIVE and then rejected at 0.99
+and 0.897 unsolved - which looked like a two-handed performance thrown away. It
+is not: those takes' left wrists rise 0.068 and 0.048, the same as the others.
+They were called active because the detector fired on 1% and 10% of frames, not
+because the hand moved.
+
+### The boundary, measured three ways (M2.4's duration and smoothing unchanged)
+| arm | end discontinuity | max step |
+|---|---|---|
+| cut | 75.33deg | 75.33deg |
+| transition | **75.33deg** | 75.33deg |
+| neutral (EXPERIMENTAL) | **2.63-5.45deg** | 6.48-10.07deg |
+
+Hand clearance unchanged to within 0.04 view units. The 75.33deg is IDENTICAL
+across all four signs, which is the mechanism confirming itself: the step is
+from the avatar's REST pose - where absent bones sit - to `thank_you`'s first
+left-hand pose, so it is a property of the INCOMING sign, not the outgoing one.
+Against `hello` the same four read 55.03deg.
+
+### What this changes about neutral substitution - in one direction only
+**Strengthened**: the hand's POSITION is now measured, not assumed - at the
+side, below hip height, out of the sign, which is exactly the condition
+`rest_pose.json` was derived from. **Unchanged**: its exact pose is still
+unobserved (below the frame edge), so substituting still attributes a handshape
+to the signer that nothing can check. It stays a design decision and is enabled
+nowhere.
+
+### Recommendation
+The null-hand problem has not been reduced - it has been RE-CLASSIFIED, from a
+data defect to a permanent property of the corpus. One-handed signs exist, so
+this boundary will always exist. M2.4 deferred integration pending a rebuild
+that is now known to be impossible, so waiting for it is waiting for nothing.
+
+**Recommended: prototype WITH the wall, now.** Blend what can be blended and
+fall back to today's hard cut at a null boundary - which is what happens today,
+so nothing regresses; 57 of 61 signs benefit. The neutral-hand arm's numbers
+(14-27x smaller end discontinuity) are good enough that the question is worth
+putting to an ISL reviewer as a second package alongside M1.3's, but not good
+enough to answer ourselves. M2.4's prerequisite stands: nobody has watched any
+of it, and the visual harness should land before or alongside the prototype.
+
+### Status
+`npx tsc --noEmit` 0. `npm test` 99 tests, 97 pass, 2 fail - the same two
+pre-existing hand-clearance failures. Python: `test_quality_records` 26/26,
+`test_m1_1_isolation` 11/11, `test_m1_3_blinding` 13/13,
+`test_hand_screen` 10/10, `test_finger_smoothing` 8/8. `npm run build`
+succeeds. M2.1 parity PASSED on re-run.
+
+---
+
+## 2026-11-02 (M2.4) - adaptive duration works; a missing hand is a wall it cannot cross
+
+Swept seven transition durations plus two adaptive rules across the four M2
+pairs, through both real retargeters; worked the seven missing-hand cases; and
+measured the three finger-EMA policies. `docs/M2_4_ADAPTIVE_TRANSITIONS.md`;
+manifests `offline/output/m2_4/frames.json` and `renderer_metrics.json`.
+
+**No runtime integration, no refitting, no reset-behaviour change.** Nothing
+under `public/` written; no shipped asset, canonical, `SignEntry`, quality
+record or smoothing setting touched. M2.1-M2.3 preserved and re-run.
+
+### The wall
+`i_m_sorry -> thank_you` keeps a **75.33deg end step at EVERY duration from
+40ms to 480ms**. Split, the start discontinuity falls 9.15 -> 0.16deg across the
+sweep (57x) while the end does not move by a thousandth of a degree: it is
+twenty absent left-hand joints going from rest to a real pose in one frame, and
+no transition time contains them. The other three pairs halve their step as the
+frames double (`come->when` 61.3 -> 15.9deg).
+
+Four of the 61 shipped streams carry real nulls, so any utterance crossing one
+has a discontinuity the whole M2 design cannot reduce.
+
+### Adaptive duration works, and the rule is already in the repo
+`rest.py:_pad_length`'s rule - distance / the clips' own median wrist speed -
+transfers unchanged. It discriminates: `hello->thank_you` 124ms,
+`i_m_sorry->thank_you` 275ms, `i_help_you->you` 432ms, `come->when` **816ms**.
+A fixed 160ms over-serves the easy pair and gives the hard one a third of what
+it asks. **Bounding matters**: unbounded, `come->when` spends nearly a second
+between two signs; clamped to 400ms it costs accuracy (29.6 vs 15.9deg) and
+buys back half a second - a trade to make deliberately, at the bound.
+
+### Longer is not automatically better - but no dilution was found
+`articulation_retention` reads **1.000 at every duration on every pair**,
+including 960ms. A negative result on a real risk, not proof long blends are
+safe: the metric is a mean fingertip spread and would not catch a hand that
+stays open while changing into the wrong shape. The cost of length that WAS
+measured is time - 960ms to travel 0.047 view units on the easy pair.
+
+### My M2.1 EMA proposal is wrong, and the measurement says so
+Against a reference (the incoming pose from a fresh retargeter, which is what a
+viewer sees when the sign is first in an utterance):
+
+| policy | first frame | after 10 | final | converges <1deg |
+|---|---|---|---|---|
+| reset before the sign (today) | **0.000deg** | 0.000 | 0.000 | immediately |
+| preserve state | 27.92deg | 12.68 | 7.89 | never |
+| reset before the TRANSITION | 27.22deg | 12.31 | 7.66 | never |
+
+Re-priming with transition frames is barely better than not resetting at all,
+because those frames are BLENDED poses belonging to neither sign - priming the
+damper with them loads a handshape nobody performed. **This corrects
+`docs/M2_1_BLEND_POSE_PORT.md` §6**, whose third option I proposed and which is
+rejected here. Keeping the current reset is now a recommendation, not only a
+constraint. Caveat recorded: the reference holds one pose for 20 frames, so the
+figures describe a step response; the ORDERING is robust, the absolute
+residuals are not.
+
+### Missing-hand decision table
+Cases 1 (source absent, destination present) and 2 (the reverse) are
+**unsupported** - the hand appears or vanishes and no valid intermediate pose
+exists. Both absent is supported (nothing has to transition). A COLLAPSED hand
+is supported via the zero-length guard but the point is a defect, not a pose,
+and it is never treated as missing. A reconstructed hand is ordinary and no
+runtime signal distinguishes it, so no separate policy is possible and none is
+proposed. `rest_pose.json` substitution stays an EXPERIMENTAL VARIANT: landing
+inside the corpus ROM range is a precondition, not a justification, and a
+resting hand is not necessarily the right pose for a hand about to begin a
+two-handed sign.
+
+### Visual validation still blocked, with the smallest fix costed
+`render_preview.py` is a real rasteriser but reads its pose from a baked GLB's
+animation track; the VRM and RPM paths have none. Smallest harness: export
+per-frame joint world matrices from the TS harness (~20 lines), give
+`render_preview.py` a second input mode taking them instead of the GLB track,
+encode with `imageio_ffmpeg` as M1.3 already does. Risk to state on the output:
+the VRM's skinning may use morph targets or spring bones the rasteriser ignores.
+
+### `frontend/experiments/rigHarness.ts` (new)
+Shared deterministic rig loaders for the experiments. M2.3's file keeps its own
+copy deliberately, so its outputs stay reproducible from the file that made
+them.
+
+### Recommendation: integration is premature
+Not because the mechanism is unproven - the blend is verified against shipped
+frames, proportion drift does not reach the avatar, and adaptive duration
+discriminates sensibly. It is premature because a transition cannot touch the
+largest discontinuity it would be asked to cross. Shipping a system that
+improves three cases and leaves the fourth exactly as it was, while adding a
+branch to `playSign`, a scheduler and a duration rule, is a poor trade.
+Smallest first: (1) rebuild the four null-carrying signs with a solved second
+hand - a BUILD experiment that removes the wall; (2) build the visual harness;
+(3) only then a runtime prototype with bounded adaptive duration, today's reset,
+no refitting, and an explicit refusal to blend across a null boundary.
+
+### Status
+`npx tsc --noEmit` 0. `npm test` 99 tests, 97 pass, 2 fail - the same two
+pre-existing hand-clearance failures. Python: `test_quality_records` 26/26,
+`test_m1_1_isolation` 11/11, `test_m1_3_blinding` 13/13,
+`test_hand_screen` 10/10, `test_finger_smoothing` 8/8. `npm run build`
+succeeds. M2.1 parity PASSED on re-run. No file under `public/` modified.
+
+---
+
+## 2026-11-02 (M2.3) - proportion drift does not reach the avatar; do NOT refit at runtime
+
+M2.2 drove canonical bone-length deviation from 54.1% to zero. Measured through
+BOTH retargeters on their own avatars, that reduction changes nothing on screen,
+and the refit it needs costs more rendered motion than it saves in seven of
+eight renderer x pair cells. `docs/M2_3_RENDERER_IMPACT.md`; metrics
+`offline/output/m2_3/renderer_metrics.json`, inputs
+`offline/output/m2_3/frames.json`.
+
+**No runtime integration.** Nothing under `public/` written; no shipped asset,
+canonical, `SignEntry`, quality metadata, smoothing setting or retargeter reset
+behaviour changed. M2.1 and M2.2 re-run and unchanged.
+
+### The avatar cannot stretch
+Bone-length spread on the POSED avatar, whole chain, both variants:
+VRM **1.1-1.8e-15**, RPM **2.3-4.5e-08**. Float noise. A rig posed by rotation
+has its own lengths; the stream only ever supplies directions, so 11-54% of
+canonical proportion drift never reaches it. The VRM figure is tighter because
+its normalized rig is rebuilt from rest deltas in double precision; RPM carries
+the glTF's float32 node transforms.
+
+### Refitting does not improve the blend, and its jump is a new cost
+Max per-frame bone rotation, blended frames only, A unrefitted -> B refitted:
+VRM 7.70->7.21, 39.03->38.79, 3.22->3.22, 7.24->7.23;
+RPM 7.51->6.79, 38.79->38.64, 3.47->2.66, 7.73->7.72.
+Seven of eight cells are the same within a few per cent. Against that, the refit
+jump the player must travel is **3.22-7.32deg (VRM) and 5.14-11.06deg (RPM)**,
+and on three of four pairs it is LARGER THAN THE ENTIRE BLEND. On
+`hello->thank_you` RPM, refitting trades a 0.81deg improvement for a 10.04deg
+jump.
+
+### armIK is the one channel that could have mattered, and it carries the
+### difference without improving anything
+Paired wrist difference A vs B reaches **0.045 view units**, so refitting really
+does move where the wrist is asked to go. The rendered rotation steps are what
+that produces, and they are flat.
+
+### Endpoints: deterministic, but the finger EMA is not
+Both chains start from the same pose and agree to **2.4e-06 deg** (VRM;
+3.0e-02 on RPM, float32 bind quaternions) - the retargeter is deterministic and
+refitting does not alter a sign's own frames. Both chains END on the same pose
+too, and there they differ by **1.95-5.16 deg**. That is not refitting: variant
+B has two more frames of history, so the causal finger damper reaches the
+identical pose with a different amount of lag. A measured renderer-level
+consequence of transition LENGTH, supporting M2.1 §6.
+
+### Clearance, null and collapsed
+No new interpenetration in any pair or variant; min hand gap differs by at most
+0.0015 view units and is identical to 16 digits on two pairs. The four hand
+cases are kept apart: a NULL is dropped from the retargeter's input (so M2.2's
+phantom-hand relocation is an offline-path artefact that never reaches the
+renderer), a COLLAPSED joint is present data with no direction and leaves the
+bone at rest, a reconstructed hand is ordinary, and neutral substitution was NOT
+enabled in the primary comparison.
+
+### Visual verification NOT performed - documented, not worked around
+`offline/smplx/render_preview.py` reads a baked SMPL-X GLB and cannot render a
+VRM or RPM rig; neither retargeter produces one, and the browser preview here
+runs hidden and renders the avatar frozen. A plotted skeleton is not animation
+validation and a still is not either, so **no visual claim is made**. This is
+the one part of M2.3 that is incomplete.
+
+### `offline/experiments/m2_3_prepare.py` + `frontend/experiments/m2_3_renderer_impact.ts` (new)
+Python emits both variants (so the verified `refit`/`blend_pose` originals
+produce the frames, with no unverified TS port between the measurement and the
+thing measured); TypeScript runs the REAL `SkeletonRetargeter` and
+`RpmRetargeter` on the REAL shipped avatars, each on its own rig, neither used
+as a proxy for the other. Rig loaders mirror the existing offline tests and are
+duplicated rather than imported so that importing the experiment cannot register
+a test.
+
+### `offline/experiments/m2_2_proportion_normalization.py`
+- The four pairs lifted to `PAIRS_DEFAULT` so M2.3 measures the same transitions
+  rather than similar ones. No behaviour change; M2.2 re-run, same result.
+
+### Recommendation
+**Runtime canonical refitting is not necessary and should not be added.** Zero
+canonical deviation is not evidence of better rendering, and here it comes with
+none. M2.2's result still stands where the canonical IS the product - which is
+what `rest.py:pad` does when it writes rest ramps into a shipped stream. The
+mistake would have been to generalise "the data is cleaner" into "the avatar
+looks better" without measuring the second.
+
+### Status
+`npx tsc --noEmit` 0. `npm test` 99 tests, 97 pass, 2 fail - the same two
+pre-existing hand-clearance failures. Python: `test_quality_records` 26/26,
+`test_m1_1_isolation` 11/11, `test_m1_3_blinding` 13/13,
+`test_hand_screen` 10/10, `test_finger_smoothing` 8/8. `npm run build`
+succeeds. M2.1 parity PASSED and M2.2 still recommends C_symmetric, both re-run.
+No file under `public/` modified.
+
+---
+
+## 2026-11-02 (M2.2) - proportion drift resolved; C_symmetric recommended
+
+M2.1 found a transition between two signs morphs the body, because `blend_pose`
+lerps bone LENGTH and the two clips are different signers normalised only by
+hip->head. Four shared-proportion strategies measured on four pairs.
+`docs/M2_2_PROPORTION_NORMALIZATION.md`; manifest
+`offline/output/m2_2/m2_2_manifest.json`.
+
+**Offline only.** No runtime integration, nothing under `public/`, no canonical,
+`SignEntry`, quality record or defect record touched; M2.1 outputs preserved and
+its parity re-run clean.
+
+### `refit` audited, not assumed
+Directions preserved to **1.2e-06 degrees**, requested lengths achieved to
+**5.6e-17**, root moved **0.0**, all 59 joints covered. Two things it does NOT
+do: it rescales FINGER bones (so handshape SIZE changes, angles do not - hence
+ROM is measured per strategy), and it has no concept of a missing joint.
+
+### The problem is real on every pair, including the easy one
+Bone-length deviation of an M2.1 transition against the outgoing clip's own
+proportions: `i_m_sorry->thank_you` **38.3%**, `come->when` **39.6%**,
+`hello->thank_you` **11.2%**, `i_help_you->you` **54.1%**. The control misses
+the 1% ceiling by 11x.
+
+### Every strategy fixes the deviation; they differ on what they cost
+All four reach **0.0000%** (refit achieves lengths to 5.6e-17 and the blend then
+interpolates between two identical values). The discriminator is endpoint
+preservation: worst endpoint move **C 0.0731**, A 0.1411, B 0.1452,
+**D 0.3573**. A and B are asymmetric by construction; D is worst because the
+shared rest pose's hand proportions are furthest from both clips.
+
+**Recommended: `C_symmetric`**, per-bone geometric mean - the only strategy
+symmetric in the thing being traded.
+
+### The honest cost, and it is bounded
+Refitting moves the endpoint, so a player travels from the sign's real last
+frame to the refitted one. Over joints the endpoint actually OBSERVED that jump
+is **0.25x to 0.81x the within-clip p95 step** on all four pairs - smaller than
+an ordinary frame of the sign's own motion. It must be ramped, not taken in one
+frame. Blend steps inside the transition are **0.0115-0.0591**, against M2.1's
+unnormalised 0.1141 and the hard cut's 0.5454. Finger ROM is retained or
+slightly increased everywhere (1.0024-1.0048). One contact flag: `come->when`
+dips 0.0007 view units below its endpoint minimum, ~0.35mm.
+
+### Two defects surfaced, neither caused by refitting
+**Collapsed bones cannot be refitted** - `refit` scales a direction and a
+zero-length offset has none, so the deviation reads exactly 100%. On
+`come->when` that is 19 bones, both left hands: the defect
+`validate_canonicals` reports on nine shipped signs, arriving at the transition.
+Counted separately rather than mixed in.
+
+**Refitting relocates a phantom hand.** With nulls read as (0,0,0) the
+`i_m_sorry` left hand's refit jump is **0.3225** (4.1x p95), because refit
+rescales a bone measured from the origin. Concrete requirement: **refit must
+leave an absent joint absent**, as the TypeScript blend already does. Over
+present joints the same jump is 0.0618.
+
+### Null hands: feasible, not permitted
+`offline/canonical/rest_pose.json` is the only grounded neutral in the tree.
+Substituted for the 20 absent joints and anchored at the lWrist the clip does
+have, the hand's ROM is **0.1307** against a corpus range of 0.0090-0.1887
+(median 0.1333, 109 observed hands) - inside its own range, max joint step
+0.0229. The six cases are kept separate; a COLLAPSED hand is deliberately not
+substituted, because it is present data asserting one point and replacing it
+would be replacing data rather than filling a gap. **This is feasibility, not
+permission** - whether a pose the capture never contained may enter a transition
+is still an open design decision.
+
+### Still open
+Whether refitting is needed at all once the stream reaches a RENDERER. The VRM
+and RPM retargeters consume bone DIRECTIONS, so a morphing source skeleton may
+never reach the screen - except through `armIK`, which targets wrist positions
+and would see it. Not measured; the next question.
+
+### Status
+`npx tsc --noEmit` 0. `npm test` 99 tests, 97 pass, 2 fail - the same two
+pre-existing hand-clearance failures. Python: `test_quality_records` 26/26,
+`test_m1_1_isolation` 11/11, `test_m1_3_blinding` 13/13,
+`test_hand_screen` 10/10, `test_finger_smoothing` 8/8. `npm run build`
+succeeds. M2.1 parity re-run: TS vs Python 2.751e-16, PASSED. TypeScript parity
+re-verified on the REFITTED inputs this milestone produces: **3.1e-16**. No file
+under `public/` modified.
+
+---
+
+## 2026-11-02 (M2.1) - blend_pose ported to TypeScript and verified against shipped frames
+
+Ported `offline/canonical/rest.py:blend_pose` and checked it against the rest
+ramps already in `public/skeleton/`. Report: `docs/M2_1_BLEND_POSE_PORT.md`;
+manifest `offline/output/m2_1/m2_1_manifest.json`.
+
+**No runtime integration.** Nothing imports the port. No canonical, shipped
+asset, `SignEntry`, quality record, defect record or rest ramp changed; no file
+under `public/` written.
+
+### Parity: PASS, over 21 padded clips and 296 ramp frames
+| | max | ceiling |
+|---|---|---|
+| Python vs the SHIPPED frame (driven joints) | **2.478e-06** | rounding floor 5e-07 |
+| TypeScript vs Python, identical inputs | **3.811e-16** | 1e-09 |
+| bone-length deviation, synthesised frames | **7.971e-05** | 1e-02 |
+
+The port is exact to machine epsilon. Python cannot reach zero against the
+shipped frames because `write_clip` rounds to 6 decimals and the error compounds
+down a 4-8 bone chain; 2.5e-06 is about five rounding units. **Expected values
+came from the shipped files, never from the TypeScript implementation.**
+
+Reported over ALL joints the worst residual is 1.3e-05, on `lFoot` in
+`you_plural` - an UNDRIVEN joint that clip places 0.79 view units from its
+ankle. The verdict is computed over driven joints only; both figures are kept.
+
+### `frontend/experiments/blendPose.ts` + `blendPoseCli.ts` (new)
+Pure, three.js-free, no rotations, deterministic at arbitrary t. The three
+`slerpUnit` branches keep Python's 0.9995 thresholds exactly - moving them would
+make the two disagree precisely where agreement is hardest to check. The CLI
+exists so PYTHON assembles the inputs and holds both outputs; a port that
+generates its own expected values proves only self-consistency.
+
+### Null semantics: the Python original cannot express the question
+`rest.py:load_clip` reads a missing joint as `(0,0,0)`. It has never mattered -
+**none of the 21 padded clips contains a null**, and the four streams that do
+are not padded. So the port EXTENDS the algorithm, explicitly: `MissingPolicy`
+is `absent` (output null; default) or `hold` (carry the present side, which is
+what `lerpJoints` does today). Absence propagates down the chain, so an absent
+wrist takes its fingers with it instead of leaving them at the origin. All six
+cases the brief names are covered by the 19 new tests.
+**Neither policy is a transition** - one leaves the hand with no position for
+160ms, the other makes it appear in one frame. Reported as an open constraint
+rather than resolved by inventing a pose.
+
+### Hard pair `i_m_sorry -> thank_you`: velocity result clean
+8 frames at 50fps (the faster of the two clips), 160ms, smoothstep:
+max joint step **0.5454 -> 0.1141**, against a within-clip p95 of **0.1135**.
+The cut jumps 4.80x the normal motion envelope; the transition lands at
+**1.005x** it. No bone outside its endpoint bracket (0.0), no collapsed hand
+introduced, right-hand finger ROM never below either end, palm step 3.36deg in
+one frame -> 0.83deg per frame.
+
+### The constraint M2's design missed
+`blend_pose` lerps bone LENGTH between its endpoints, and the two clips are
+DIFFERENT SIGNERS normalised only by hip->head. Over the 30 driven bones present
+at both ends their proportions disagree by **9.7% median, 39.7% worst**
+(`lShoulder`; `rElbow` 24.5%, `rShoulder` 21.4%), and length drift across the
+transition reaches **38%** - 38x the 1% ceiling. The skeleton is rigid in every
+frame; the BODY morphs across the transition.
+
+Not a port defect and not a null artefact (null-affected bones are counted
+separately; the >200% leg joints are undriven and excluded). **The fix is in the
+same file**: `rest.py:refit` rebuilds a pose with given bone lengths keeping its
+directions, and `pad()` already refits before every blend for exactly this
+reason. A transition must do the same. Whether it matters on screen - the
+retargeters consume DIRECTIONS - is a hypothesis, not a result; `armIK` targets
+wrist positions, which a changing arm length does move.
+
+### Statefulness, analysed not changed
+`prevLocal` is the only state crossing a boundary. At 0.9 per 1/60s it decays to
+~1/e over ~10 rendered frames, so deleting `reset()` would open each sign with
+~150ms of the previous sign's handshape. The third option: **reset at the start
+of the TRANSITION**, letting its own frames re-prime the EMA with blended poses.
+160ms is about one time constant - long enough to re-prime, short enough that
+stale state cannot survive. `rpm/main.ts`'s existing end-of-sign pop fix depends
+on the same damper and must keep working. No runtime reset behaviour modified.
+
+### `frontend/package.json`
+- `experiments/blendPose.test.ts` added to the `test` script.
+
+### Status
+`npx tsc --noEmit` 0. `npm test` **99 tests, 97 pass, 2 fail** - the same two
+pre-existing hand-clearance failures; all 19 new blend tests pass (was 80/78/2).
+Python: `test_quality_records` 26/26, `test_m1_1_isolation` 11/11,
+`test_m1_3_blinding` 13/13, `test_hand_screen` 10/10,
+`test_finger_smoothing` 8/8. `npm run build` succeeds.
+`build_quality_records.py --check` up to date. No file under `public/` modified.
+
+---
+
+## 2026-11-02 (M2 phase 1) - continuous signing: audit and design
+
+Read-only audit of how the four playback paths handle a sign boundary, and a
+design for transitions in the captured-motion path.
+`docs/M2_CONTINUOUS_SIGNING_DESIGN.md`. **No production code, canonical, shipped
+asset or status changed; nothing implemented.**
+
+### `docs/M2_CONTINUOUS_SIGNING_DESIGN.md` (new)
+- The traced lifecycle of all four paths, the state that resets at a boundary,
+  the proposed algorithm, six difficult cases, ten acceptance tests, renderer
+  scope, rollback, and the smallest experiment that would validate it.
+
+### Two corrections the trace forced
+**There is no `frontend/signer/Sequencer.ts`.** The only `Sequencer` is
+`frontend/sign/Sequencer.ts` and it belongs to the legacy `.vrma` app; the
+captured-motion signer has no sequencer class, just `playSign()` plus an
+`engine.onUpdate` callback.
+
+**`learn` does not unconditionally rebuild its mixer per sign** - `step()` does
+so only when `slug !== loadedSlug`, so a repeated consecutive sign reuses it.
+And `learn` DOES implement utterance-level rest gating (`action.time =
+restPad.head/clipFps`, `endTime = duration - restPad.tail/clipFps`). What it
+lacks is blending. My M1 audit's "hard cut by construction" was right about the
+blend and wrong about the mechanism.
+
+### The algorithm is already written, offline
+`offline/canonical/rest.py:blend_pose` interpolates each bone's DIRECTION and
+length and walks the hierarchy, so the skeleton stays rigid at every t - exactly
+the property a positional lerp destroys, and exactly why `rest.py` was written
+that way for the rest ramps. The proposal is to port it to TypeScript as a pure
+function beside `toViewSpace`, not to invent a blend.
+
+### Why canonical space, not rotation space
+`frontend/rpm/rotationTrack.ts` states the constraint: a rotation is expressed
+against one rig's rest skeleton and "is wrong for the other". A rotation-space
+transition would have to be generated three times by three pieces of code. A
+canonical-space one is generated once from the interchange format every renderer
+already consumes. SMPL-X is the stated exception - it has no positions at
+runtime - and the doc recommends admitting that its transitions will differ
+rather than claiming parity.
+
+### Measurements that shaped the design
+- **21 of 61** streams carry rest ramps; the other 40 play whole, so the one
+  continuity mechanism the captured path has does not apply to two thirds of the
+  vocabulary. Running `rest.py --apply` on those 40 is argued as a prerequisite.
+- **4 shipped streams carry real nulls** - `i_m_sorry` 2780 null joint-frames,
+  `do_you_have_a_problem` 2580, `do_you_understand` 2000, `i_have_a_doubt` 1920.
+  A transition out of one into a two-handed sign has, for 20 joints, a start
+  pose that does not exist. Today's `lerpJoints` carries the present value
+  through unchanged, which during a transition means the absent hand appears
+  instantly - a pop where the blend exists to prevent one.
+- **9 shipped signs have a COLLAPSED hand** (20 joints at a point), which is not
+  the same as an absent one and needs the zero-length guard carried into the
+  port.
+- **Clips do not share a frame rate.** `i_m_sorry` is 50fps, `thank_you` 25fps.
+  The player reads `fps` per stream, so a transition spanning both needs a
+  declared rate of its own.
+- Only the finger EMA (`prevLocal`) is genuinely stateful across a boundary, and
+  `retargeter.reset()` exists for a real reason - the design replaces that
+  protection rather than removing the call.
+
+### Corrected before publishing
+An earlier draft cited 1% bone-length tolerance as "what `validate_canonicals.py`
+already uses". It uses **50%** - a whole-clip defect detector, not a tolerance
+for a synthesised frame. The 1% is set deliberately for this purpose and the doc
+now says so.
+
+### Recommended first experiment
+Port `blend_pose` to TS, generate transitions offline for one hard pair, measure
+six of the ten tests against today's cut, render nothing. The safety step is
+verifying the port against the SHIPPED rest ramps: re-running `blend_pose` at a
+ramp's own t values must reproduce the pad frames already in `public/skeleton/`.
+If it does not, stop - that would mean the offline and runtime skeletons
+disagree, which is a bigger problem than transitions.
+
+### Status
+Documentation only. No runtime file touched, so no build gate applies;
+`public/` untouched and all M1/M1.1/M1.2/M1.3 artefacts preserved.
+
+---
+
+## 2026-11-02 (M1.3) - blinded ISL review package for the medoid candidate
+
+M1.2 found the medoid construction beats the shipped DBA one on every primary
+held-out measure for `you_did_a_mistake`. Six folds, one signer, one session,
+leave-one-take-out - enough to ask a person, not enough to ship. This builds the
+package that person needs. Protocol: `docs/M1_3_ISL_REVIEW_PROTOCOL.md`.
+
+**Nothing was reviewed, nothing promoted.** No production asset, canonical,
+threshold, `SignEntry` field or status changed; M1, M1.1 and M1.2 artefacts
+verified intact; nothing under `public/` has a modification time from today. The
+evaluation form ships BLANK and no model-written judgement is in it.
+
+### `offline/tools/m1_3_review_package.py` (new)
+- `verify` re-reads every claim from the files: take ids and hashes, both stream
+  hashes, shared smoothing width, schema, coordinate space, frame count and
+  rate, isolation from `public/`, and that the shipped asset still hashes to
+  what M1.1 recorded. **11/11 checks pass**; `build` refuses to run otherwise.
+- `build --seed` renders both candidates through `offline/smplx/render_preview`
+  at identical camera, yaw, framing, span, size and frame rate, strips container
+  metadata, and writes them as `candidate_A` / `candidate_B` from a recorded
+  seed. Six source takes ship as 960px proxies, otherwise unaltered.
+
+### These are rendered avatars, not plotted skeletons
+The brief for M1.2 warned against presenting diagnostic plots as animation. The
+package contains neither of M1.2's figures; it contains H.264 video rasterised
+from an SMPL-X bake of each canonical - the same geometry the shipped renderer
+draws, posed from the GLB rather than from the Python that wrote it.
+
+### Limits stated to the reviewer rather than papered over
+No face (no mouthing, brow or head movement - the form says mark those
+`not_assessable`); an offline SMPL-X rasteriser, not the VRM or RPM runtime, and
+**without** the playback hand-clearance pass; fingers from monocular tracking,
+so palm facing is the least trustworthy channel. Both candidates carry every one
+of those limits equally, which is what makes a difference between them real.
+
+### Blinding, and what is deliberately withheld
+The key is written OUTSIDE the package so it can be handed over whole. The
+package's own `provenance.json` is filtered: construction method names, the
+M1.2 verdict, the held-out comparison, and every key whose NAME mentions m1_2 -
+"m1_2_protocol" discloses that a comparison happened and where to read it, which
+is most of the way to disclosing its result.
+No dictionary reference clip is included: ISLRTC is word-level, has no entry for
+this sentence, and its MISTAKE entries are a different signer performing a
+different variant - anchoring the review on a sign nobody is proposing. The form
+invites the reviewer to ask for one with provenance attached.
+
+### `offline/tests/test_m1_3_blinding.py` (new, 13 tests)
+Provenance checks; the key is not inside the package; no shipped text file names
+a construction method; the containers carry no source filename; the key maps
+both labels exactly once; both renders share frame count and rate and are not
+identical; every source take is present; **the form is blank** (header rows
+skipped by position, not by matching their text); every item offers `uncertain`
+and `not_assessable`; and no review result is recorded anywhere.
+
+### `offline/tools/build_quality_records.py`
+- `EXCLUDED_SUBTREES` gains `"m1_3"`, caught by the existing test that every
+  `offline/output/m1_*` tree is excluded from shipped-asset provenance.
+
+### Status
+`npx tsc --noEmit` 0. `npm test` 80 tests, 78 pass, 2 fail - the same two
+pre-existing hand-clearance failures. Python: `test_quality_records` 26/26,
+`test_m1_1_isolation` 11/11, `test_m1_3_blinding` 13/13,
+`test_hand_screen` 10/10, `test_finger_smoothing` 8/8. `npm run build`
+succeeds. `build_quality_records.py --check` up to date.
+
+---
+
+## 2026-11-02 (M1.2) - DBA against medoid on the three signs M1.1 isolated
+
+M1.1 found `today_s_lecture`, `you_did_a_mistake` and
+`please_come_to_tata_motors` pass take spread and active-hand repair and fail
+only the "beats its own best take" gate - a gate that points at the
+CONSTRUCTION, not the footage. Asked whether the builder's other construction
+does better. Report: `docs/M1_2_DBA_MEDOID_EXPERIMENT.md`; manifest
+`offline/output/m1_2/experiment_manifest.json`.
+
+**An experiment. No production canonical, shipped asset, threshold, `SignEntry`
+field or status changed; M1 and M1.1 artefacts verified intact.** Nothing under
+`public/` written. Not a proposal to change the default - three signs cannot
+decide that, and two earlier experiments already decided it both ways on
+different corpora.
+
+### Verdicts, from leave-one-take-out folds
+| sign | verdict | the evidence |
+|---|---|---|
+| `you_did_a_mistake` | **medoid preferred** | handshape error 2.43 -> 1.65 cm (5/6 folds), palm 9.4 -> 7.9 deg (5/6), held-out DTW 0.235 -> 0.202 (4/6), finger ROM higher in 6/6 |
+| `please_come_to_tata_motors` | **DBA preferred** | DBA wins DTW, handshape and palm **5/5 folds each**; medoid costs +0.68 cm of handshape and +3.4 deg of palm |
+| `today_s_lecture` | **inconclusive** | DBA wins handshape 4/5 and DTW 3/5; medoid wins palm 3/5 and contact 4/5. Differences are small either way (handshape +0.07 cm) |
+
+So the construction is NOT the common cause. One of the three is genuinely
+served better by a medoid; one is clearly served worse; one is a wash.
+
+### The gate that started this gets worse where quality gets better
+`you_did_a_mistake` vs-best-take goes **-0.116 (DBA) to -0.176 (medoid)** while
+every held-out quality measure improves. That is the circularity
+`docs/CANONICAL_METHOD_ABLATION.md` documented, seen directly: `best_take_score`
+is the minimum over the takes of the quantity the medoid is selected to
+minimise, so a medoid build is scored against its own selection criterion. The
+gate cannot be read as a quality measure on a medoid construction.
+
+### `offline/experiments/m1_2_dba_vs_medoid.py` (new)
+- Paired per-fold analysis, per-variant structural/contact/absent-joint checks,
+  the synchronised figures and the report. Metric directions are declared per
+  metric: ROM is better HIGHER, and scoring it like an error term would have
+  read "the average kept more articulation" as a loss.
+- Verdict rule is explicit: DTW, handshape and palm are primary; a method that
+  wins the arm while losing the handshape has not improved the sign.
+
+### Controls, and the honest limits
+- Smoothing width PINNED per sign to the width M1.1's rebuild chose, passed to
+  both runs. `HANDSHAPE_CLARITY.md` measures smoothing at 4-7% against
+  construction's ~1%, so an unpinned ladder would have swamped the effect.
+- **Leave-one-take-out, not signer-held-out.** All three signs are one signer in
+  one session; `canonical_method.py`'s console header calls the folds "signers"
+  and they are not. A held-out take is an easier test than a held-out signer, so
+  these numbers are optimistic. Stated, not corrected - there is no second
+  signer.
+- **No significance claimed.** 5-6 folds. Paired per-fold differences and fold
+  win counts are reported, which is the whole sample.
+- **No in-renderer visual review.** The browser preview here runs hidden and
+  renders the avatar frozen, so a screenshot would be a still pose presented as
+  motion review. Figures are plotted from the streams instead (wrist height,
+  hand separation, arm step, and a front-projection pose strip at eight matched
+  frames). Restricted to the DRIVEN skeleton: the legs are not retargeted by any
+  renderer and the corpus defines the feet coincident with the ankles, so
+  drawing them hid the arms behind a tangle nobody will ever see.
+
+### `offline/tools/build_quality_records.py`
+- `EXCLUDED_SUBTREES` gains `"m1_2"`. The M1 record happened to survive the new
+  experiment only because `m1_2` sorts after the real artefacts; relying on sort
+  order to keep an experiment out of a shipped sign's provenance is not a
+  guard. A new test asserts every `offline/output/m1_*` tree is excluded.
+
+### Status
+`npx tsc --noEmit` 0. `npm test` 80 tests, 78 pass, 2 fail - the same two
+pre-existing hand-clearance failures. Python: `test_quality_records` 26/26,
+`test_m1_1_isolation` 11/11, `test_hand_screen` 10/10,
+`test_finger_smoothing` 8/8. `npm run build` succeeds.
+`build_quality_records.py --check` up to date; M1.1's manifest regenerates
+identically. No file under `public/` has a modification time from today.
+
+---
+
+## 2026-11-02 (M1.1) - recovering the missing geometric evidence
+
+M1 left the hand-repair gate indeterminate on 57 of 61 signs because every build
+report that produced a shipped asset predates `build.py`'s `hand_repair_active`.
+Re-ran the SAME builder on the SAME cached takes, into an isolated scratch tree,
+to recover it. Report: `docs/M1_1_EVIDENCE_RECOVERY.md`; machine-readable
+manifest `offline/output/m1_1/recovery_manifest.json`.
+
+**An experiment. No shipped asset, canonical coordinate, `SignEntry.status`,
+quality record or defect entry changed.** Verified: no file under
+`public/skeleton` or `public/smplx` has an mtime newer than the scratch run's
+first write, and `build_quality_records.py --check` still reports the committed
+record up to date.
+
+### `offline/tools/m1_1_recover_evidence.py` (new)
+- `preflight` / `rebuild` / `compare`. Eligibility requires a cache holding
+  EVERY take id the shipped stream names - not the same sign, the same ids.
+  Five signs have a cache with ZERO of their ids (the 40-word corpus names the
+  same footage `hello__INCLUDE__00566__MVI_0029` where the shipped stream says
+  `MVI_0029`); they are recorded ineligible rather than substituted.
+- `assert_isolated()` is an ALLOW-list: any `--out` outside
+  `offline/output/m1_1/` aborts the run, so a future production directory is
+  covered without anyone remembering to add it to a deny-list.
+- `diff_streams()` compares MOTION, not bytes, because the interesting
+  difference turned out not to be numeric (see below).
+
+### Result: 40 of 61 recovered, and the answer is that they fail
+| | |
+|---|---|
+| exact reproduction (byte-identical) | 25 |
+| reproduction + absent-hand fix | 1 |
+| configuration difference | 8 |
+| new experimental (historical config not recorded) | 6 |
+| single-take, no spread to measure | 4 |
+| unrecoverable (takes not in the tree) | 17 |
+
+Active-hand repair recovered for all 40 eligible signs. The distinction it was
+blocked on is vindicated by the numbers: **both-hands median 100.0%, active-hand
+median 27.9%** across the same 40 signs.
+
+Gates on the recovered evidence: take spread 17 pass / 23 fail; hand repair
+**7 pass / 33 fail**; beats-best-take 2 pass / 31 fail / 7 not applicable.
+
+**0 signs pass the protocol as it stands.** The recovery did not promote
+anything; it replaced "we cannot tell" with "it fails", which is the more useful
+answer.
+
+### Two findings worth keeping
+**The best-take gate cannot apply to a medoid build.** A medoid canonical IS one
+of its takes, despiked and smoothed, so it scores worse than the raw take by
+construction - measured -0.33 to -2.16 across all seven medoid signs. Reported
+`not_applicable` rather than `fail`, and deliberately NOT folded into the pass
+count: retiring a gate is a protocol decision for a person. Four signs
+(`doubt_is_clear`, `do_you_have_a_problem`, `i_have_a_doubt`, `i_m_sorry`) pass
+every gate that applies to them.
+
+**Three October DBA signs now pass spread and handshape and lose only to their
+own best take**: `today_s_lecture` (2.0% repair, -0.091), `you_did_a_mistake`
+(9.1%, -0.116), `please_come_to_tata_motors` (14.0%, -0.088). That is DBA
+genuinely underperforming a medoid on this footage, which is what
+`docs/HANDSHAPE_CLARITY.md` already concluded for the other seven.
+
+**The absent-hand representation fix is narrower than the defect.** `come`'s
+rebuild is identical to the last bit (max coordinate delta 0.0) and differs only
+by emitting `null` for the 20 joints of an unused hand instead of collapsing
+them at a point. But of the 7 rebuilt signs carrying that defect, only `come` is
+fixed - `build.py` drops a hand only when EVERY take calls it unused, and
+`eat`, `father`, `go`, `mother`, `no`, `please` have at least one take that does
+not.
+
+### `offline/tools/build_quality_records.py`
+- `EXCLUDED_SUBTREES = ("m1_1",)`. The scratch rebuilds carry the same take
+  lists as the shipped assets, so without this the experiment would have become
+  the provenance attributed to them - caught because `--check` reported the
+  committed record out of date immediately after the rebuild. One line, and two
+  tests now hold it.
+
+### `offline/tests/test_m1_1_isolation.py` (new, 10 tests)
+- The isolation allow-list, preflight honesty (exact take lists, every
+  ineligible sign gives a reason, no partial-cache sign is eligible), and that
+  the committed M1 record is byte-unchanged by a recovery run.
+
+### Status
+`npx tsc --noEmit` 0. `npm test` 80 tests, 78 pass, 2 fail - the same two
+pre-existing hand-clearance failures. Python: `test_quality_records` 26/26,
+`test_m1_1_isolation` 10/10, `test_hand_screen` 10/10,
+`test_finger_smoothing` 8/8. `npm run build` succeeds.
+`build_quality_records.py --check` up to date. Asset integrity clean.
+
+---
+
+## 2026-10-31 (M1) - per-sign quality and provenance records
+
+Milestone M1 of `docs/GENASL_ARCHITECTURE_COMPARISON.md`: the system could not
+tell a production-validated sign from an experimental one, and the known
+handshape defect on 26 of the 61 shipped signs lived in a SOURCE COMMENT. It is
+now data. Model and rationale: `docs/SIGN_QUALITY_MODEL.md`.
+
+**No canonical coordinate, shipped asset, renderer or legacy `.vrma` behaviour
+was changed.** Nothing under `public/` was written (newest mtime there is still
+2026-10-30 14:21, before this session).
+
+### `offline/tools/build_quality_records.py` (new)
+- Assembles one record per sign from evidence that already exists. Computes NO
+  metric of its own: every value is copied verbatim from a build report, and a
+  metric with no report is `{"available": false, "reason": ...}` - never a zero.
+- Attributes a shipped sign to a build run by EXACT equality of
+  `meta.canonical.takes`. Near matches refused: the greetings and pronouns
+  shipped from a run whose take list differs by two or three takes, and its
+  spread was measured on a different average. 39 of 61 attributable.
+- Reuses `validate_canonicals.check()` for the structural verdict rather than
+  reimplementing it.
+- `--check` fails if the committed record differs from a fresh build.
+
+### `data/sign_quality.json`, `data/sign_status.json` (new, generated)
+- Full record (~470 KB) and the slim projection the browser imports (~26 KB).
+  Six dimensions kept apart - geometric, handshape, continuity, renderer,
+  linguistic, provenance - with units, definitions, source field names, take
+  ids and build configuration.
+
+### `data/sign_defects.json` (new, hand-maintained)
+- Three findings, each citing evidence and its limits: the 26-sign handshape
+  finding (verbatim from `docs/BULK_INGEST_ROLLBACK.md`, corpus scope,
+  `per_sign_confirmed: false`), hand interpenetration on six signs and judder on
+  `goodbye`, both from a `handClearance.test.ts` run on 2026-10-31.
+
+### `frontend/signer/SignQuality.ts` (new) and `SignLibrary.ts`
+- `SignEntry` gains `status`, attached from the generated record at module load.
+  The literal array is unchanged; `SIGN_LIBRARY` maps it, so order, membership
+  and every existing field are untouched.
+- Status is INDEPENDENT of `tier`. The two were conflated: `tier: 'word'` hid
+  the 26 defective signs and was read as if it graded them.
+- Every unknown falls to `experimental` - a missing record, an unknown schema,
+  an unrecognised status string. The unverified side is the safe side.
+
+### `frontend/learn/main.ts`, `frontend/learn.html`
+- A status badge on every catalogue row plus a counted legend. Present on every
+  row rather than only the bad ones, because an absent badge reads as approval.
+  Verified in the browser: 61 cards, 61 badges, no overflow, no console errors.
+
+### What this found, and did not paper over
+**0 of 61 signs reach `geometrically_reviewed`**, and the reason is specific.
+The hand-repair gate is evaluated on the ACTIVE hand, because
+`hand_repair_mean` is a maximum over both hands and is pinned near 1.0 by the
+resting hand of a one-handed sign (`eat` reports 1.0 with a signing hand around
+0.32). `build.py` already computes `hand_repair_active` - but every report that
+produced a shipped asset predates that field, so the gate is `indeterminate` on
+57 signs. It does NOT fall back to the contaminated figure.
+
+`how_are_you` is the single sign held back by that gate alone: spread 0.552 <=
+0.610, beats its own best take by 6.0%, structurally clean.
+
+The unblocking step, deliberately not taken here because the milestone is to
+persist evidence rather than manufacture it: re-run `build.py` on the cached
+takes to a scratch `--out`, which regenerates the reports with the active-hand
+figure using the same code, and touches no asset.
+
+### Tests
+- `frontend/signer/signQuality.test.ts` (new, 24 tests), added to the `test`
+  script in `frontend/package.json`.
+- `offline/tests/test_quality_records.py` (new, 26 tests).
+- Covering: all 61 have an explicit status; an unavailable metric carries a
+  reason and no value; a gate with no evidence is indeterminate, never pass;
+  nothing is promoted without a reviewer; findings attach only to the signs
+  their evidence names; active and resting hands stay distinguishable and the
+  hand-repair gate is never decided on the both-hands maximum; the matcher and
+  the entry shape are unchanged; the legacy 37-entry manifest is untouched;
+  recorded values equal the attributed report's fields verbatim.
+
+### Follow-up, same day: the unverified badge is hidden in CSS
+On request. With all 61 signs at `experimental` the badge was 61 identical
+labels carrying no per-sign information, and the legend above the list already
+states it once. The rule hides `.card[data-status="experimental"] .st` only --
+the element, its `data-status` and its tooltip stay in the DOM, so a promoted
+sign's badge appears without a code change. Verified: 61 badges in the DOM, 0
+visible, legend unchanged.
+
+### Status
+`npx tsc --noEmit` 0 errors. `npm test` **80 tests, 78 pass, 2 fail** - the two
+pre-existing hand-clearance failures, unchanged (was 56/54/2 before this work,
+so all 24 new tests pass). `offline/tests/test_quality_records.py` 26/26.
+`npm run build` succeeds. Browser-verified on `learn.html`.
+
+---
+
+## 2026-10-31 (audit) - AvatarEngine-ISL audited against GenASL
+
+Read-only architectural audit. **No production code, canonical data, schema,
+renderer or shipped asset was modified.** Every claim read out of the source
+rather than out of a doc; `npx tsc --noEmit` 0 errors at audit time.
+
+### `docs/GENASL_ARCHITECTURE_COMPARISON.md` (new)
+- Verified inventory of thirteen components with files, functions and
+  limitations; the six architectural gaps the brief named; a capability
+  comparison against GenASL distinguishing shipped / dev-only / experimental /
+  absent; strengths, missing capabilities, risks; three milestones and the one
+  that should come first.
+
+### What the audit found that the documentation did not say
+Six findings, each from the code:
+
+1. **There are two pipelines, and the described capabilities belong to the
+   smaller one.** Fingerspelling (`translator.spell()` + `alphabet.json` + 26
+   letter `.vrma`) and cross-sign crossfade (`AnimationController.play()`) exist
+   only on the legacy 9-sign `.vrma` path. The 61-sign captured-motion path has
+   neither: `matchSigns` DROPS an unmatched word, `signer/main.ts` awaits each
+   sign and calls `retargeter.reset()` at the boundary, and `learn/main.ts`
+   builds a new `AnimationMixer` per sign.
+2. **Non-manual grammar is built, tested and unreachable.** `nonManual.ts`,
+   `expression_llm.py`, `POST /expression` and `public/face/*.json` (11 of 61
+   signs) have exactly one consumer - `frontend/rpm/main.ts`, a page NOT in
+   `vite.config.ts`'s build inputs. `learn.html` constructs `FaceRig` and calls
+   `update()` but never `setBrow`, so the shipped student app has idle blinking
+   and no grammatical marking. `ExpressionController.setExpression` is called by
+   no application code.
+3. **Profile-depth correction is not in the build path.** `build.py` does not
+   import `offline/canonical/depth.py`; its only importer is
+   `offline/experiments/depth_holdout.py`. No shipped asset carries
+   profile-derived depth - the z in every stream is MediaPipe's monocular
+   world-landmark prior.
+4. **Rest ramps cover 21 of 61 streams.** Measured over `public/skeleton/`.
+   `playRange()`'s utterance-level rest gating therefore does not apply to the
+   40 bulk-ingested words.
+5. **Hand clearance diverges by renderer.** `HANDS_MEET = {"we"}` exists only in
+   `offline/smplx/build_glb.py`; the VRM and RPM paths have no contact-sign
+   exemption, while `handClearance.test.ts` names six interpenetrating signs. So
+   one canonical does not currently render identically on the three bodies.
+6. **No machine-readable sign quality anywhere.** `meta.canonical` records
+   method and take list, no scores. The handshape defect on 26 signs is recorded
+   in a SOURCE COMMENT in `SignLibrary.ts`; `tier: 'word'` is a browse decision
+   doing double duty as a quality decision.
+
+### Also corrected
+`AGENTS.md` §16 calls `recognizer.py` "a known stub returning `[text]`". It is
+not: `PhraseRecognizer.split()` does recursive sentence/word splitting and
+returns ordered words plus a distinct vocabulary. Noted in the audit's risks
+section rather than edited, since AGENTS.md was out of this task's scope.
+
+### Recommended sequence, and the first task
+M1 per-sign validation record (emit the numbers `build.py` already computes into
+`meta.canonical`, plus a `status`/`confidence` on `SignEntry`); M2 continuity
+across signs (rest ramps for the missing 40, plus a bone-DIRECTION blend at sign
+boundaries in both shipped paths); M3 a structured gloss plan carrying marker
+scope and fingerspelling spans, with the face wired to it.
+
+**M1 first**, because it is the only one acting directly on sign correctness -
+40 of 61 shipped signs are known to have a defective handshape and nothing in
+the data says so - it is the precondition for the ISL review every correctness
+claim depends on, it makes M2 and M3 measurable, and every input already exists
+in the build reports.
+
+### Status
+Documentation only. `npx tsc --noEmit` 0 errors. `npm test` re-run during the
+audit: **two failures, both the long-standing hand-clearance pair** - "no sign
+leaves the two hands inside each other" and "separating the hands does not make
+them judder" (worst `goodbye`, +0.884% of hip->head). Unchanged by this work,
+since no code was touched. The first of those two is the same defect §3E
+describes: contact signs are exempted from clearance in the SMPL-X bake only.
+
+---
+
+## 2026-10-31 (GenASL) - read the AWS reference architecture against ours
+
+Read the AWS ML blog's GenASL system (speech/text -> ASL avatar video) and
+wrote down what is worth taking. **No code, asset, schema or threshold
+changed** - this is a reading note.
+
+### `docs/GENASL_NOTES.md` (new)
+- Stage-by-stage mapping of their pipeline onto this repo's modules: the five
+  stages and their order are the same, arrived at independently.
+- Three choices it confirms: the LLM as a constrained selector over a supplied
+  vocabulary (ours validates the returned gloss against it; theirs does not),
+  fingerspelling as the out-of-vocabulary fallback, and multi-angle capture for
+  depth.
+- Three places we are ahead and should say so: their avatars are 2D with 3D
+  listed as future work, their stitching has no blending and visibly drops
+  frames, and they publish no evaluation at all.
+- Two things to actually take: RTMPose/MMPose 133-keypoint wholebody as a
+  SECOND pose backend, and the corpus annotations ASLLVD has that we lack
+  (sign start/end timing, handshape labels).
+- One to refuse: Stable Diffusion for realism, over motion whose handshape is
+  unverified.
+
+### Why RTMPose is the one actionable item
+ISL500's hand-observed rate measured **76% on both the 854x480 copy and the
+2560x1440 source**, with finger repair 29% vs 32% - tripling the pixels on the
+hand changed nothing. That is a detector limit rather than a source limit, and
+confirming it needs a second detector. MMPose's 133-keypoint layout is exactly
+what ISL500 already ships as `Landmarks/Pose/*.npy`, so the extraction is done.
+Caveat: those keypoints are 2D plus confidence, no depth, and the view-space
+contract is 3D - diagnostic first, source only maybe.
+
+### Status
+Documentation only. No runtime file touched, so no type-check or build gate
+applies; `public/` untouched.
+
+---
+
+## 2026-10-31 (variants) - some dictionary "variants" ARE repeat takes
+
+Asked whether the dictionary has multiple clips of the same sign. It does, for
+a minority of entries, and an earlier claim of mine about them was wrong.
+
+### Correction
+`docs/ISLRTC_DICTIONARY.md` stated that `(Sign_N)` files are "alternate signs,
+not repeat takes". Measured, they are a **mixture**: of five pairs tested, two
+are the same sign REFILMED, two are genuinely different signs, one is
+borderline. The blanket claim was asserted from the naming convention, not
+measured. Corrected in place.
+
+### `offline/tools/variant_check.py` (new)
+- Decides per pair whether two clips are the same sign refilmed - which means
+  they can be averaged as takes, the largest quality lever available for
+  single-take dictionary signs - or different signs, which must not be.
+- Calibrated against the October studio corpus, where the ground truth is known
+  (several takes of one sign by one signer): same sign, different take median
+  8.38 / p90 **10.73**; different signs median 22.98 / min **17.41**. The gap
+  between them is what makes the call possible; the band is re-measurable with
+  `--calibrate-on` rather than hard-coded trust.
+- **Mirror-aware**, and that mattered: `Beautiful` solves only a left hand and
+  `Beautiful_(Sign_2)` only a right, so a like-to-like comparison returns NaN
+  and sees nothing. Same blind spot as the `today_s_lecture` false alarm.
+- Sanity-checked: a clip compared against a re-fetched copy of itself scores
+  0.000.
+
+### What the numbers say
+- 861 of 13,665 entries (6.3%) carry `(Sign_N)` variants; 1,065 files in all.
+  Group sizes 2-7.
+- `sorry` vs `Sorry_(Sign_2)` 8.55 mirrored -> same sign refilmed.
+  `clear` vs `Clear_(Sign_2)` 9.14 -> same sign refilmed.
+  `sorry` vs `Sorry_(Sign_3)` 20.51 and `beautiful` vs `Beautiful_(Sign_2)`
+  20.60 -> different signs.
+- Synonym-overlapping entries (`Mistake_Error` vs `Mistake_Error_Inaccuracy`,
+  `Understand_Comprehend` vs `..._Grasp`) are borderline at 13.6 and 15.4:
+  related, not clean refilms, so not safely averageable.
+- **Of the 50 mathematics and idiom entries selected for ingest, exactly one
+  (`make_a_long_story_short`) has any variant.** That batch is single-take
+  whatever else is decided.
+
+### Not shipped
+- `public/` untouched. Test clips and reports live under
+  `offline/output/islrtc/`, gitignored.
+
+---
+
+## 2026-10-31 (dictionary ingest tooling) - a picker, because the entries are not single signs
+
+Asked to ship 25 mathematics signs and 25 idioms from the data.gov ISL
+dictionary. Downloaded and measured them first, and they are not what the
+earlier sample suggested, so the ingest stopped and a tool was built instead.
+Writeup in `docs/DICTIONARY_INGEST.md`.
+
+### What the 50 clips actually are
+- 27 of 50 run over 12s; `circle` is 89.5s, `factor` 84.4s. Only 3 of 50 are a
+  single sign. `factor` contains eight separate bursts of signing because the
+  entry DEFINES the concept rather than citing a sign - nothing can pick the
+  lexical sign out of that automatically.
+- Watching them showed more: the `(Math)` entries are **lesson videos at
+  1280x720** - a presenter beside a whiteboard with a burnt-in English caption -
+  not citations against a plain background like the word entries sampled in
+  `docs/ISLRTC_DICTIONARY.md`. Hands are correspondingly smaller in frame.
+
+### `offline/tools/propose_segments.py` (rewritten)
+- Traces wrist height over the SOURCE VIDEO, pose only (no hand landmarker -
+  the trace does not need it and it is what makes extraction slow), and proposes
+  candidate bursts in video time.
+- Rewritten because the first version read the EXTRACTED takes.
+  `offline.cropped.extract` trims to the signing segment by default, so its
+  output is not aligned with the video: `circle` is 89.5s of video and 19.8s of
+  stream. Proposing against the trimmed stream while the picker plays the full
+  video would have put **every selection in the wrong part of the clip**. Caught
+  by cross-checking durations against the browser, not by the code running.
+
+### `offline/tools/segment_picker/` (new: server.py + index.html)
+- Local, stdlib-only server (Range requests so the scrubber seeks) and a
+  keyboard-driven page: wrist-height trace under the scrubber, proposed bursts
+  as marks, `1`-`9` to select one, `I`/`O` in/out, `W` whole, `L` loop, `X`
+  unusable, `Enter` accept and next. Selection pre-seeded so a clean clip is one
+  keypress. Clips ordered longest-first.
+- Saves on every change via temp-file-and-rename under a lock, so the build step
+  can never read a half-written segments.json.
+- Added a narrow-width breakpoint after seeing the two-column layout collapse at
+  402px in the preview pane.
+
+### `offline/tools/make_proxies.py` (new)
+- Transcodes to 640px H.264. Chromium answers `canPlayType("hvc1...")` with
+  "probably", loads HEVC to readyState 4, reports no error - and renders a flat
+  **blue rectangle**. The feature test cannot be trusted. ffmpeg comes from
+  `imageio_ffmpeg`, already installed, so no new dependency. 50 clips in under a
+  minute.
+- The CUT is still taken from the original at full resolution; transcoding
+  preserves timing so a time chosen on the proxy is the same instant in source.
+
+### `offline/tools/cut_segments.py` (new)
+- Cuts the chosen range out of the original video, ready for
+  `offline.cropped.extract --no-trim`. Reads forward rather than seeking,
+  because seeking in HEVC lands on the nearest keyframe - seconds away on these
+  files - and the cut would quietly include or lose that much.
+- Entries marked unusable write nothing. A dictionary entry with no citable sign
+  in it should produce nothing, not a guess.
+
+### `offline/tools/add_dictionary_signs.py` (new)
+- Emits a SignLibrary fragment from the build report; prints rather than edits,
+  per the offline contract. Aliases are pre-normalised the way `matchSigns`
+  looks them up, and packed synonym entries are split so the second idiom in
+  "Let the Cat Out of the Bag Spill the Beans" is reachable.
+
+### Not shipped
+- Nothing was built or shipped. `public/` is untouched. The 50 clips, proxies,
+  traces and suggestions live under `offline/output/islrtc50/` and the system
+  temp directory, all gitignored.
+- Recorded for the next selection: **file size is a good proxy for duration**
+  (~700KB entries are 3s citations, 9-14MB ones are explanations), and the HF
+  tree API reports sizes, so filtering before download would have cut this batch
+  from 50 clips needing review to about 10.
+
+---
+
+## 2026-10-30 (dictionary check, corrected) - today_s_lecture needed no fix; the test did
+
+Asked to fix `today_s_lecture`, which the previous entry reported as not
+containing LECTURE (z=+3.33) and named the one sign to review first.
+**That report was wrong.** Diagnosed before changing anything, and the sign is
+correct: the defect was in the comparison. Corrected writeup in
+`docs/ISLRTC_DICTIONARY.md`, which now opens with the correction.
+
+### The diagnosis
+- Rendered a frame strip of the source take and of the dictionary's LECTURE side
+  by side. They are plainly the same sign - a vertical forearm resting on a
+  horizontal one - but performed with OPPOSITE dominant hands.
+- `dictionary_check.py` compared left-to-left and right-to-right only, so a
+  mirrored performance scored as a different sign. Mirrored, `lecture` goes
+  **+3.33 -> -2.63**, and `today` in the same phrase **-0.85 -> -3.21**.
+- Nothing in `public/` was changed. There was nothing to change.
+
+### `offline/experiments/dictionary_check.py`
+Three defects found and fixed, each of which had produced a confident false
+alarm:
+1. **Handedness.** `mirror()` reflects about the sagittal plane AND swaps the
+   left/right labels - swapping labels alone does not mirror the handshape. The
+   word is now tried both ways.
+2. **Variants.** The dictionary lists up to three signs per word and only Sign 1
+   was being tested. All sibling variant directories are now loaded.
+   `you_are_beautuful` scores +0.09 against Beautiful and **-3.47** against
+   Beautiful (Sign 2).
+3. **Variant selection.** Picking the closest variant by raw distance selects
+   whichever sits nearest EVERY phrase, the opposite of discriminating. Each
+   variant is now scored against its own null and chosen on z.
+   `i_m_sorry`/sorry: **+1.65 -> -1.53**.
+
+### Result: 14 of 14
+- Every shipped phrase now contains the dictionary's sign for its key word,
+  z -1.05 to -5.16 (previously 7 of 14). `today_s_lecture`/lecture is the
+  STRONGEST match in the set at -5.16.
+- Five of fourteen match a mirrored dictionary performance - expected, since our
+  signers and the dictionary's differ in dominant hand.
+- Direct word-to-word also improved: `sorry` **-0.12 -> -3.29 MATCHES** once
+  variants are searched. `please` -11.93, `help` -7.77, `today` -4.69.
+
+### Negative control, which should have been run first
+- A test that passes everything is worthless, so eight deliberately wrong
+  pairings were scored: median z **+0.42**, best -0.93. True pairings median
+  **-3.31**. At the -1.0 threshold **4/4 true pass and 0/8 false wrongly pass** -
+  mirroring and variant search did not make it permissive.
+
+### Still open
+- Our single-word SORRY matches Sorry (Sign 2) while our I'M SORRY phrase
+  matches Sorry (Sign 3). Both are correct ISL individually, but typing "sorry"
+  and "i am sorry" currently shows two different signs. A vocabulary
+  consistency decision, not a defect.
+- The direct `come` pair scores +1.21 against -3.3..-11.9 for the other four.
+  Its null has only four controls, so it is the weakest number in the document.
+
+---
+
+## 2026-10-30 (dictionary check) - first non-geometric check on the shipped signs
+
+Compared the shipped signs against the Government of India ISL Dictionary
+(ISLRTC) on HuggingFace. Nothing shipped from it. Writeup in
+`docs/ISLRTC_DICTIONARY.md`.
+
+### Why it matters
+Every quality claim this project has made is GEOMETRIC - agreement between a
+canonical and the recordings it came from. That cannot catch a sign that is
+consistently the wrong sign: if the signer performed it one way in all five
+takes, the average agrees with all five and says nothing about meaning.
+"Linguistic fidelity: UNVALIDATED" has appeared in every report so far. This is
+the first independent reference available for it.
+
+### `offline/experiments/dictionary_check.py` (new)
+- The eleven shipped phrases do not exist in the dictionary - it is word-level
+  and they are sentences, so there is no head-to-head diff. Asks instead whether
+  each phrase CONTAINS the dictionary's sign for its key word, by subsequence
+  DTW against the best-fitting window, scored against a null of the same word
+  matched to every other shipped phrase.
+- Cross-pipeline comparison needed care: the dictionary requires
+  `offline.cropped.extract` (waist-up, hips out of shot, shoulder-based root)
+  while shipped canonicals use hip-based view space, so positions are not
+  comparable. Every feature is invariant to root, scale and proportion -
+  hand-local handshape, wrist-over-shoulder-width, elbow angle.
+- Method validated on five true like-for-like pairs from the word tier:
+  `please` z=-12.17, `help` z=-7.77, `today` z=-3.32 all MATCH. Genuine matches
+  score -3 to -12, so a weak score means something.
+
+### Results
+- 7 of 11 phrases clearly contain their key sign (z -1.35 to -3.86); 4 unclear.
+- **Two apparent failures were the test's fault.** The dictionary documents
+  several variants per word and only Sign 1 was tried at first.
+  `you_are_beautuful` scores +0.09 against Beautiful but **-4.29 against
+  Beautiful (Sign 2)**; `i_m_sorry` scores +2.04 / +2.10 against Sorry and
+  Sorry (Sign 2) but **-1.42 against Sorry (Sign 3)**. Both are fine.
+- **One genuine flag:** `today_s_lecture` does not contain LECTURE (z=+3.33,
+  worst in the set) and the dictionary lists no alternate variant to test. TODAY
+  in the same phrase is -0.85, so the first half is borderline and the second is
+  not. First sign to put in front of a signer.
+- **One consistency issue:** our single-word SORRY is closest to Sorry (Sign 2)
+  while our I'M SORRY phrase matches Sorry (Sign 3). Both may be individually
+  correct, but typing "sorry" and "i am sorry" currently shows two different
+  signs.
+
+### On the dataset itself
+- Needs the crop extractor: through `offline.canonical.extract` every clip is
+  rejected (wrists null on 30-46% of frames despite 100% pose detection, hips
+  null on up to 113/114 - visibility collapsing on a close crop). Through
+  `offline/cropped/extract.py`, **15/15 sampled clips pass the hand screen**,
+  against 33/44 for our own studio takes.
+- Median handshape clarity 2.34 vs studio 4.54 and phone 3.41, despite larger
+  hands (165-237px vs 132-147px): 25fps against the studio's 50, visible motion
+  blur, hips reconstructed on 7 of 12.
+- One performance per clip (checked by wrist-height profile - a single hump), so
+  every sign from it would be single-take. `(Sign_N)` files are ALTERNATE SIGNS,
+  not repeat takes - 1,075 of them; averaging them together would repeat the
+  two-variants mistake.
+- Recommendation recorded: do not replace the eleven (ours measure ~2x the
+  handshape clarity and are multi-take averages); do use it for vocabulary
+  (13,665 signs against 61 shipped) and as the standing reference.
+
+### Verification
+- No shipped asset changed this entry; `public/` untouched. Numbers are from 15
+  sampled clips of 13,665 and one dictionary take per word - indicative, not
+  definitive, and stated as such in the writeup.
+- What this does NOT establish: meaning, grammar and non-manual marking are not
+  measured, and it does not replace a deaf signer's review. It turns "no one has
+  checked any of these" into a ranked list of two to check first.
+
+---
+
+## 2026-10-30 (coverage and i_help_you) - the last two signs diagnosed, over-smoothing corrected
+
+Two questions: where the other signs are, and why `i_help_you` looks
+over-smoothed. Writeup in `docs/HANDSHAPE_CLARITY.md` §§13-14.
+
+### Coverage: 11 of the studio folder's 13 signs ship
+- Missing: `this_is_my_laptop` and `why_are_you_late`. Both are blocked by
+  hand-on-hand OCCLUSION, not by the idle padding §11 fixed. After trimming the
+  signing hand is 13-21% unsolved and the other hand 53-80%, against a 50%
+  threshold; the screen takes the worse active hand and rejects every take.
+- Confirmed by looking at the footage: both are two-handed signs where the hands
+  come together and touch. MediaPipe is asked for two hands in one frame and
+  returns one when they overlap. The weak hand's low `wrist_rise` is a
+  consequence - on lost frames it collapses onto the wrist and reads as parked.
+- Two recoveries tried and measured, both failed. Per-hand ROI upscaling:
+  **0% rescue** (64%->64% and 44%->44%); the hand is not separable in the image,
+  not merely missed. Tighter trimming: cutting to 45% of frames gets
+  `this_is_my_laptop` from 0/5 to 2/5 takes passing (3 needed) and mutilates the
+  sign first; `why_are_you_late` is worse.
+- The screen is right to reject them. They can be shipped with the second hand
+  largely interpolated if asked - that is inventing half a hand of a two-handed
+  sign, so it is offered, not done.
+- Trimming did help here even so: `why_are_you_late` went from 0 takes past the
+  dropout screen to 4.
+
+### `public/skeleton/i_help_you.json`, `public/smplx/i_help_you.glb`
+- Rebuilt at **120ms** finger smoothing instead of 160ms. 160ms was the single
+  best width across all seven; `i_help_you` is where that rounding cost most -
+  its own cross-validated optimum is 120ms (held-out error 12.447 vs 13.120).
+- Articulation **+15% left, +10% right**, and held-out error falls too, so no
+  trade. Reported over-smoothing confirmed by measurement rather than taken on
+  faith or dismissed.
+- The other six are at or within 2% of their optima and were left alone, under a
+  deliberate rule: **no sign's smoothing was increased**. `i_m_hungry` and
+  `i_m_sorry` measure 1-2% better at 220ms, but that is inside the noise and in
+  the direction that prompted the complaint.
+- Frame count, takes and face track unchanged (111 frames, C7782-C7786), so the
+  captured face stays aligned; GLB re-baked, self-check 1.0000.
+
+### Verification
+- `npx tsc --noEmit` 0; `npm run build` clean; validator 18 defects, all
+  pre-existing on unrelated word signs; `npm test` at the same 2 pre-existing
+  failures; plays in both renderers with no console errors.
+
+---
+
+## 2026-10-30 (phone session withdrawn) - studio-only, audited
+
+Asked to revert every shipped motion derived from `Documents\Sign recording-2`
+and train only from `Documents\Sign Recordings`. The studio rebuild in the
+previous entry had already replaced all seven motions; this entry is the audit
+that proves it and the cleanup of what it left behind.
+
+### Audit
+- All seven skeletons, face tracks and GLBs report studio provenance (C7782 -
+  C7852); no `depth` block from the phone profiles survives on any of them; no
+  file under `public/` mentions the phone session.
+- Face tracks predate the final 160ms rebuild by timestamp but not by content:
+  a face track is a function of (takes, frameCount, fps), and all three are
+  unchanged by a smoothing-width change. Verified aligned rather than assumed -
+  all 11 match their skeleton's frame count and fps, with matching take lists.
+
+### `frontend/signer/SignLibrary.ts`
+- Corrected the comment on `DO_YOU_UNDERSTAND` / `I_HAVE_A_DOUBT` / `IM_SORRY`,
+  which credited the phone session for making them buildable. The real cause was
+  idle padding counted by the unsolved-hand screen; they come from the same
+  studio recordings as every sentence above them. The only stale phone-session
+  reference that was in shipped code.
+
+### `docs/HANDSHAPE_CLARITY.md`
+- New §12: the provenance table, what phone-session material is kept under
+  `offline/output/` and why (it is the evidence behind the measurements, is
+  gitignored, and the staged clips are hardlinks so they cost no space), the one
+  command to delete it, and the three corpus-independent capabilities that stay
+  - profile depth correction, `--method`/`--finger-sigma-ms`, and capture.py's
+  `--recordings`.
+
+### Verification
+- `npx tsc --noEmit` 0; `npm run build` clean; 18 offline tests pass; validator
+  18 defects, all pre-existing on unrelated word signs, the seven clean; GLBs
+  newer than their skeletons on all seven; `npm test` at the same 2 pre-existing
+  failures.
+- Unchanged from the previous entry: these seven have no depth correction, and
+  `i_help_you` remains on the interpenetration list at 6 frames. Three left and
+  three right profile takes at the next studio session fix that.
+
+---
+
+## 2026-10-30 (studio rebuild) - all seven from the studio clips; three unblocked by trimming
+
+Asked to drop the phone session and use only `Documents\Sign Recordings`.
+All seven now build from it. Postscript in `docs/HANDSHAPE_CLARITY.md` §11.
+
+### `offline/canonical/trim.py` (new)
+- Trims a take to the stretch where the sign is performed, by active-wrist
+  height above the hips; writes a NEW cache so `takes-oct` and everything built
+  from it are untouched. Median 55% of frames kept.
+- `do_you_understand`, `i_have_a_doubt` and `i_m_sorry` had been skipped since
+  the October corpus was first built (`only 0 takes with a usable hand`) and it
+  was read as a tracking failure for months. It is not one: I pulled the
+  rejected frames and looked at them - the signer is standing at REST, hands at
+  her sides below the frame edge. The clips run 3.8-6.2s with the sign occupying
+  about half, and the screen was counting the padding. Trimmed, unsolved goes
+  53-62% -> 9-26% against a 50% threshold and all seven build.
+
+### `offline/canonical/build.py`
+- `write_stream` now emits `null` for a hand EVERY take agreed was `unused`,
+  instead of twenty joints piled on one point.
+- That collapsed form is the exact defect `offline/tools/validate_canonicals.py`
+  exists to catch, and `do_you_have_a_problem` is the case named in its
+  docstring: the retargeter derives rotations from the resulting zero-length
+  bones and produces garbage. Validator defects 26 -> 18, the remaining 18 all
+  pre-existing on unrelated word signs. Only on unanimity, and only for a hand
+  the screen classed `unused` on evidence.
+
+### `offline/smplx/skeleton_to_smplx.py`
+- `compute_rotations` skips joints whose value is `null`. The validator's claim
+  that "every consumer already handles it" was NOT true of this one - it crashed
+  on the first absent joint. Absent names are now left out of `aligned`, so
+  `pos` returns None and each Drive keeps its rest rotation, which is the
+  correct reading of "no hand here".
+- A two-handed sign re-bakes **byte-identical** (md5 unchanged), so the change
+  is inert wherever nothing is absent.
+
+### `frontend/avatar/animation/handClearance.test.ts`
+- Its own simplified clip loader skips absent joints now. Production
+  `SkeletonStream.ts` already handled `null`; only the test stand-in did not.
+  Omitted rather than zeroed - `[0,0,0]` is a position, and the clearance pass
+  would have read a whole hand sitting on the root.
+
+### `offline/experiments/finger_sigma_sweep.py`
+- `--widths`, so the sweep can be re-run on a corpus with a different noise
+  level instead of the phone session's range being baked in.
+
+### `public/skeleton/*.json`, `public/face/*.json`, `public/smplx/*.glb` (7 each)
+- Rebuilt from trimmed studio takes: medoid / 160ms for six, `do_you_understand`
+  at the arm's own width (margin 6.750 vs 9.257, decisive).
+- **Held-out handshape error 12.367 -> 9.604, -22%.** Hand span 50-67px ->
+  132-147px; ROI-vs-full-frame agreement 0.49-2.11 -> 0.19-0.35; 24-30fps ->
+  50fps.
+- One metric disagrees and is reported rather than buried: the artefact clarity
+  ratio falls 8.6 -> 5.8. It is articulation over jitter, and the phone build
+  earned its score by being smoothed at 300ms - heavier smoothing always lowers
+  jitter whether or not the motion removed was real. The within-session parity
+  test settles it: studio canonical jitter is 0.45 of its own takes' (worst
+  0.98), 10/10 at or under parity, so it adds no noise and keeps more real
+  movement.
+- 300ms, yesterday's win on phone footage, is **harmful** here (+11.3%). Swept
+  again, the studio optimum is 160ms. That is direct confirmation it was
+  compensation for phone noise, which is why `--finger-sigma-ms` stays off by
+  default.
+
+### Given up, deliberately
+- **The depth correction is gone from these seven**: it needs profile views and
+  the studio session has none. Depth reverts to the monocular estimate (~27% of
+  range error, against ~9% corrected - `docs/PROFILE_DEPTH.md` §5).
+- A cross-session transfer was built and NOT shipped. The studio front view
+  over-reaches against the phone profiles (`i_m_hungry` r 0.634 vs 0.287) and
+  nothing in the data distinguishes bad monocular depth from a genuinely larger
+  performance by another session. Left in `offline/output/rec1/canon-best-depth/`.
+- Visible consequence: `i_help_you` is back on the interpenetration list in
+  `handClearance.test.ts` (6 frames, vs 7 before any of this work and 0 with the
+  depth-corrected phone build). Correct depth is what let those hands meet.
+- The fix is cheap: three left and three right profile takes per sign at the
+  next studio session. The method is written and validated at -69% depth error.
+
+### Verification
+- `npx tsc --noEmit` 0; `npm run build` clean; 18 offline tests pass including
+  the golden SHA256s; validator 18 defects, all pre-existing, the seven clean
+  (four correctly reporting "left hand absent throughout - honest, not a
+  defect"); SMPL-X self-check 1.0000 x7; all 11 face tracks frame-aligned;
+  `npm test` back to the same 2 pre-existing failures.
+- Still not validated: linguistic fidelity - no signer has reviewed these.
+
+---
+
+## 2026-10-30 (handshape clarity) - fingers measured properly, improved 17%, root cause named
+
+Reported: the finger motion on the seven phone-session signs has no clarity.
+Investigated rather than tuned. Full writeup in `docs/HANDSHAPE_CLARITY.md`.
+
+### The measurement that was missing
+`build.py` reported "finger range 96-102% retained" on every one of these signs
+while the handshape was in fact poor, because that gate measures finger joints
+in WORLD space, where half a metre of arm travel swamps the couple of
+centimetres of finger movement that carry the meaning. Every number in this
+entry is hand-LOCAL instead: fingers relative to the wrist, rescaled by that
+hand's own size, so arm travel and camera distance both cancel.
+
+### Root cause, which is not in software
+The hands span **50-67 px** in the phone footage and **132-147 px** in the
+studio footage; MediaPipe's hand landmarker is trained at 224 px. On the phone
+clips an upscaled-ROI read and a full-frame read of the SAME frame disagree by
+0.49-2.11; on the studio clips they agree to 0.19-0.35. The measurement is
+ill-determined because the detail was never captured.
+
+The clips are named `WhatsApp Video ...`, and 478x850 is a characteristic
+WhatsApp downscale, not what the phone recorded. At native 1080x1920 the same
+framing would put the hands at 113-151 px - the studio's range. Re-ingesting the
+original camera files is ranked first in the writeup, ahead of everything below,
+and may be free.
+
+### Ruled out, with numbers
+- **Fingers from the studio session.** The obvious hybrid is not supported: on
+  the ACTIVE hand the phone session has HIGHER clarity on four of seven signs
+  (4.02/3.82/5.13/12.33 vs 3.87/3.19/4.14/7.18). The studio's better overall
+  figure comes from its passive hands, which carry no meaning.
+- **`blend_hands` falling back to the positional mean.** Leading suspect on
+  small hands; measured firing on **100%** of frames, all seven signs.
+- **Time alignment.** `alignment_features` feeds the warp raw finger positions
+  (its own docstring predicts noise-chasing) and does not rotate out the palm.
+  All four combinations of smoothed/raw x hand-local/global tested, alignment
+  only: 111-122% median handshape kept, i.e. all within noise of each other.
+- **An earlier claim of mine was wrong.** A first pass put handshape retention
+  at 25-42%; it compared against UN-REPAIRED takes, whose palm-flip artefacts
+  inflate articulation. Against the takes as production consumes them it is
+  52-351% - and the >100% cases matter too: the average had invented handshape
+  movement no take performed.
+
+### `offline/canonical/build.py`
+- `--method {dba,medoid}`, plus `method` / `method_source_take` in the report and
+  `source_take` in the stream meta. **Default unchanged**: all 18 offline tests
+  pass, including the golden SHA256s in `test_finger_smoothing.py`.
+- Added because `improvement_vs_best_take` was negative on five of seven signs -
+  the average representing the takes worse than the closest single take. Re-asked
+  with leave-one-take-out, since that metric is scored against the candidate's
+  own inputs. DBA still wins on studio/ISL500 footage, which is why it stays
+  the default.
+
+### `offline/experiments/` (new: handshape_source, handshape_loss, align_features_ablation, take_holdout, finger_sigma_sweep, final_candidates)
+- `take_holdout.py` first suggested medoid beat DBA by 18% on handshape. Scored
+  as COMPLETE builds (`final_candidates.py`, through the full `finish` chain)
+  that advantage is only 1.3%: construction is worth ~1%, the finger smoothing
+  width 4-7%. Both results are reported; the second supersedes the first.
+- `finger_sigma_sweep.py` found a true minimum at **300ms** with the curve
+  turning on both sides. Wider smoothing yielding MORE articulation is not a
+  bug: the Gaussian in `stabilize_hands` feeds a slew limiter, and a narrow
+  width leaves steps as cliffs the limiter lags behind and clamps. `hands.py`
+  already says so in a comment; this is the first time it has dominated.
+
+### `public/skeleton/*.json` (5 changed, 2 untouched), `public/face/*.json`, `public/smplx/*.glb`
+- Per-sign cross-validated configuration, then depth-corrected as before.
+  `doubt_is_clear` and `i_m_sorry` are byte-identical - their existing
+  configuration already won, and nothing was changed for its own sake.
+- Hand-local, active hands: jitter **-18%** (1.453 -> 1.192), articulation -4%,
+  clarity **+17%** (5.3 -> 6.2), held-out handshape error **-6.7%**. Arm cost
+  1.8 mm, well inside the 2.1-2.8 cm spread between takes.
+- Depth correction re-validated on the new base: 41 of 42 folds still improve,
+  median -69%.
+
+### `offline/smplx/skeleton_to_smplx.py` - deliberately NOT changed
+- Its `SMOOTH_FINGER = 0.22` was calibrated on `we`, a 25fps studio clip with
+  132-147 px hands, to remove ~59% of fingertip jitter; on roughly twice the
+  noise it leaves more than designed. Left alone because the canonical stage is
+  where the measurement exists to choose a width honestly, and a renderer
+  constant would also apply to the 54 signs that are not noisy.
+
+### Verification
+- `npx tsc --noEmit` 0; `npm run build` clean; validator clean on all seven
+  (18 pre-existing defects on unrelated word signs untouched); SMPL-X
+  self-check 1.0000 x7; all 11 face tracks frame-aligned to their skeletons.
+- Stated plainly: this is a **17% improvement, not a fix**. The dominant limit
+  is pixels on the hand, and §7 of the writeup is the thing that would actually
+  resolve it. Linguistic fidelity remains unvalidated - no signer has reviewed
+  these - and for two of the seven signs the per-sign margin is within
+  selection noise.
+
+---
+
+## 2026-10-30 (profile depth) - seven sentences rebuilt, depth measured not guessed
+
+The phone session of 2026-10-29 (`Documents\Sign recording-2`) ships for its
+first seven signs, `DO YOU HAVE A PROBLEM` through `I'M SORRY`. Three of them
+have never shipped before. All seven now carry a depth channel that was
+*measured* from left and right profile cameras rather than inferred by a
+monocular model. Full writeup in `docs/PROFILE_DEPTH.md`.
+
+### Why the studio data could not simply be added in
+Asked for the two sessions combined. Built that way and measured it, and it is
+the wrong operation: pooled, every sign with takes surviving on both sides splits
+**100% along the session boundary** (split score 0.61-0.80), which is `build.py`'s
+own signal for "two variants, do not average". The new
+`offline/experiments/session_holdout.py` grades each candidate on the session it
+never saw: neither describes the other (14-26 cm arm error either way) and the
+pooled build is dominated - worse on the phone takes than the phone build, still
+far from the studio takes it also saw. The studio session is retained as the
+held-out set, not discarded.
+
+The phone session was kept on four grounds that do not depend on that holdout:
+2-3x the takes (10-13 vs 4-6); better hand solving despite lower resolution
+(active-hand repair r36%->r11%, l28%->l8%, l21%->l15% - the tighter portrait
+framing puts more pixels on the hands); three signs are only buildable from it;
+and only it has profile views.
+
+### `offline/canonical/depth.py` (new)
+- Substitutes a canonical's depth channel with one recovered from the profile
+  takes: de-rotate by the measured camera yaw, DTW-align on height, median over
+  the three takes per side, taper along the arm chain, restore bone lengths.
+- A frontal camera cannot measure depth - there is no parallax, so MediaPipe
+  infers `z` from apparent limb size. A side camera can, because there the
+  signer's forward axis is the image's horizontal axis.
+- Three findings are built in rather than assumed: sigma is per view not per
+  sign; only the NEAR hand of a profile is usable (the far one's recovered reach
+  swings over -0.81..+0.59 between takes of one sign, the estimator inventing an
+  occluded limb); and the warp may see only height, the one channel both cameras
+  measure well - letting it see `z` would let the guess choose its replacement.
+- Not multi-view reconstruction: the profile clips are separate performances
+  minutes apart from the front takes, so nothing is triangulated frame-to-frame.
+  Said so in the module docstring, because the distinction matters.
+
+### `offline/experiments/depth_holdout.py` (new)
+- Leaves one profile take out, builds the correction from the other two, scores
+  both candidates on the held-out take. 42 folds.
+- **41 of 42 improve.** Median wrist-depth error 0.0892 -> 0.0256 hip->head
+  units, about 27% -> 9% of each sign's own depth range. Median per-fold change
+  -70%, best -89%, one regression at +42%.
+- Needed because scoring the correction on its own three inputs would prove only
+  that a median sits near them.
+
+### `offline/experiments/session_holdout.py` (new)
+- Cross-session hold-out for the combine question above. Exists because
+  `build.py`'s spread and `improvement_vs_best_take` are both measured against
+  the takes the candidate was averaged from, so the session with fewer, more
+  self-similar takes wins by construction.
+
+### `offline/face/capture.py`
+- `--recordings` to point at a second recording root; `CLIP_ID` also matches
+  `rec2[flr]_NN`; clip lookup tries `.MP4/.mp4/.MOV/.mov` because `glob` matches
+  case-sensitively on the listing and the phone session is lowercase.
+- Needed because replacing a skeleton changes its frame count, and `sampleFace`
+  indexes the face track by the skeleton's frame cursor - a stale track would
+  silently desync. All eleven captured faces now match their skeleton's frame
+  count and fps exactly, and three signs gained a captured face.
+
+### `public/skeleton/{do_you_have_a_problem,do_you_understand,doubt_is_clear,i_have_a_doubt,i_help_you,i_m_hungry,i_m_sorry}.json`
+- Rebuilt from 10-13 phone front takes each, depth-corrected from 3+3 profiles.
+- `do_you_understand`, `i_have_a_doubt`, `i_m_sorry` are new: every studio take
+  failed the unsolved-hand screen, so `build.py` had been skipping them since the
+  October corpus was first built (`only 0 takes with a usable hand`).
+- Lateral and vertical channels move by under 2 mm; only depth moved (0.75-3.89
+  cm). Finger ROM within -5%..+2%, jerk within -4%..+9%, bone-length error 0.0000.
+
+### `public/face/*.json` (7 files), `public/smplx/*.glb` (7 files)
+- Re-captured and re-baked to match. SMPL-X self-check mean cosine 1.0000 on all
+  seven. `build_glb.py --sign` used per sign so the other 54 GLBs are untouched.
+
+### `frontend/signer/SignLibrary.ts`
+- Three new entries: `DO_YOU_UNDERSTAND`, `I_HAVE_A_DOUBT`, `IM_SORRY`.
+- `'sorry'` alone deliberately stays mapped to the single `SORRY` word sign;
+  typing one word should not perform a sentence. Aliases are pre-normalised
+  (`'i m sorry'`), matching the existing `IM_HUNGRY` convention.
+
+### `docs/PROFILE_DEPTH.md` (new)
+- Method, the rejected combination with its numbers, both hold-out validations,
+  what is not validated, rollback, and the commands to reproduce.
+
+### Verification
+- `npx tsc --noEmit` 0 errors; `npm run build` clean.
+- `offline/tools/validate_canonicals.py`: all seven clean. 18 pre-existing
+  defects remain on unrelated single-take word signs (`brother`, `come`, `eat`,
+  `father`, `go`, `mother`, `no`, `please`, `when` - collapsed idle hands), not
+  touched here.
+- `npm test`: the same two hand-clearance tests fail as before this change,
+  confirmed by re-running against the parked pre-change corpus. They name
+  `friend`, `goodbye`, `help`, `please_come_to_tata_motors`, `write` - none of
+  the seven. **`i_help_you` was on that failing list before and is not now**:
+  correcting its depth let the two hands meet where the signer met them.
+- Not validated: linguistic fidelity (no signer review), absolute depth scale,
+  and frame-by-frame visual review in the renderers.
+
+---
+
 ## 2026-10-30 (completing the 40) - the last four, from single takes
 
 The dataset's 40 words now all resolve. 36 already did; the gap was four signs

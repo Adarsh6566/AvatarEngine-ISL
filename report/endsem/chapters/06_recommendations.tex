@@ -1,0 +1,14 @@
+\chapter{Recommendations}\label{ch:reco}
+
+The items below are decisions and working practices rather than development tasks; the tasks themselves are listed in Section~\ref{sec:future}.
+
+\begin{itemize}
+\item \textbf{Evaluation before expansion.} Geometric measurement cannot tell whether a sign reads correctly. An expert-review loop should exist before the vocabulary is scaled, otherwise a systematic error is replicated across every new sign before anyone notices.
+\item \textbf{Fix the capture protocol in writing.} How many takes, from how many signers, in what framing, under what screening rule, should be settled and recorded, so that signs added later are combined on the same basis as the ones already built. The measurement of Table~\ref{tab:framing} is the strongest argument for putting the framing requirement first.
+\item \textbf{Keep the claims honest.} Describe the Studio as collecting clips and processing motion, not as training; describe the avatar as unverified until an expert says otherwise; report unsupported words rather than substituting a nearby sign.
+\item \textbf{Pre-register experiments.} State the hypothesis, the data and the pass/fail guard before measuring, and do not loosen a guard afterwards. The negative results in this report are the reason the working system was left unchanged.
+\item \textbf{Preserve the offline/online separation.} It keeps the runtime simple and lets the capture pipeline evolve independently.
+\item \textbf{Run the Studio locally until a review step exists.} A sign from an unreviewed clip should not become visible to other users automatically; check also that one set of recordings is not uploaded under several signs.
+\item \textbf{Respect data and model licences.} The SMPL-X model, the public corpora and the provider's recordings carry usage terms that should be checked before any derived asset is published; recordings show signers' faces and should not be shown beyond their intended audience.
+\item \textbf{Warm up before demonstrations.} The first translation after the language model starts takes about 30 seconds; load a lecture transcript in advance.
+\end{itemize}

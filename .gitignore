@@ -97,3 +97,20 @@ frontend/android/.gradle/
 frontend/android/build/
 frontend/android/app/build/
 frontend/android/local.properties
+
+# Research track: per-pass caches duplicate the committed inventory;
+# data/ and runs/ hold materialised tensors and checkpoints.
+research/audit/.cache/
+research/data/
+research/runs/
+
+# .vrma bakes staged for viewing in the dev server; regenerate with
+# python -m offline.vrma.bake
+public/skeleton-baked/
+
+# Sign Training Studio library: original videos of real signers plus derived motion.
+# Kept out of git by default (size, and consent is per-recording). See docs/SIGN_TRAINING_STUDIO.md.
+offline/studio_library/
+
+# Mobile build output
+dist-mobile/

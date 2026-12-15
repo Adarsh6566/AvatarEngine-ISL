@@ -1,0 +1,336 @@
+{
+  "_about": "Reviewable policy for the English-to-gloss validator (backend/language/semantic_gloss.py). Everything here is a FIDELITY rule - a guard against a sign being shown for something the sentence did not say. None of it is a claim about ISL grammar. Every entry is status 'unreviewed': no ISL-proficient reviewer has examined it. Flip a rule here, not in code.",
+  "clause_glosses": {
+    "_note": "Whole-clause glosses. They carry their own polarity, subject and mood, so they are refused inside a clause whose polarity, subject or mood differs from the sign's own.",
+    "glosses": [
+      "I_HELP_YOU",
+      "DOUBT_IS_CLEAR",
+      "IM_HUNGRY",
+      "PLEASE_COME_TO_TATA_MOTORS",
+      "YOU_DID_A_MISTAKE",
+      "DO_YOU_HAVE_A_PROBLEM",
+      "YOU_ARE_BEAUTIFUL",
+      "DO_YOU_UNDERSTAND",
+      "I_HAVE_A_DOUBT",
+      "IM_SORRY"
+    ]
+  },
+  "question_glosses": [
+    "DO_YOU_UNDERSTAND",
+    "DO_YOU_HAVE_A_PROBLEM"
+  ],
+  "not_clause_glosses": {
+    "_note": "Every other gloss in the shipped library. Kept explicitly so a test can fail when a NEW gloss is added without someone deciding which list it belongs to.",
+    "glosses": [
+      "HELLO",
+      "ALRIGHT",
+      "GOOD_MORNING",
+      "GOOD_AFTERNOON",
+      "GOOD_EVENING",
+      "GOOD_NIGHT",
+      "HOW_ARE_YOU",
+      "THANK_YOU",
+      "PLEASED",
+      "I",
+      "YOU",
+      "HE",
+      "SHE",
+      "IT",
+      "WE",
+      "YOU_PLURAL",
+      "THEY",
+      "TODAYS_LECTURE",
+      "HOSPITAL",
+      "MARKET",
+      "SCHOOL",
+      "COME",
+      "DRINK",
+      "EAT",
+      "FATHER",
+      "FOOD",
+      "FRIEND",
+      "GO",
+      "GOODBYE",
+      "HELP",
+      "MOTHER",
+      "NO",
+      "PLEASE",
+      "READ",
+      "SISTER",
+      "SIT",
+      "SORRY",
+      "STOP",
+      "STUDENT",
+      "TEA",
+      "TEACHER",
+      "TODAY",
+      "WATER",
+      "WHAT",
+      "WHERE",
+      "WRITE",
+      "YES",
+      "BROTHER",
+      "HOME",
+      "STAND",
+      "WHEN"
+    ]
+  },
+  "person_glosses": [
+    "I",
+    "YOU",
+    "HE",
+    "SHE",
+    "IT",
+    "WE",
+    "YOU_PLURAL",
+    "THEY",
+    "MOTHER",
+    "FATHER",
+    "BROTHER",
+    "SISTER",
+    "FRIEND",
+    "TEACHER",
+    "STUDENT"
+  ],
+  "negation_gloss": "NO",
+  "rules": [
+    {
+      "gloss": "GOOD_MORNING",
+      "alias": "morning",
+      "rule": "standalone",
+      "status": "unreviewed",
+      "why": "'morning' alone is a time of day in most sentences ('I run in the morning'); the greeting is the whole utterance."
+    },
+    {
+      "gloss": "GOOD_AFTERNOON",
+      "alias": "afternoon",
+      "rule": "standalone",
+      "status": "unreviewed",
+      "why": "same as 'morning'."
+    },
+    {
+      "gloss": "GOOD_EVENING",
+      "alias": "evening",
+      "rule": "standalone",
+      "status": "unreviewed",
+      "why": "same as 'morning'."
+    },
+    {
+      "gloss": "GOOD_NIGHT",
+      "alias": "night",
+      "rule": "standalone",
+      "status": "unreviewed",
+      "why": "'I work at night' is not a farewell. Baseline output was I + GOOD_NIGHT."
+    },
+    {
+      "gloss": "GOOD_NIGHT",
+      "alias": "goodnight",
+      "rule": "standalone",
+      "status": "unreviewed",
+      "why": "a spoken farewell is the whole utterance."
+    },
+    {
+      "gloss": "HOME",
+      "alias": "house",
+      "rule": "approximate",
+      "status": "unreviewed",
+      "why": "a house is a building, home is a place of belonging. The vocabulary lists it as an alias; this refuses the substitution."
+    },
+    {
+      "gloss": "PLEASED",
+      "alias": "glad",
+      "rule": "approximate",
+      "status": "unreviewed",
+      "why": "'glad you came' is not 'nice to meet you'."
+    },
+    {
+      "gloss": "PLEASED",
+      "alias": "pleased",
+      "rule": "standalone",
+      "status": "unreviewed",
+      "why": "the recorded sign is the introduction 'pleased to meet you', not pleasure in general ('pleased with the result')."
+    },
+    {
+      "gloss": "I_HAVE_A_DOUBT",
+      "alias": "i have a question",
+      "rule": "approximate",
+      "status": "unreviewed",
+      "why": "in the recorded sign 'doubt' is the lecture-room sense. A question and a doubt are related, not the same; owner may flip this to 'none' for classroom use."
+    },
+    {
+      "gloss": "HOW_ARE_YOU",
+      "alias": "howdy",
+      "rule": "approximate",
+      "status": "unreviewed",
+      "why": "'howdy' is a greeting (hello), not the question 'how are you'."
+    },
+    {
+      "gloss": "IM_HUNGRY",
+      "alias": "hungry",
+      "rule": "first_person",
+      "status": "unreviewed",
+      "why": "the recorded sentence is 'I'm hungry'. 'He is hungry' must not be performed as the signer's own hunger."
+    },
+    {
+      "gloss": "DO_YOU_UNDERSTAND",
+      "alias": "you understand",
+      "rule": "question",
+      "status": "unreviewed",
+      "why": "'you understand' is a statement unless it is asked; the recorded sign is the question."
+    },
+    {
+      "gloss": "WHAT",
+      "alias": "*",
+      "rule": "question",
+      "status": "unreviewed",
+      "why": "WH-words are signed as questions; 'I know what you mean' is not one."
+    },
+    {
+      "gloss": "WHERE",
+      "alias": "*",
+      "rule": "question",
+      "status": "unreviewed",
+      "why": "same as WHAT."
+    },
+    {
+      "gloss": "WHEN",
+      "alias": "*",
+      "rule": "question",
+      "status": "unreviewed",
+      "why": "'when I go home' is a temporal clause, not the question 'when'."
+    },
+    {
+      "gloss": "I",
+      "alias": "me",
+      "rule": "role_shift",
+      "status": "unreviewed",
+      "why": "object case signed as the subject pronoun."
+    },
+    {
+      "gloss": "I",
+      "alias": "my",
+      "rule": "role_shift",
+      "status": "unreviewed",
+      "why": "possessive signed as the pronoun; 'whose' is not marked."
+    },
+    {
+      "gloss": "I",
+      "alias": "mine",
+      "rule": "role_shift",
+      "status": "unreviewed",
+      "why": "possessive signed as the pronoun."
+    },
+    {
+      "gloss": "I",
+      "alias": "myself",
+      "rule": "role_shift",
+      "status": "unreviewed",
+      "why": "reflexive signed as the pronoun."
+    },
+    {
+      "gloss": "YOU",
+      "alias": "your",
+      "rule": "role_shift",
+      "status": "unreviewed",
+      "why": "possessive signed as the pronoun."
+    },
+    {
+      "gloss": "YOU",
+      "alias": "yours",
+      "rule": "role_shift",
+      "status": "unreviewed",
+      "why": "possessive signed as the pronoun."
+    },
+    {
+      "gloss": "YOU",
+      "alias": "yourself",
+      "rule": "role_shift",
+      "status": "unreviewed",
+      "why": "reflexive signed as the pronoun."
+    },
+    {
+      "gloss": "HE",
+      "alias": "him",
+      "rule": "role_shift",
+      "status": "unreviewed",
+      "why": "object case signed as the subject pronoun."
+    },
+    {
+      "gloss": "HE",
+      "alias": "his",
+      "rule": "role_shift",
+      "status": "unreviewed",
+      "why": "possessive signed as the pronoun."
+    },
+    {
+      "gloss": "SHE",
+      "alias": "her",
+      "rule": "role_shift",
+      "status": "unreviewed",
+      "why": "object or possessive signed as the subject pronoun."
+    },
+    {
+      "gloss": "SHE",
+      "alias": "hers",
+      "rule": "role_shift",
+      "status": "unreviewed",
+      "why": "possessive signed as the pronoun."
+    },
+    {
+      "gloss": "WE",
+      "alias": "us",
+      "rule": "role_shift",
+      "status": "unreviewed",
+      "why": "object case signed as the subject pronoun."
+    },
+    {
+      "gloss": "WE",
+      "alias": "our",
+      "rule": "role_shift",
+      "status": "unreviewed",
+      "why": "possessive signed as the pronoun."
+    },
+    {
+      "gloss": "WE",
+      "alias": "ours",
+      "rule": "role_shift",
+      "status": "unreviewed",
+      "why": "possessive signed as the pronoun."
+    },
+    {
+      "gloss": "THEY",
+      "alias": "them",
+      "rule": "role_shift",
+      "status": "unreviewed",
+      "why": "object case signed as the subject pronoun."
+    },
+    {
+      "gloss": "THEY",
+      "alias": "their",
+      "rule": "role_shift",
+      "status": "unreviewed",
+      "why": "possessive signed as the pronoun."
+    },
+    {
+      "gloss": "THEY",
+      "alias": "theirs",
+      "rule": "role_shift",
+      "status": "unreviewed",
+      "why": "possessive signed as the pronoun."
+    },
+    {
+      "gloss": "IT",
+      "alias": "its",
+      "rule": "role_shift",
+      "status": "unreviewed",
+      "why": "possessive signed as the pronoun."
+    }
+  ],
+  "rule_meanings": {
+    "standalone": "licensed only when the alias is the whole utterance",
+    "approximate": "refused: the alias is a nearby word, not the same meaning",
+    "first_person": "licensed only when no other subject is named in the clause",
+    "question": "licensed only in a question",
+    "role_shift": "licensed, with a warning that grammatical role is not marked"
+  }
+}

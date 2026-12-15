@@ -84,6 +84,18 @@ export class RenderEngine {
     this.scene.remove(object);
   }
 
+  /**
+   * Repaint the backdrop after construction.
+   *
+   * The constructor's `background` is the right place to set this once, but a
+   * page whose theme can change while it is open needs to set it again. The
+   * alternative is exposing the scene, which would let any caller reach past
+   * this class entirely.
+   */
+  setBackground(color: THREE.ColorRepresentation): void {
+    this.scene.background = new THREE.Color(color);
+  }
+
   /** The canvas element — needed by debug controls, screenshots, DOM events. */
   get domElement(): HTMLCanvasElement {
     return this.renderer.domElement;
@@ -99,6 +111,20 @@ export class RenderEngine {
 
   stop(): void {
     this.renderer.setAnimationLoop(null);
+  }
+
+  /**
+   * Render exactly one frame, now, without an animation loop.
+   *
+   * `start()` drives rendering from `requestAnimationFrame`, which a browser
+   * does not run while the page is hidden — correct for a page someone is
+   * watching, and the reason an offscreen harness can never capture a frame
+   * from it. This gives such a harness a synchronous way to draw. Nothing in
+   * the app calls it; `start()`/`stop()` are unchanged, so playback behaviour
+   * is exactly as before.
+   */
+  renderOnce(): void {
+    this.frame();
   }
 
   /** Release GPU resources and DOM listeners. Always call on teardown. */

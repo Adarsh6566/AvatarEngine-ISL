@@ -1,0 +1,114 @@
+\chapter{Methodology}\label{ch:method}
+
+This chapter describes the system and how each stage works. It keeps mathematics to the minimum needed to be precise; the emphasis is on what each stage does and why. Sections~\ref{sec:overview}--\ref{sec:render} cover the capture, combination, retargeting and rendering stages, which were largely settled by the mid-semester stage and are summarised; Sections~\ref{sec:ingest}--\ref{sec:continuous} cover the work of the second half.
+
+\section{System overview}\label{sec:overview}
+The system separates a slow, offline producer from a fast, online consumer. The producer turns raw \isl{} video into one representative motion file per sign; the consumer renders those files on the avatar in response to typed text or a lecture. The two halves share nothing but the motion files and the sign vocabulary, so the capture pipeline can be changed or re-run without touching the runtime.
+
+Three small web services sit around that core (Figure~\ref{fig:arch}). All are written in Python with FastAPI; the browser front end is TypeScript with three.js.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  node distance=0.9cm and 1.1cm,
+  box/.style={draw,rounded corners=2pt,align=center,minimum height=1.0cm,minimum width=2.7cm,font=\small},
+  svc/.style={box,fill=black!6},
+  arr/.style={-{Stealth[length=2.2mm]},thick}]
+\node[box] (clips) {Signer video\\clips};
+\node[svc,right=of clips] (extract) {Extraction and\\screening\\(MediaPipe)};
+\node[svc,right=of extract] (build) {Align and average\\(DTW, DBA)};
+\node[box,right=of build] (lib) {Sign library\\(61 signs)};
+\node[box,below=1.3cm of lib] (avatar) {Avatar in the\\browser};
+\node[svc,left=of avatar] (gloss) {Gloss service\\:8000};
+\node[svc,left=of gloss] (lect) {Lecture service\\:8002};
+\node[box,left=of lect] (in) {Text or\\lecture audio};
+\draw[arr] (clips) -- (extract);
+\draw[arr] (extract) -- (build);
+\draw[arr] (build) -- (lib);
+\draw[arr] (lib) -- (avatar);
+\draw[arr] (in) -- (lect);
+\draw[arr] (lect) -- (gloss);
+\draw[arr] (gloss) -- (avatar);
+\node[above=0.15cm of build,font=\scriptsize\itshape] {offline producer (Studio :8003)};
+\node[below=0.15cm of gloss,font=\scriptsize\itshape] {online consumer};
+\end{tikzpicture}
+\caption{System overview. The producer (top) turns signer clips into a sign library; the consumer (bottom) turns text or lecture audio into a gloss sequence and plays the matching signs on the avatar.}
+\label{fig:arch}
+\end{figure}
+
+\section{Capture and extraction}\label{sec:capture}
+Each sign is recorded as several short video takes. A standalone extraction service runs a per-frame MediaPipe pass to obtain body and hand landmarks, and normalises every frame into a common frame of reference: the skeleton is rooted at the hips, the vertical axis is fixed, and the whole body is scaled so that the mean hip-to-head length is one. This normalisation makes takes from different signers and camera distances directly comparable, because body size and camera distance divide out. Each take is stored as a per-frame list of joint positions (not rotations), sampled at 25 frames per second.
+
+Takes are then screened. A take is rejected if a wrist drops out for more than $2\%$ of its frames, if the hands leave the frame, or if the clip cannot be trimmed to a clean start and end. The Studio (Section~\ref{sec:studio}) reuses exactly these screens, so a sign added by a non-technical user passes the same checks as the shipped ones.
+
+\section{Combining takes into one motion}\label{sec:dba}
+Signers perform at different speeds, so the takes of a sign are first aligned in time with Dynamic Time Warping. The representative motion is then computed with DTW Barycenter Averaging (DBA), which approximates the sequence that is, on average, closest to all the takes under the DTW distance:
+\begin{equation}
+c^{*} \approx \arg\min_{c} \sum_{k=1}^{K} \mathrm{DTW}(c, s_k)^{2},
+\label{eq:dba}
+\end{equation}
+for $K$ takes $s_k$. DBA repeatedly warps every take onto the current estimate and replaces each estimate frame by a robust, trimmed average of the take-frames aligned to it, starting from the most central take. Hand orientations are averaged as rotations rather than as raw coordinates, because the plain average of joint positions can fall off the space of valid rotations and fold fingers into shapes no hand can make. Occasional depth flips from the single-camera tracker --- where a hand appears to rotate implausibly fast between two frames --- are treated as tracking artefacts and replaced by interpolation between the nearest trusted frames.
+
+A sign with fewer than three takes cannot be averaged meaningfully. Such signs are built from a single take (``single-take'' signs) and are marked as such in their quality record.
+
+\section{Retargeting to the avatar}\label{sec:retarget}
+The combined motion is a set of joint positions; the avatar is driven by joint rotations. Each bone's rotation is recovered by \emph{swing extraction}: the rotation that turns the bone's rest direction onto the observed direction between the corresponding captured joints, applied down the skeleton from parent to child. Two corrections follow.
+\begin{itemize}
+\item \textbf{Inverse kinematics.} Because the avatar's arms are longer than the signer's, copied angles misplace the hand, so the elbow is solved rather than copied: given the fixed shoulder and the target wrist, the elbow angle is found from the law of cosines, with the shoulder-to-wrist reach first clamped to the arm's valid range so a solution always exists.
+\item \textbf{Hand clearance.} When the two hands would intersect, their wrist targets are pushed apart along a chosen axis by the smallest amount that restores a target separation, obtained in closed form (a single quadratic root).
+\end{itemize}
+
+\section{Smoothing and handshape}\label{sec:smooth}
+Per-frame retargeting, and the clearance push switching on and off between frames, can leave a faint high-frequency shake. This is reduced with a temporal smoother whose width is chosen per sign: shake is characterised by jerk (the third time-derivative of position), and the width is set to the smallest value that brings peak jerk under a fixed ceiling. An absolute ceiling forces a trembling sign to be damped while leaving an already-smooth sign untouched.
+
+In the second half of the project the handshape was examined separately. The original quality gate measured finger movement in world space, where half a metre of arm travel swamps the couple of centimetres of finger movement that carry the meaning, so a sign whose fingers never moved could still score near $100\%$. Finger articulation is now measured in a \emph{hand-local} frame --- finger joints relative to the wrist, rescaled by that hand's own size --- in which arm travel and camera distance both cancel.
+
+\section{Rendering}\label{sec:render}
+The shipping path renders the captured motion on a VRM avatar with three.js, applying the retargeting, inverse kinematics, clearance and smoothing above, and holding the body, legs and face at rest so attention stays on the hands. An additive, development-only path renders the same motion on an SMPL-X body: the motion is converted to SMPL-X joint rotations offline and baked into a skinned glTF (GLB) file, so the browser performs standard skinning with no extra runtime dependency. The Studio uses this baked path for the signs it builds, so a new sign appears on the avatar as soon as its file exists.
+
+\section{Ingesting signs from public corpora}\label{sec:ingest}
+To grow the vocabulary beyond the studio recordings, a provider-supplied corpus of 642 clips covering 40 glosses, aggregated from four upstream sources, was passed through the same pipeline. The pipeline's reference for normalisation is the hips, so the measurement that mattered was whether the hips are visible in the source (Section~\ref{sec:r-ingest}). Clips from sources filmed head-and-shoulders cannot be normalised honestly, and the screen reports this rather than hiding it. A later, explicit decision shipped 26 signs averaged from the head-and-shoulders ISL500-derived clips as they are, with a documented rollback; and four more signs that had only one to three usable clips each were built as single-take signs. These are \emph{passive word} entries: they perform like any other sign and are used by the translator and the lecture mode, but they are not given a card in the phrase list until the user searches for them.
+
+Each shipped sign carries a small provenance and quality record (source, number of takes, which screens it passed, which gates it failed, and a flag that no \isl{} expert has reviewed it). These records are what the front end displays as the ``unverified'' badge on every sign card.
+
+\section{Semantic English-to-gloss translation}\label{sec:semantic}
+The mid-semester system asked a language model to choose glosses from the vocabulary and dropped any gloss not in the vocabulary. An audit in this period found that this single check --- ``does this gloss exist?'' --- lets a real but wrong sign through, and lets every unsigned word vanish without a trace. With the local model used (\code{qwen3:8b}) on the shipped vocabulary, for example, ``I am not hungry'' came back as \code{IM\_SORRY NO IM\_HUNGRY}; ``Yesterday I went to school'' as \code{TODAY SCHOOL GO}; and ``I work at night'' as \code{I GOOD\_NIGHT}.
+
+The replacement pipeline has three stages, applied in the same order to every sentence.
+\begin{enumerate}
+\item \textbf{Propose.} A deterministic matcher proposes signs first, using the longest match against the vocabulary's written forms. A language model is consulted only for the words the matcher leaves over, and is instructed to copy words from the input; it can propose but never decide.
+\item \textbf{Licence.} A proposed sign is allowed only if one of the following licenses it: (a)~the word is a listed written form of the sign; (b)~it is a regular inflection of a listed word (for example a plural or past form, through stem candidates and an irregular-form map); or (c)~it is a reviewed whole-phrase equivalent. Rules in a policy file additionally refuse a sign in the wrong context --- for example a first-person sign such as \code{IM\_HUNGRY} when the subject is not ``I'', or a statement sign when the clause is a question. These rules are data, each is marked \code{unreviewed}, and none is a claim about \isl{} grammar.
+\item \textbf{Account.} Every input token ends in exactly one of three states: \emph{signed}, \emph{elided} on purpose (articles and the copula, which \isl{} does not use), or \emph{unsupported} and reported. Negation is signed with \code{NO} or reported. Tense and time words are reported, since only \code{TODAY} exists. The response carries a fidelity label --- \emph{complete}, \emph{partial} or \emph{none} --- and source order is kept.
+\end{enumerate}
+The response format only gained fields; existing clients keep working, and an environment switch restores the previous pipeline. A batch guard applies the same checks to the transcript lines of a lecture.
+
+\section{Sign Training Studio}\label{sec:studio}
+Adding a sign by hand means running several scripts. The Sign Training Studio is a separate tab of the learning page, served by its own local service on port 8003 that accepts connections from the same machine only, so that a non-technical person can do it in the browser. It has three kinds of task.
+\begin{itemize}
+\item \textbf{New sign:} choose a name and drop in clips. The clips are extracted, trimmed and screened with the pipeline of Section~\ref{sec:capture}, averaged (Section~\ref{sec:dba}) and baked, and the sign appears as a clickable card beside the shipped signs.
+\item \textbf{Replace a sign:} a new set of clips for an existing word (for example \textsc{pleased}) \emph{replaces} the old version once built.
+\item \textbf{Add clips to a sign:} new clips are averaged \emph{together with} the existing takes. Where the original takes are on disk, the Studio first rebuilds the sign from them and compares the result with the shipped motion; only if they agree within tolerance are the originals used as individual takes. Otherwise the existing average is used as one take, which the Studio says plainly.
+\end{itemize}
+Processing is automatic: when clips are added the Studio extracts, screens and builds without further buttons, and reports in plain language why any clip was rejected. It warns when the clips fall into two distinct groups, or when the average is worse than its best single take, and it flags the same video appearing under two signs. It never states that a model has been trained: the collecting of clips, the processing of motion and the building of a sign are shown as separate stages, and the stored record says explicitly that no training took place.
+
+\section{Lecture-to-sign pipeline}\label{sec:lecture}
+The lecture mode takes a recorded lecture --- an uploaded file or a link to a video page --- and produces a timed transcript whose lines the avatar signs as the video plays. A lecture may run for hours, so the design is built around two facts: transcription time grows with length, and a single web request cannot stay open that long.
+
+\paragraph{Audio and chunking.} The audio is extracted once to 16\,kHz mono. It is then cut into chunks of about ten minutes. Each cut is placed at the quietest moment near the nominal boundary, within a window of at most thirty seconds, so that a cut does not fall in the middle of a word. Each chunk is transcribed independently and its timestamps are shifted by the chunk's start time, so the transcript lines up with the full recording. The language is detected once on the first chunk and then fixed for the rest, which prevents a quiet chunk from being mislabelled.
+
+\paragraph{Background jobs.} Upload and link routes start a background job and return an identifier immediately. The page polls the job for its stage (downloading, preparing audio, transcribing), for how many seconds of audio have been done out of the total, and shows a percentage and an estimate of the time left. One job runs at a time. The earlier single-request routes are kept so an older page still works. Limits are 8 hours and 8\,GB for a local run and 5 hours and 2\,GB for a shared deployment, set by environment variables.
+
+\paragraph{Lecturer.} A speaker-detection step finds the lecturer so that the page can show who is speaking beside the avatar.
+
+\paragraph{From transcript to signs.} Each transcript line is passed through the semantic pipeline of Section~\ref{sec:semantic}, and the glosses are scheduled against the line's timestamps; the avatar may lag the video slightly and the page pauses the video when the avatar cannot keep up. Words without a sign are reported against each line, not silently skipped. A link that the downloader cannot read produces a plain message, since some sites disable downloads for their owners' files and a lecture behind such a link cannot be fetched by any means this project is willing to use.
+
+\section{Front end and embeddable widget}\label{sec:frontend}
+The browser front end is TypeScript with three.js. The student-facing learning page has three tabs (Signs, Lecture and, when its local service is running, the Studio), a searchable vocabulary with an ``unverified'' badge on every sign, and playback controls: play and pause, replay, five speeds, and a progress bar that can be dragged or stepped frame by frame with the keyboard to inspect a handshape. A separate widget page packages the avatar, an optional text box and the same controls for use inside another site's \texttt{iframe}; a host page can send it phrases and receive start and finish events. The widget has its own code and reuses the translator and the sign files read-only, so the learning page's behaviour is unchanged.
+
+\section{Continuous signing and quality experiments}\label{sec:continuous}
+In addition to building features, a series of offline experiments, numbered M1 to M2.16 in the project's changelog, asked whether specific improvements were real before they were put into the avatar. They share a rule: a hypothesis, the data and the pass/fail criterion are fixed \emph{before} the measurement, and a result that fails is recorded as such and not tuned until it passes. They fall into three groups.
+\begin{itemize}
+\item \textbf{Which averaging method.} Best single take, medoid and DBA were compared with signer-held-out evaluation (Section~\ref{sec:r-ablation}).
+\item \textbf{Where the quality is lost.} Per-sign quality records, an investigation of left hands that fall below the camera frame, and a handshape-clarity study (Section~\ref{sec:r-hand}).
+\item \textbf{Continuous signing.} The avatar currently plays each sign from rest to rest. A prototype for blending directly from one sign into the next was built behind a feature flag that is \emph{off} by default, with deterministic visual and numerical evaluation of the joins, and a series of finger-interpolation designs was tested against it (Section~\ref{sec:r-cont}).
+\end{itemize}

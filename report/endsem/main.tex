@@ -1,0 +1,73 @@
+% End-Semester Practice School II report -- AvatarEngine-ISL
+% Build: pdflatex main && pdflatex main   (twice, for the contents and references)
+% Anything in [square brackets] on the cover pages is a placeholder to fill in.
+
+\documentclass[12pt,a4paper]{report}
+
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+
+\setstretch{1.15}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\setlist{itemsep=0.2em,topsep=0.3em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small AvatarEngine-ISL}
+\fancyhead[R]{\small End-Semester PS-II Report}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Short names used throughout
+\newcommand{\isl}{ISL}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\begin{document}
+
+\input{chapters/00_cover}
+
+\pagenumbering{roman}
+\input{chapters/00_abstract}
+\input{chapters/00_ack}
+
+\tableofcontents
+\clearpage
+\listoftables
+\clearpage
+\listoffigures
+\clearpage
+
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\input{chapters/01_introduction}
+\input{chapters/02_literature}
+\input{chapters/03_methodology}
+\input{chapters/04_results}
+\input{chapters/05_conclusions}
+\input{chapters/06_recommendations}
+
+\appendix
+\input{chapters/A_vocabulary}
+\input{chapters/B_reproduce}
+\input{chapters/C_timeline}
+
+\input{chapters/references}
+
+\end{document}

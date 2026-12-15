@@ -1,0 +1,22 @@
+\chapter{Conclusions and future work}\label{ch:concl}
+
+\section{Conclusions}
+This project demonstrates the technical feasibility of producing visually plausible \isl{} signing motion by capturing ordinary single-camera video, combining many takes of each sign into one representative motion, and retargeting it onto a rigged avatar with a small set of well-understood corrections. The design keeps a clean separation between an offline producer and an online consumer and reuses established methods --- DTW, DTW barycenter averaging, quaternion orientation averaging and two-bone inverse kinematics --- rather than ad-hoc tuning.
+
+The second half of the project turned that pipeline into something people other than its developer can use. The library grew from 17 to 61 signs. English-to-gloss translation was changed so that it can no longer change a sentence's meaning silently: every word is signed, deliberately dropped or reported, and a language model may only propose. A Sign Training Studio lets a non-technical person create, replace and extend signs and see them on the avatar at once, without claiming that any model was trained. A lecture mode transcribes recorded lectures in timed chunks, reports progress, and signs along with the transcript; it was shown on a 47-minute lecture and is designed for several hours.
+
+Equally important, controlled experiments were used to decide what \emph{not} to change. The barycenter average was confirmed against the medoid under signer-held-out evaluation, a handshape gate that had been measuring the wrong thing was replaced, and continuous signing was left switched off because the candidates that were built did not pass the guards fixed in advance. The system remains a prototype, bounded by the limitations in Section~\ref{sec:limits}.
+
+\section{Future work}\label{sec:future}
+\begin{itemize}
+\item \textbf{Expert review and evaluation with signers.} The most important next step is a study with \isl-fluent and Deaf participants, and a review of every sign and every translation rule by an \isl{} expert. All signs are currently marked unverified, and all rules in the policy file are marked unreviewed.
+\item \textbf{Grow the vocabulary} by a large factor, which is the main determinant of how much of a lecture is signed. The Studio exists for this purpose; what is needed is footage.
+\item \textbf{Better footage.} Full-body framing with the hips in view, hands large enough in frame, several signers per sign, and clips that start and end cleanly.
+\item \textbf{Fingerspelling} for names and unsupported words; until then unsupported words are reported. A public character-level image dataset (alphabet and digits, still images) was reviewed from its documentation and is not usable for motion; at most it could seed static handshapes, and it was not downloaded or integrated.
+\item \textbf{Show unsupported words on the page.} The backend already returns them; the interface does not yet display them.
+\item \textbf{Test lecture mode on real multi-hour classroom recordings}, with real accents, noise and subject vocabulary, and re-measure word coverage with the 61-sign library.
+\item \textbf{Multi-user Studio.} Logins, HTTPS, a review step before a sign becomes public, and storage, if the Studio is to be run by several people on a server.
+\item \textbf{Non-manual markers and continuous signing.} Facial capture; and a pre-registered replication of the finger-interpolation design before any prototype is shipped.
+\item \textbf{Replace the avatar} with a model chosen for signing, judged on hand articulation and limb proportion.
+\item \textbf{A manual pose-correction tool} for wrist and finger errors, and loading Studio-built signs in the widget.
+\end{itemize}

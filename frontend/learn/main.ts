@@ -19,7 +19,22 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { FaceRig } from '../smplx/faceRig';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { translateToSigns } from '../signer/glossTranslate';
-import { SIGN_LIBRARY, isPassive, matchSigns, type SignEntry } from '../signer/SignLibrary';
+import { SIGN_LIBRARY, isPassive, matchSigns, onLibraryChange, type SignEntry } from '../signer/SignLibrary';
+import { STATUS_TITLE, type SignStatus } from '../signer/SignQuality';
+
+/**
+ * Badge wording, which is not `STATUS_LABEL`.
+ *
+ * The label for the weakest status is "Experimental", and on a row of a
+ * learner's vocabulary list that reads as a feature flag. "Unverified" says the
+ * thing that matters to someone about to trust the sign.
+ */
+const STATUS_BADGE: Readonly<Record<SignStatus, string>> = {
+  experimental: 'unverified',
+  geometrically_reviewed: 'geometry',
+  linguistically_reviewed: 'ISL review',
+  production_validated: 'validated',
+};
 
 const $ = <T extends Element>(id: string) => document.getElementById(id) as unknown as T;
 const host = $<HTMLDivElement>('canvasHost');
@@ -45,7 +60,9 @@ const PLAY = 'M8 5v14l11-7z';
 const PAUSE = 'M6 5h4v14H6zm8 0h4v14h-4z';
 const SPEEDS = [0.25, 0.5, 1, 1.5, 2];
 
-const slugOf = (e: SignEntry) => e.path.replace(/^.*\//, '').replace(/\.json$/, '');
+const slugOf = (e: SignEntry) => e.path.replace(/\?.*$/, '').replace(/^.*\//, '').replace(/\.json$/, '');
+/** The SMPL-X bake to play. Studio-built signs carry their own URL (see SignLibrary.registerSigns). */
+const glbOf = (e: SignEntry) => e.smplx ?? `/smplx/${slugOf(e)}.glb`;
 const titleOf = (e: SignEntry) =>
   e.label ?? e.words[0].replace(/\b\w/g, (c) => c.toUpperCase());
 
@@ -170,12 +187,13 @@ const say = (msg: string, warn = false) => {
   live.textContent = msg;
 };
 
-function load(slug: string): Promise<Loaded> {
-  const hit = cache.get(slug);
+/** Load a bake by URL. Keyed by URL, so a rebuilt Studio sign (new ?v=) is fetched again. */
+function load(url: string): Promise<Loaded> {
+  const hit = cache.get(url);
   if (hit) return Promise.resolve(hit);
   return new Promise((res, rej) => {
-    loader.load(`/smplx/${slug}.glb`, (g) => {
-      cache.set(slug, g as unknown as Loaded);
+    loader.load(url, (g) => {
+      cache.set(url, g as unknown as Loaded);
       res(g as unknown as Loaded);
     }, undefined, rej);
   });
@@ -210,7 +228,7 @@ async function step(mine: number) {
   if (mine !== token) return;
   const entry = queue[qIndex];
   if (!entry) return;
-  const slug = slugOf(entry);
+  const slug = glbOf(entry);
   markQueue(qIndex, 'current');
 
   let gltf: Loaded;
@@ -372,6 +390,16 @@ function drawVocab(q = '') {
         s.textContent = sub;
         card.append(s);
       }
+      // Validation status, independent of the browse tier. An entry with no
+      // evidence reads `experimental`, so the badge is present on every row
+      // rather than only on the bad ones -- an absent badge would be read as
+      // approval.
+      card.dataset.status = e.status;
+      card.title = `${titleOf(e)} — ${STATUS_TITLE[e.status]}`;
+      const st = document.createElement('span');
+      st.className = 'st';
+      st.textContent = STATUS_BADGE[e.status];
+      card.append(st);
       card.addEventListener('click', () => {
         input.value = e.words[0];
         say(`Signing “${titleOf(e)}”.`);
@@ -395,6 +423,30 @@ function drawVocab(q = '') {
   const vcount = document.getElementById('vcount');
   if (vcount) vcount.textContent = needle ? `${shown} of ${SIGN_LIBRARY.length}` : '';
 
+  drawStatusLegend();
+}
+
+/**
+ * One line saying what the badges mean, counted from the library itself.
+ *
+ * Counted rather than written so it cannot drift from the record: if a sign is
+ * promoted, this line says so without anyone editing it.
+ */
+function drawStatusLegend(): void {
+  const note = document.getElementById('vnote');
+  if (!note) return;
+  const counts = new Map<SignStatus, number>();
+  for (const e of SIGN_LIBRARY) counts.set(e.status, (counts.get(e.status) ?? 0) + 1);
+  const validated = counts.get('production_validated') ?? 0;
+  const parts = [...counts.entries()]
+    .map(([status, n]) => `${n} ${STATUS_BADGE[status]}`)
+    .join(', ');
+  note.textContent =
+    `${parts}. “Unverified” means no reviewer has confirmed the sign, not that it is ` +
+    `broken` +
+    (validated === 0
+      ? '; no sign is ISL-validated yet.'
+      : `; ${validated} are ISL-validated.`);
 }
 
 // --- speed ------------------------------------------------------------------
@@ -476,6 +528,63 @@ async function ask(text: string) {
 askForm.addEventListener('submit', (e) => { e.preventDefault(); void ask(input.value); });
 playBtn.addEventListener('click', togglePlay);
 replayBtn.addEventListener('click', replay);
+
+// --- scrubbing --------------------------------------------------------------
+/*
+ * Drag the bar, or use the arrow keys, to move through the current sign. Seeking
+ * pauses playback, so a hand shape can be held and studied; the play button
+ * resumes from where it was left. Arrow keys step one source frame (Shift: ten).
+ *
+ * It only moves within one sign. A sequence is a queue of separate clips, so
+ * the bar has always meant "how far through this sign", and that is kept.
+ */
+const track = $<HTMLElement>('track');
+
+function seekTo(seconds: number): void {
+  if (!action) return;
+  const d = action.getClip().duration || 1;
+  // A middle sign ends before its rest ramp; do not scrub into the part that is never shown.
+  const limit = Math.min(d, Number.isFinite(endTime) ? endTime : d);
+  if (!signing && queue.length) {
+    // The last sign has finished and the sequence is over; scrubbing re-opens it.
+    qIndex = queue.length - 1;
+    signing = true;
+    advanced = false;
+    markQueue(qIndex, 'current');
+    setPlayIcon(false);
+  }
+  action.paused = true;
+  action.time = Math.min(Math.max(seconds, 0), Math.max(0, limit - 1e-3));
+  mixer?.update(0);
+  setPlayIcon(false);
+  track.setAttribute('aria-valuenow', String(Math.round((action.time / d) * 100)));
+}
+
+function seekFromPointer(e: PointerEvent): void {
+  if (!action) return;
+  const r = track.getBoundingClientRect();
+  const d = action.getClip().duration || 1;
+  seekTo(Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1) * d);
+}
+
+track.addEventListener('pointerdown', (e) => {
+  if (!action) return;
+  track.setPointerCapture(e.pointerId);
+  seekFromPointer(e);
+});
+track.addEventListener('pointermove', (e) => {
+  if (track.hasPointerCapture(e.pointerId)) seekFromPointer(e);
+});
+track.addEventListener('keydown', (e) => {
+  if (!action) return;
+  const step = (e.shiftKey ? 10 : 1) / clipFps;
+  if (e.key === 'ArrowRight') seekTo(action.time + step);
+  else if (e.key === 'ArrowLeft') seekTo(action.time - step);
+  else if (e.key === 'Home') seekTo(0);
+  else if (e.key === 'End') seekTo(Infinity);
+  else return;
+  e.preventDefault();
+});
 filter.addEventListener('input', () => drawVocab(filter.value));
 
 // --- sidebar collapse --------------------------------------------------------
@@ -992,15 +1101,20 @@ renderer.setAnimationLoop(() => {
 // --- start ------------------------------------------------------------------
 $<HTMLSpanElement>('count').textContent = `${SIGN_LIBRARY.length} signs`;
 drawVocab();
+// Signs built in the Sign Training Studio arrive after load; show them as they do.
+onLibraryChange(() => {
+  $<HTMLSpanElement>('count').textContent = `${SIGN_LIBRARY.length} signs`;
+  drawVocab(filter.value);
+});
 void probeBackend();
 
 /** Open on a resting avatar rather than an empty stage, without auto-playing. */
 (async () => {
   try {
     const first = SIGN_LIBRARY[0];
-    const gltf = await load(slugOf(first));
+    const gltf = await load(glbOf(first));
     current = gltf.scene;
-    loadedSlug = slugOf(first);
+    loadedSlug = glbOf(first);
     scene.add(current);
     headBone = current.getObjectByName('head') ?? null;
     faceRig = new FaceRig(current);

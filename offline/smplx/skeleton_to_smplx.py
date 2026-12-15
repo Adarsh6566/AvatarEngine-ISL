@@ -143,6 +143,27 @@ ARM_SMOOTH_JOINTS = {IDX["left_shoulder"], IDX["right_shoulder"], IDX["left_elbo
 SMOOTH_FINGER = 0.22
 SMOOTH_ARM = 0.30
 
+# Both alphas above are PER FRAME, and were chosen on `we`, a 25fps clip. An
+# EMA's physical width is set by how much time a frame is worth, so the same
+# alpha is half the filter at twice the frame rate: the October footage is 50fps
+# and its models were smoothed over 161ms where the seventeen got 322ms. That is
+# the whole of why the new signs read as shakier on this avatar than the old
+# ones -- not the capture, the constant.
+#
+# Fixed by holding the per-SECOND retention fixed instead of the per-frame one.
+# Retention per frame is (1 - alpha), so retention per second is
+# (1 - alpha)**fps; matching that across rates gives the exponent below. At
+# 25fps the exponent is exactly 1.0 and the alphas are returned untouched, so
+# every existing 25fps sign rebakes bit for bit.
+SMOOTH_REF_FPS = 25.0
+
+
+def smooth_alpha(alpha_ref: float, fps: float) -> float:
+    """`alpha_ref`, calibrated at SMOOTH_REF_FPS, restated for `fps`."""
+    if alpha_ref >= 1.0 or fps <= 0:
+        return alpha_ref
+    return 1.0 - (1.0 - alpha_ref) ** (SMOOTH_REF_FPS / fps)
+
 
 # ----------------------------------------------------------------------------
 # quaternion / vector maths (xyzw, matching three.js & glTF). No scipy/torch.
@@ -383,7 +404,15 @@ def compute_rotations(sign_json_path, j_rest, parents, arm_ik=True, hand_clearan
 
     for fi, frame in enumerate(frames):
         J = frame["joints"]
-        aligned = {name: R_align @ np.asarray(v[:3], float) for name, v in J.items()}
+        # `null` means the joint is ABSENT, not at the origin. A one-handed
+        # sign writes its idle hand that way rather than piling twenty joints
+        # on one point (see write_stream in offline/canonical/build.py), and
+        # the schema has always allowed it. Leaving those names out of
+        # `aligned` makes `pos` return None for them, which every Drive below
+        # already treats as "no observation" -- so the bone keeps its rest
+        # rotation instead of taking one derived from a zero-length segment.
+        aligned = {name: R_align @ np.asarray(v[:3], float)
+                   for name, v in J.items() if v is not None}
 
         # IK elbows (armIK): solve so the wrist lands on the observed target.
         ik = {}
@@ -471,8 +500,10 @@ def compute_rotations(sign_json_path, j_rest, parents, arm_ik=True, hand_clearan
     # the clearance push switching on and off between frames). Zero-phase, so the
     # motion is not delayed. Runs on the FINAL rotations, after IK + clearance.
     if smooth:
+        a_finger = smooth_alpha(SMOOTH_FINGER, fps)
+        a_arm = smooth_alpha(SMOOTH_ARM, fps)
         for j in DRIVEN_JOINT_INDICES:
-            a = SMOOTH_FINGER if j in FINGER_SMOOTH_JOINTS else SMOOTH_ARM
+            a = a_finger if j in FINGER_SMOOTH_JOINTS else a_arm
             quats[:, j, :] = smooth_series(quats[:, j, :], a)
 
     report = {

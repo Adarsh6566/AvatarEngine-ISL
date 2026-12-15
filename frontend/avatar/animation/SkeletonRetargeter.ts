@@ -286,6 +286,24 @@ export const DEFAULT_RETARGET_OPTIONS: RetargetOptions = {
   handClearance: 'auto',
 };
 
+/**
+ * Refresh rate `fingerSmoothing` is calibrated at.
+ *
+ * applyPose runs once per RENDERED frame (RenderEngine drives it from
+ * renderer.setAnimationLoop, i.e. requestAnimationFrame), so a per-frame blend
+ * factor has no fixed meaning in time — its constant is set by the viewer's
+ * monitor. At 0.9 that is 158ms on a 60Hz display, 66ms on a 144Hz one and
+ * 316ms when the tab is throttled to 30, so the same clip is damped between
+ * two and five times as hard depending on the machine. Measured on
+ * today_s_lecture, finger jitter came out at 35 / 45 / 55 deg/s at 30 / 60 /
+ * 144Hz — a 57% spread from the display alone.
+ *
+ * Passing `dt` to applyPose rescales the factor to hold the PHYSICAL constant
+ * fixed instead. 60Hz is the reference, so a 60Hz viewer sees exactly what
+ * shipped before and every other rate is brought into line with it.
+ */
+export const SMOOTHING_REF_HZ = 60;
+
 /** Ceiling on the hand-clearance push, in hip→head units (4.8cm on this rig).
  *  A safety limit, not an operating point: the worst of the seventeen signs
  *  asks for 4.1cm. A sign that genuinely holds the hands together should end up
@@ -336,6 +354,19 @@ export class SkeletonRetargeter {
   }
 
   /** True once captureRest() has measured a VRM. applyPose is a no-op before then. */
+  /**
+   * The clearance the pass actually aims for, in hip->head units; 0 when off.
+   *
+   * Exposed because it was being duplicated. `handClearance.test.ts` carried
+   * its own `ENGAGES = 0.045` as an approximation of this, which is a constant
+   * that can only drift: the real value is measured from whichever rig is
+   * loaded (1.35x the mean knuckle pitch). A test asking "would the pass act
+   * here?" should ask the pass.
+   */
+  get clearanceUnits(): number {
+    return this.clearance;
+  }
+
   get hasRest(): boolean {
     return this.captured;
   }
@@ -474,10 +505,25 @@ export class SkeletonRetargeter {
    *
    * No-op until captureRest() has run, so a caller may push frames before the
    * VRM is ready without special-casing.
+   *
+   * `dt` is the seconds elapsed since the previous call. Supply it and
+   * fingerSmoothing keeps a fixed width in TIME whatever the refresh rate; omit
+   * it and the raw per-frame factor is used, which is the old behaviour. See
+   * SMOOTHING_REF_HZ.
    */
-  applyPose(vrm: VRM, joints: RetargetJoints): void {
+  applyPose(vrm: VRM, joints: RetargetJoints, dt?: number): void {
     if (!this.captured) return;
     const o = this.options;
+
+    // s^(dt * REF) holds the per-SECOND retention fixed: at dt = 1/60 the
+    // exponent is exactly 1 and the factor is returned untouched. Guarded
+    // against a zero or absurd dt, which rAF does deliver on the first frame
+    // after a stall and which would otherwise freeze the fingers outright.
+    const rescale = dt !== undefined && dt > 1e-6 && dt < 0.5;
+    const fingerSmoothing =
+      rescale && o.fingerSmoothing > 0
+        ? Math.pow(o.fingerSmoothing, dt * SMOOTHING_REF_HZ)
+        : o.fingerSmoothing;
 
     const captured = (name: string): THREE.Vector3 | null => {
       const v = joints[name];
@@ -563,9 +609,9 @@ export class SkeletonRetargeter {
       }
 
       // Damp finger jitter by blending with the previous frame's rotation.
-      if (o.fingerSmoothing > 0 && FINGER_BONES.has(d.bone)) {
+      if (fingerSmoothing > 0 && FINGER_BONES.has(d.bone)) {
         const previous = this.prevLocal.get(d.bone);
-        if (previous) qLocal = previous.clone().slerp(qLocal, 1 - o.fingerSmoothing);
+        if (previous) qLocal = previous.clone().slerp(qLocal, 1 - fingerSmoothing);
         this.prevLocal.set(d.bone, qLocal.clone());
       }
 

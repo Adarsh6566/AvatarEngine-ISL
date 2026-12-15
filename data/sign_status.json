@@ -1,0 +1,930 @@
+{
+ "schema": "sign_status.v1",
+ "generated_by": "offline/tools/build_quality_records.py",
+ "generated_from": "data/sign_quality.json",
+ "status_values": {
+  "experimental": "available for testing; has not passed the geometric protocol, or its evidence is missing",
+  "geometrically_reviewed": "passed every geometric gate and the structural validator; says nothing about meaning",
+  "linguistically_reviewed": "reviewed by a named ISL-proficient reviewer under a recorded protocol",
+  "production_validated": "passed both the geometric and the linguistic gate"
+ },
+ "note": "An `experimental` sign is not production-validated. Absence of a defect record is absence of evidence, not evidence of correctness.",
+ "signs": {
+  "hello": {
+   "gloss": "HELLO",
+   "status": "experimental",
+   "evidence": "none",
+   "defects": [],
+   "blocked_by": [
+    "geometric gate `take_spread`: indeterminate",
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: indeterminate",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "alright": {
+   "gloss": "ALRIGHT",
+   "status": "experimental",
+   "evidence": "none",
+   "defects": [],
+   "blocked_by": [
+    "geometric gate `take_spread`: indeterminate",
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: indeterminate",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "good_morning": {
+   "gloss": "GOOD_MORNING",
+   "status": "experimental",
+   "evidence": "none",
+   "defects": [],
+   "blocked_by": [
+    "geometric gate `take_spread`: indeterminate",
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: indeterminate",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "good_afternoon": {
+   "gloss": "GOOD_AFTERNOON",
+   "status": "experimental",
+   "evidence": "none",
+   "defects": [],
+   "blocked_by": [
+    "geometric gate `take_spread`: indeterminate",
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: indeterminate",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "good_evening": {
+   "gloss": "GOOD_EVENING",
+   "status": "experimental",
+   "evidence": "none",
+   "defects": [],
+   "blocked_by": [
+    "geometric gate `take_spread`: indeterminate",
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: indeterminate",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "good_night": {
+   "gloss": "GOOD_NIGHT",
+   "status": "experimental",
+   "evidence": "none",
+   "defects": [],
+   "blocked_by": [
+    "geometric gate `take_spread`: indeterminate",
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: indeterminate",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "how_are_you": {
+   "gloss": "HOW_ARE_YOU",
+   "status": "experimental",
+   "evidence": "partial",
+   "defects": [],
+   "blocked_by": [
+    "geometric gate `hand_repair`: indeterminate",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "thank_you": {
+   "gloss": "THANK_YOU",
+   "status": "experimental",
+   "evidence": "none",
+   "defects": [],
+   "blocked_by": [
+    "geometric gate `take_spread`: indeterminate",
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: indeterminate",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "pleased": {
+   "gloss": "PLEASED",
+   "status": "experimental",
+   "evidence": "none",
+   "defects": [],
+   "blocked_by": [
+    "geometric gate `take_spread`: indeterminate",
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: indeterminate",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "i": {
+   "gloss": "I",
+   "status": "experimental",
+   "evidence": "none",
+   "defects": [],
+   "blocked_by": [
+    "geometric gate `take_spread`: indeterminate",
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: indeterminate",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "you": {
+   "gloss": "YOU",
+   "status": "experimental",
+   "evidence": "none",
+   "defects": [],
+   "blocked_by": [
+    "geometric gate `take_spread`: indeterminate",
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: indeterminate",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "he": {
+   "gloss": "HE",
+   "status": "experimental",
+   "evidence": "none",
+   "defects": [],
+   "blocked_by": [
+    "geometric gate `take_spread`: indeterminate",
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: indeterminate",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "she": {
+   "gloss": "SHE",
+   "status": "experimental",
+   "evidence": "none",
+   "defects": [],
+   "blocked_by": [
+    "geometric gate `take_spread`: indeterminate",
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: indeterminate",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "it": {
+   "gloss": "IT",
+   "status": "experimental",
+   "evidence": "none",
+   "defects": [],
+   "blocked_by": [
+    "geometric gate `take_spread`: indeterminate",
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: indeterminate",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "we": {
+   "gloss": "WE",
+   "status": "experimental",
+   "evidence": "none",
+   "defects": [],
+   "blocked_by": [
+    "geometric gate `take_spread`: indeterminate",
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: indeterminate",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "you_plural": {
+   "gloss": "YOU_PLURAL",
+   "status": "experimental",
+   "evidence": "none",
+   "defects": [],
+   "blocked_by": [
+    "geometric gate `take_spread`: indeterminate",
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: indeterminate",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "they": {
+   "gloss": "THEY",
+   "status": "experimental",
+   "evidence": "none",
+   "defects": [],
+   "blocked_by": [
+    "geometric gate `take_spread`: indeterminate",
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: indeterminate",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "i_help_you": {
+   "gloss": "I_HELP_YOU",
+   "status": "experimental",
+   "evidence": "partial",
+   "defects": [
+    "hand_interpenetration"
+   ],
+   "blocked_by": [
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: fail",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "doubt_is_clear": {
+   "gloss": "DOUBT_IS_CLEAR",
+   "status": "experimental",
+   "evidence": "partial",
+   "defects": [],
+   "blocked_by": [
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: fail",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "i_m_hungry": {
+   "gloss": "IM_HUNGRY",
+   "status": "experimental",
+   "evidence": "none",
+   "defects": [],
+   "blocked_by": [
+    "geometric gate `take_spread`: indeterminate",
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: indeterminate",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "please_come_to_tata_motors": {
+   "gloss": "PLEASE_COME_TO_TATA_MOTORS",
+   "status": "experimental",
+   "evidence": "partial",
+   "defects": [
+    "hand_interpenetration"
+   ],
+   "blocked_by": [
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: fail",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "today_s_lecture": {
+   "gloss": "TODAYS_LECTURE",
+   "status": "experimental",
+   "evidence": "partial",
+   "defects": [],
+   "blocked_by": [
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: fail",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "you_did_a_mistake": {
+   "gloss": "YOU_DID_A_MISTAKE",
+   "status": "experimental",
+   "evidence": "partial",
+   "defects": [],
+   "blocked_by": [
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: fail",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "do_you_have_a_problem": {
+   "gloss": "DO_YOU_HAVE_A_PROBLEM",
+   "status": "experimental",
+   "evidence": "none",
+   "defects": [
+    "hand_not_observed"
+   ],
+   "blocked_by": [
+    "geometric gate `take_spread`: indeterminate",
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: indeterminate",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "you_are_beautuful": {
+   "gloss": "YOU_ARE_BEAUTIFUL",
+   "status": "experimental",
+   "evidence": "none",
+   "defects": [],
+   "blocked_by": [
+    "geometric gate `take_spread`: indeterminate",
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: indeterminate",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "do_you_understand": {
+   "gloss": "DO_YOU_UNDERSTAND",
+   "status": "experimental",
+   "evidence": "none",
+   "defects": [
+    "hand_not_observed"
+   ],
+   "blocked_by": [
+    "geometric gate `take_spread`: indeterminate",
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: indeterminate",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "i_have_a_doubt": {
+   "gloss": "I_HAVE_A_DOUBT",
+   "status": "experimental",
+   "evidence": "none",
+   "defects": [
+    "hand_not_observed"
+   ],
+   "blocked_by": [
+    "geometric gate `take_spread`: indeterminate",
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: indeterminate",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "i_m_sorry": {
+   "gloss": "IM_SORRY",
+   "status": "experimental",
+   "evidence": "none",
+   "defects": [
+    "hand_not_observed"
+   ],
+   "blocked_by": [
+    "geometric gate `take_spread`: indeterminate",
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: indeterminate",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "hospital": {
+   "gloss": "HOSPITAL",
+   "status": "experimental",
+   "evidence": "partial",
+   "defects": [],
+   "blocked_by": [
+    "geometric gate `take_spread`: fail",
+    "geometric gate `hand_repair`: indeterminate",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "market": {
+   "gloss": "MARKET",
+   "status": "experimental",
+   "evidence": "partial",
+   "defects": [],
+   "blocked_by": [
+    "geometric gate `take_spread`: fail",
+    "geometric gate `hand_repair`: indeterminate",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "school": {
+   "gloss": "SCHOOL",
+   "status": "experimental",
+   "evidence": "partial",
+   "defects": [],
+   "blocked_by": [
+    "geometric gate `take_spread`: fail",
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: fail",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "come": {
+   "gloss": "COME",
+   "status": "experimental",
+   "evidence": "partial",
+   "defects": [
+    "hand_not_observed",
+    "handshape_reconstructed"
+   ],
+   "blocked_by": [
+    "geometric gate `take_spread`: fail",
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: fail",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "drink": {
+   "gloss": "DRINK",
+   "status": "experimental",
+   "evidence": "partial",
+   "defects": [
+    "handshape_reconstructed"
+   ],
+   "blocked_by": [
+    "geometric gate `take_spread`: fail",
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: fail",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "eat": {
+   "gloss": "EAT",
+   "status": "experimental",
+   "evidence": "partial",
+   "defects": [
+    "hand_not_observed",
+    "handshape_reconstructed"
+   ],
+   "blocked_by": [
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: fail",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "father": {
+   "gloss": "FATHER",
+   "status": "experimental",
+   "evidence": "partial",
+   "defects": [
+    "hand_not_observed",
+    "handshape_reconstructed"
+   ],
+   "blocked_by": [
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: fail",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "food": {
+   "gloss": "FOOD",
+   "status": "experimental",
+   "evidence": "partial",
+   "defects": [
+    "handshape_reconstructed"
+   ],
+   "blocked_by": [
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: fail",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "friend": {
+   "gloss": "FRIEND",
+   "status": "experimental",
+   "evidence": "partial",
+   "defects": [
+    "hand_interpenetration",
+    "handshape_reconstructed"
+   ],
+   "blocked_by": [
+    "geometric gate `take_spread`: fail",
+    "geometric gate `hand_repair`: indeterminate",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "go": {
+   "gloss": "GO",
+   "status": "experimental",
+   "evidence": "partial",
+   "defects": [
+    "hand_not_observed",
+    "handshape_reconstructed"
+   ],
+   "blocked_by": [
+    "geometric gate `take_spread`: fail",
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: fail",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "goodbye": {
+   "gloss": "GOODBYE",
+   "status": "experimental",
+   "evidence": "partial",
+   "defects": [
+    "hand_interpenetration",
+    "handshape_reconstructed",
+    "motion_discontinuity_after_clearance"
+   ],
+   "blocked_by": [
+    "geometric gate `take_spread`: fail",
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: fail",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "help": {
+   "gloss": "HELP",
+   "status": "experimental",
+   "evidence": "partial",
+   "defects": [
+    "hand_interpenetration",
+    "handshape_reconstructed"
+   ],
+   "blocked_by": [
+    "geometric gate `take_spread`: fail",
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: fail",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "mother": {
+   "gloss": "MOTHER",
+   "status": "experimental",
+   "evidence": "partial",
+   "defects": [
+    "hand_not_observed",
+    "handshape_reconstructed"
+   ],
+   "blocked_by": [
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: fail",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "no": {
+   "gloss": "NO",
+   "status": "experimental",
+   "evidence": "partial",
+   "defects": [
+    "hand_not_observed",
+    "handshape_reconstructed"
+   ],
+   "blocked_by": [
+    "geometric gate `take_spread`: fail",
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: fail",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "please": {
+   "gloss": "PLEASE",
+   "status": "experimental",
+   "evidence": "partial",
+   "defects": [
+    "hand_not_observed",
+    "handshape_reconstructed"
+   ],
+   "blocked_by": [
+    "geometric gate `take_spread`: fail",
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: fail",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "read": {
+   "gloss": "READ",
+   "status": "experimental",
+   "evidence": "partial",
+   "defects": [
+    "handshape_reconstructed"
+   ],
+   "blocked_by": [
+    "geometric gate `take_spread`: fail",
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: fail",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "sister": {
+   "gloss": "SISTER",
+   "status": "experimental",
+   "evidence": "partial",
+   "defects": [
+    "handshape_reconstructed"
+   ],
+   "blocked_by": [
+    "geometric gate `take_spread`: fail",
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: fail",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "sit": {
+   "gloss": "SIT",
+   "status": "experimental",
+   "evidence": "partial",
+   "defects": [
+    "handshape_reconstructed"
+   ],
+   "blocked_by": [
+    "geometric gate `take_spread`: fail",
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: fail",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "sorry": {
+   "gloss": "SORRY",
+   "status": "experimental",
+   "evidence": "partial",
+   "defects": [
+    "handshape_reconstructed"
+   ],
+   "blocked_by": [
+    "geometric gate `take_spread`: fail",
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: fail",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "stop": {
+   "gloss": "STOP",
+   "status": "experimental",
+   "evidence": "partial",
+   "defects": [
+    "handshape_reconstructed"
+   ],
+   "blocked_by": [
+    "geometric gate `take_spread`: fail",
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: fail",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "student": {
+   "gloss": "STUDENT",
+   "status": "experimental",
+   "evidence": "partial",
+   "defects": [
+    "handshape_reconstructed"
+   ],
+   "blocked_by": [
+    "geometric gate `take_spread`: fail",
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: fail",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "tea": {
+   "gloss": "TEA",
+   "status": "experimental",
+   "evidence": "partial",
+   "defects": [
+    "handshape_reconstructed"
+   ],
+   "blocked_by": [
+    "geometric gate `take_spread`: fail",
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: fail",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "teacher": {
+   "gloss": "TEACHER",
+   "status": "experimental",
+   "evidence": "partial",
+   "defects": [
+    "handshape_reconstructed"
+   ],
+   "blocked_by": [
+    "geometric gate `take_spread`: fail",
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: fail",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "today": {
+   "gloss": "TODAY",
+   "status": "experimental",
+   "evidence": "partial",
+   "defects": [
+    "handshape_reconstructed"
+   ],
+   "blocked_by": [
+    "geometric gate `take_spread`: fail",
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: fail",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "water": {
+   "gloss": "WATER",
+   "status": "experimental",
+   "evidence": "partial",
+   "defects": [
+    "handshape_reconstructed"
+   ],
+   "blocked_by": [
+    "geometric gate `take_spread`: fail",
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: fail",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "what": {
+   "gloss": "WHAT",
+   "status": "experimental",
+   "evidence": "partial",
+   "defects": [
+    "handshape_reconstructed"
+   ],
+   "blocked_by": [
+    "geometric gate `take_spread`: fail",
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: fail",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "where": {
+   "gloss": "WHERE",
+   "status": "experimental",
+   "evidence": "partial",
+   "defects": [
+    "handshape_reconstructed"
+   ],
+   "blocked_by": [
+    "geometric gate `take_spread`: fail",
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: fail",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "write": {
+   "gloss": "WRITE",
+   "status": "experimental",
+   "evidence": "partial",
+   "defects": [
+    "hand_interpenetration",
+    "handshape_reconstructed"
+   ],
+   "blocked_by": [
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: fail",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "yes": {
+   "gloss": "YES",
+   "status": "experimental",
+   "evidence": "partial",
+   "defects": [
+    "handshape_reconstructed"
+   ],
+   "blocked_by": [
+    "geometric gate `hand_repair`: indeterminate",
+    "geometric gate `beats_best_take`: fail",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "brother": {
+   "gloss": "BROTHER",
+   "status": "experimental",
+   "evidence": "partial",
+   "defects": [
+    "hand_not_observed"
+   ],
+   "blocked_by": [
+    "geometric gate `take_spread`: indeterminate",
+    "geometric gate `beats_best_take`: indeterminate",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "home": {
+   "gloss": "HOME",
+   "status": "experimental",
+   "evidence": "partial",
+   "defects": [],
+   "blocked_by": [
+    "geometric gate `take_spread`: indeterminate",
+    "geometric gate `hand_repair`: fail",
+    "geometric gate `beats_best_take`: indeterminate",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "stand": {
+   "gloss": "STAND",
+   "status": "experimental",
+   "evidence": "partial",
+   "defects": [],
+   "blocked_by": [
+    "geometric gate `take_spread`: indeterminate",
+    "geometric gate `hand_repair`: fail",
+    "geometric gate `beats_best_take`: indeterminate",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  },
+  "when": {
+   "gloss": "WHEN",
+   "status": "experimental",
+   "evidence": "partial",
+   "defects": [
+    "hand_not_observed"
+   ],
+   "blocked_by": [
+    "geometric gate `take_spread`: indeterminate",
+    "geometric gate `beats_best_take`: indeterminate",
+    "no linguistic review on record"
+   ],
+   "structural_defect_count": 0,
+   "linguistic": "unreviewed"
+  }
+ }
+}

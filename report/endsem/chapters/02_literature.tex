@@ -1,0 +1,24 @@
+\chapter{Literature review}\label{ch:lit}
+
+This chapter places the project against existing work and names the building blocks it reuses. The aim is to be accurate about what is established and what is this project's own engineering.
+
+\section{Sign languages and \isl}
+Sign languages are full natural languages with their own phonology, grammar and word order, a view established by Stokoe's structural analysis of American Sign Language in 1960~\cite{stokoe1960} and developed since for many sign languages. Zeshan's typological outline of Indo-Pakistani Sign Language~\cite{zeshan2003} documents a grammar that differs markedly from English: word order is topic-first, and there is neither a copula nor an article system. This is why a word-for-word mapping from English text to signs is inadequate, and it is the constraint the gloss-selection stage in Chapter~\ref{ch:method} has to respect. It is also the reason this project does \emph{not} invent grammar rules of its own: where \isl{} grammar is not established by a source the team can cite, the system keeps the source order and says so.
+
+\section{Signing avatars}
+Rendering sign language with animated 3D avatars is an established line of work; the study of signing avatars and their comprehensibility by Kipp, Heloir and Nguyen~\cite{kipp2011} is representative. Broadly, systems either animate from a symbolic notation of each sign or replay captured or authored motion. This project takes the captured-motion route and concentrates on making inexpensive single-camera capture usable. An industry reference architecture for text-to-sign generation on a cloud platform was also read and compared with this system's design (recorded in the project's documentation).
+
+\section{Monocular motion capture}
+Extracting body and hand pose from ordinary video has become practical with learned landmark detectors; this project uses Google's MediaPipe framework~\cite{mediapipe2019}. Such detectors give per-frame joint estimates but only weak depth from a single camera, which is the root cause of several corrections described in Chapter~\ref{ch:method}. A second consequence, found during the dataset work of this period, is that the detector emits a joint for every frame whether or not it saw one: an occluded or out-of-frame joint arrives as a plausible-looking prior and not as a gap, so the framing of the source video, rather than a tunable threshold, decides whether a clip is usable.
+
+\section{Parametric body models}
+Parametric human models represent body shape and pose compactly. SMPL~\cite{smpl2015} covers the body; SMPL-X~\cite{smplx2019} extends it with articulated hands and a face, which is directly relevant to signing. This project uses SMPL-X only as an alternative body to render on, driven by the same captured motion, not as a fitting target.
+
+\section{Time alignment, averaging and rendering}
+Dynamic Time Warping, introduced by Sakoe and Chiba for speech recognition~\cite{sakoe1978}, supplies a distance and a correspondence between two sequences that run at different speeds. DTW Barycenter Averaging, due to Petitjean, Ketterlin and Gan\c{c}arski~\cite{petitjean2011}, builds on it to estimate a single representative sequence for a set of them. Orientations are averaged by the quaternion method of Markley and colleagues~\cite{markley2007}, which returns a valid rotation rather than an arithmetic mean of coordinates. The runtime renders in the browser with three.js; avatars use the glTF skinning model, with the shipping avatar in the VRM humanoid format.
+
+\section{Speech recognition for lectures}
+The lecture mode relies on Whisper~\cite{whisper2023}, an encoder--decoder speech-recognition model trained on a large amount of weakly supervised multilingual audio, run through the CTranslate2-based \code{faster-whisper} implementation. Whisper is designed for audio windows of about thirty seconds, so long recordings are transcribed piecewise; where the pieces are cut matters, because a cut in the middle of a word loses or duplicates it. Section~\ref{sec:lecture} describes how this project cuts at pauses.
+
+\section{Indian Sign Language data}
+Datasets for \isl{} have begun to appear. The INCLUDE dataset~\cite{include2020} provides isolated signs filmed full-body; the other sources in the 40-word corpus used in this project (a CISLR-derived and an ISL500-derived part) are filmed closer to the upper body. As Chapter~\ref{ch:results} shows, this difference in framing, not the number of clips, determined how many of the signs in the provider's corpus could be used.

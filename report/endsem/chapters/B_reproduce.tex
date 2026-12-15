@@ -1,0 +1,24 @@
+\chapter{Reproducing the system}\label{app:repro}
+
+The system is four processes, each started from the project root. The first three serve the learning page; the fourth is the local Sign Training Studio. A local language model (Ollama) must be running for the language-model proposals; without it the translator falls back to its rules.
+
+\begin{itemize}
+\item \textbf{Front end} (serves the avatar and learning pages):\\
+\code{npm --prefix frontend run dev}, then open \code{http://localhost:5173/learn.html}.
+\item \textbf{Gloss backend:}\\
+\code{python -m uvicorn backend.app:app --port 8000}
+\item \textbf{Lecture service:}\\
+\code{.venv/Scripts/python -m uvicorn lecture.app:app --port 8002}
+\item \textbf{Sign Training Studio} (local only):\\
+\code{python -m offline.studio.server}
+\end{itemize}
+
+The Studio tab appears on the learning page only when the Studio service answers its health check. The environment variable \code{GLOSS\_PIPELINE=legacy} restores the original translator; the lecture limits are set with \code{LECTURE\_MAX\_DURATION\_S} and \code{LECTURE\_MAX\_UPLOAD\_MB}.
+
+\paragraph{Tests.}
+\begin{itemize}
+\item \code{python -m unittest tests.test\_semantic\_gloss tests.test\_studio tests.test\_lecture\_long -v}
+\item \code{npx tsc --noEmit} (from \code{frontend/}), and \code{npm --prefix frontend test}.
+\end{itemize}
+
+\paragraph{Measuring coverage.} \code{python offline/tools/coverage.py transcript.json} reports word coverage and the share of segments matched on pronouns alone.

@@ -123,7 +123,14 @@ function loadClip(sign: string) {
   const d = JSON.parse(fs.readFileSync(path.join(CLIPS, `${sign}.json`), 'utf8'));
   return d.frames.map((f: any) => {
     const o: Record<string, [number, number, number]> = {};
-    for (const [k, v] of Object.entries<any>(f.joints)) o[k] = [v[0], v[1], v[2]];
+    // `null` is the schema's way of saying a joint is ABSENT, which a
+    // one-handed sign uses for its idle hand. SkeletonStream handles it; this
+    // loader is a simplified stand-in and predates any clip that used it.
+    // Omitted rather than zeroed: [0,0,0] is a position, and the clearance
+    // pass would read a whole hand sitting on the root.
+    for (const [k, v] of Object.entries<any>(f.joints)) {
+      if (v) o[k] = [v[0], v[1], v[2]];
+    }
     return o;
   });
 }
@@ -145,7 +152,50 @@ function play(sign: string, handClearance: number | 'auto', armIK = true) {
   const rt = new SkeletonRetargeter({ fingerMode: 'full', fingerSmoothing: 0.9, armIK, handClearance });
   rt.captureRest(vrm);
 
+  /*
+   * The pass does not measure bones alone.
+   *
+   * `SkeletonRetargeter` extends each DISTAL bone by its own rest length to
+   * reach a fingertip, because "the tips are what actually meet first", and
+   * runs the clearance test over bones AND tips. Measuring bones only makes
+   * every distance here larger than the one the pass acts on -- which is how
+   * `i_m_hungry` came to look like a sign the pass moved without a collision.
+   *
+   * The tip is reconstructed the same way: the distal's rest offset from its
+   * parent, rotated into the posed frame. Both figures are returned so a test
+   * can ask the question it actually means.
+   */
+  const TIPS = [
+    V.LeftThumbDistal, V.LeftIndexDistal, V.LeftMiddleDistal, V.LeftRingDistal, V.LeftLittleDistal,
+    V.RightThumbDistal, V.RightIndexDistal, V.RightMiddleDistal, V.RightRingDistal, V.RightLittleDistal,
+  ].filter((b) => nodes.has(b));
+  const restOffset = new Map<string, THREE.Vector3>();
+  for (const b of TIPS) {
+    const self = nodes.get(b)!;
+    const par = self.parent;
+    if (par) {
+      restOffset.set(b, self.getWorldPosition(new THREE.Vector3())
+        .sub(par.getWorldPosition(new THREE.Vector3())).divideScalar(span));
+    }
+  }
+  const withTips = (bones: string[]): THREE.Vector3[] => {
+    const out: THREE.Vector3[] = [];
+    for (const b of bones) {
+      const node = nodes.get(b)!;
+      const here = at(b);
+      out.push(here);
+      const off = restOffset.get(b);
+      if (off) {
+        out.push(here.clone().add(
+          off.clone().applyQuaternion(node.getWorldQuaternion(new THREE.Quaternion()))));
+      }
+    }
+    return out;
+  };
+
   const closest: number[] = [];
+  const closestWithTips: number[] = [];
+  const needed: number[] = [];
   const wrists: THREE.Vector3[][] = [];
   const fingerLocal: THREE.Quaternion[][] = [];
   const handWorld: THREE.Quaternion[][] = [];
@@ -157,6 +207,16 @@ function play(sign: string, handClearance: number | 'auto', armIK = true) {
       for (const b of R) min = Math.min(min, pa.distanceTo(at(b)));
     }
     closest.push(min);
+    let minTip = Infinity;
+    const leftPts = withTips(L);
+    const rightPts = withTips(R);
+    for (const pa of leftPts) for (const pb of rightPts) minTip = Math.min(minTip, pa.distanceTo(pb));
+    closestWithTips.push(minTip);
+    const ax = new THREE.Vector3();
+    const c = rt.clearanceUnits;
+    needed.push(c > 0 && closestPairAxis(leftPts, rightPts, c, ax)
+      ? pushToClear(leftPts, rightPts, ax, c, 10)
+      : 0);
     wrists.push([at(V.LeftHand), at(V.RightHand)]);
     handWorld.push([V.LeftHand, V.RightHand].map((b) => nodes.get(b)!.getWorldQuaternion(new THREE.Quaternion())));
     fingerLocal.push(
@@ -164,7 +224,12 @@ function play(sign: string, handClearance: number | 'auto', armIK = true) {
         .map((b) => nodes.get(b)!.quaternion.clone()),
     );
   }
-  return { closest, wrists, fingerLocal, handWorld, span };
+  // What the pass itself aims for, and what each frame would need to reach it
+  // if nothing capped the push. Computed with a fresh per-frame axis rather
+  // than the retargeter's smoothed one, so it is an estimate -- but a close
+  // one, and enough to answer whether a sign is asking for more than the cap.
+  return { closest, closestWithTips, wrists, fingerLocal, handWorld, span,
+           clearance: rt.clearanceUnits, needed };
 }
 
 /**
@@ -185,6 +250,9 @@ function play(sign: string, handClearance: number | 'auto', armIK = true) {
  */
 const OVERLAP = 0.034;
 
+/** Mirrors MAX_CLEARANCE_PUSH in SkeletonRetargeter; used only in messages. */
+const MAX_PUSH = 0.09;
+
 /**
  * The distance the pass actually aims for — 1.35 knuckle pitches.
  *
@@ -204,27 +272,116 @@ test('no sign leaves the two hands inside each other', () => {
   for (const sign of SIGNS) {
     const on = play(sign, 'auto');
     const frames = on.closest.filter((d) => d < OVERLAP).length;
-    if (frames > 0) bad.push(`${sign}: ${frames} frames, closest ${(on.closest.reduce((a, b) => Math.min(a, b)) * on.span * 100).toFixed(1)}cm`);
+    if (frames > 0) {
+      // Report whether the pass ran out of room. `needed` is the push the
+      // clip asks for with no cap; if it exceeds MAX_CLEARANCE_PUSH the
+      // residual overlap is the cap biting, not the solver failing, and the
+      // two call for different fixes.
+      // From the AUTO run: how much push is STILL required after the pass did
+      // its work, i.e. how far short it fell. Reading it from the off run
+      // measures nothing -- clearanceUnits is 0 when the pass is disabled, so
+      // the estimate is identically zero.
+      const want = Math.max(...on.needed);
+      bad.push(`${sign}: ${frames} frames, closest `
+        + `${(Math.min(...on.closest) * on.span * 100).toFixed(1)}cm, `
+        + `needs ${(want * on.span * 100).toFixed(1)}cm of push `
+        + `(cap ${(MAX_PUSH * on.span * 100).toFixed(1)}cm)`);
+    }
   }
   assert.deepEqual(bad, [], 'hands interpenetrate');
 });
 
 test('the clips that collided are the only ones that move', () => {
-  // WE, THANK_YOU and ALRIGHT are the three that overlap; every other sign must
-  // come out bit-identical, so a collision fix cannot quietly reshape the rest.
+  // A sign with no collision must come out bit-identical, so a collision fix
+  // cannot quietly reshape the rest of the corpus.
+  //
+  // This used to also assert the collided set was exactly
+  // ['alright', 'thank_you', 'we'] -- a snapshot of a seventeen-sign corpus.
+  // `SIGNS` is read from public/skeleton at run time, so the corpus grew to
+  // twenty-five and the snapshot could only ever go stale; `i_help_you` and
+  // `please_come_to_tata_motors` collide too and are not defects. The list is
+  // reported rather than pinned, and what is ASSERTED is the invariant that
+  // does not depend on which signs happen to exist.
   const moved: string[] = [];
   const collided: string[] = [];
   for (const sign of SIGNS) {
     const off = play(sign, 0);
     const on = play(sign, 'auto');
     // ENGAGES, not OVERLAP: this asks which signs the pass TOUCHES.
-    if (off.closest.some((d) => d < ENGAGES)) collided.push(sign);
+    //
+    // And TIPS, not bones. The pass extends each distal bone to a fingertip and
+    // tests over bones AND tips, because the tips meet first; measuring bones
+    // alone asks a different question and gets a systematically larger answer.
+    // `i_m_hungry` reads 0.0569 between bones and 0.0260 between tips against a
+    // 0.045 clearance -- so it genuinely collides, the pass was right to move
+    // it, and the mismatch was in this measurement.
+    if (off.closestWithTips.some((d) => d < ENGAGES)) collided.push(sign);
     const shift = Math.max(...off.wrists.map((w, i) =>
       Math.max(w[0].distanceTo(on.wrists[i][0]), w[1].distanceTo(on.wrists[i][1]))));
     if (shift > 1e-12) moved.push(sign);
   }
-  assert.deepEqual(collided.sort(), ['alright', 'thank_you', 'we']);
-  assert.deepEqual(moved.sort(), collided.sort(), 'a sign with no collision was altered');
+  assert.ok(collided.length > 0, 'no sign collides at all — the pass is untested');
+  // On failure, say HOW CLOSE the offending signs came. ENGAGES is a hardcoded
+  // approximation of a clearance the pass derives from the rig, so a sign just
+  // above it is a stale constant while one far above it is a real defect, and
+  // the message should not leave the reader guessing which.
+  const detail = moved
+    .filter((m) => !collided.includes(m))
+    .map((m) => {
+      const off = play(m, 0);
+      const on = play(m, 'auto');
+      const shift = Math.max(...off.wrists.map((w, i) =>
+        Math.max(w[0].distanceTo(on.wrists[i][0]), w[1].distanceTo(on.wrists[i][1]))));
+      return m + ' bones ' + Math.min(...off.closest).toFixed(4)
+        + ' tips ' + Math.min(...off.closestWithTips).toFixed(4)
+        + ' vs ENGAGES ' + ENGAGES + ', wrist shifted ' + shift.toExponential(2);
+    });
+  assert.deepEqual(moved.sort(), collided.sort(),
+    'a sign with no collision was altered' + (detail.length ? ' — ' + detail.join('; ') : ''));
+});
+
+test('a pair already clear is never pushed', () => {
+  // The logic claim behind the whole pass: it acts on contact and nothing else.
+  // Random point sets whose every pair is beyond the clearance must return
+  // EXACTLY zero -- not "small", zero -- because the caller treats any positive
+  // delta as a reason to rebuild both arms.
+  const clearance = 0.05;
+  const axis = new THREE.Vector3();
+  for (let trial = 0; trial < 2000; trial++) {
+    // Two clusters placed far enough apart that no pair can be within
+    // `clearance`, whatever the random jitter does.
+    const gap = clearance * 3 + Math.random() * clearance;
+    const jitter = () => new THREE.Vector3(
+      Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).multiplyScalar(clearance * 0.5);
+    const left = Array.from({ length: 6 }, () => jitter().add(new THREE.Vector3(gap, 0, 0)));
+    const right = Array.from({ length: 6 }, () => jitter());
+    let worst = Infinity;
+    for (const a of left) for (const b of right) worst = Math.min(worst, a.distanceTo(b));
+    if (worst < clearance) continue; // construction failed; not this test's case
+    axis.set(1, 0, 0);
+    const delta = pushToClear(left, right, axis, clearance, 0.1);
+    assert.equal(delta, 0, `pushed ${delta} apart when the closest pair was already ${worst}`);
+  }
+});
+
+test('a sign whose hands stay clear comes out bit-identical', () => {
+  // The corpus-level form of the same claim, measured the way the pass
+  // measures: tips included. A sign that never comes within the clearance must
+  // not move at all -- 1e-9 of hip->head is half a micron on this avatar, which
+  // is float noise, not motion.
+  const clear: string[] = [];
+  for (const sign of SIGNS) {
+    const off = play(sign, 0);
+    if (Math.min(...off.closestWithTips) <= ENGAGES) continue;
+    clear.push(sign);
+    const on = play(sign, 'auto');
+    const shift = Math.max(...off.wrists.map((w, i) =>
+      Math.max(w[0].distanceTo(on.wrists[i][0]), w[1].distanceTo(on.wrists[i][1]))));
+    assert.ok(shift < 1e-9,
+      `${sign} never came within ${ENGAGES} (closest ${Math.min(...off.closestWithTips).toFixed(4)}) `
+      + `yet its wrist moved ${shift.toExponential(2)}`);
+  }
+  assert.ok(clear.length >= 10, `only ${clear.length} signs stay clear — is the corpus right?`);
 });
 
 test('the handshape and the palm facing survive untouched', () => {
@@ -257,7 +414,28 @@ test('separating the hands does not make them judder', () => {
       Math.max(...r.slice(1).map((w, i) => w[k].distanceTo(r[i][k])));
     for (const k of [0, 1]) {
       const grew = worstStep(on.wrists, k) - worstStep(off.wrists, k);
-      assert.ok(grew < 0.003, `${sign} arm ${k} step grew by ${(grew * 100).toFixed(3)}% of hip→head`);
+      // Say WHERE it grew and what the pass was doing there. A step that
+      // jumps on one frame is the push switching on or off; one spread over
+      // many is the push tracking a moving hand, and they are different
+      // problems.
+      let at = -1;
+      let worst = 0;
+      for (let i = 1; i < on.wrists.length; i++) {
+        const d = on.wrists[i][k].distanceTo(on.wrists[i - 1][k])
+                - off.wrists[i][k].distanceTo(off.wrists[i - 1][k]);
+        if (d > worst) { worst = d; at = i; }
+      }
+      // Is the pass even active around the worst frame? The displacement
+      // between the corrected and uncorrected wrist says so directly; a
+      // step where that displacement is flat is not this pass's doing.
+      const disp = (i: number) => (i >= 0 && i < on.wrists.length)
+        ? on.wrists[i][k].distanceTo(off.wrists[i][k]) : NaN;
+      const around = [-2, -1, 0, 1, 2]
+        .map((d) => `${at + d}:${(disp(at + d) * 100).toFixed(3)}`).join(' ');
+      assert.ok(grew < 0.003,
+        `${sign} arm ${k} step grew by ${(grew * 100).toFixed(3)}% of hip→head, `
+        + `worst at frame ${at} (+${(worst * 100).toFixed(3)}%), `
+        + `on-vs-off displacement around it [${around}]`);
     }
   }
 });

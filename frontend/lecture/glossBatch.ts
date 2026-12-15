@@ -36,8 +36,6 @@ const BATCH_SIZE = 16;
 /** Matches the server ceiling; a longer wait only delays giving up. */
 const TIMEOUT_MS = 60_000;
 
-const BY_GLOSS = new Map(SIGN_LIBRARY.map((e) => [e.gloss, e]));
-const VOCABULARY = SIGN_LIBRARY.map((e) => ({ gloss: e.gloss, words: e.words }));
 
 export interface BatchProgress {
   /** Segments translated so far, and the total to do. */
@@ -62,6 +60,9 @@ export async function translateTranscript(
   signal?: AbortSignal,
 ): Promise<void> {
   let improved = 0;
+  // Read once per transcript, at call time: the library can grow at runtime.
+  const BY_GLOSS = new Map(SIGN_LIBRARY.map((e) => [e.gloss, e]));
+  const VOCABULARY = SIGN_LIBRARY.map((e) => ({ gloss: e.gloss, words: e.words }));
 
   for (let from = 0; from < texts.length; from += BATCH_SIZE) {
     if (signal?.aborted) return;

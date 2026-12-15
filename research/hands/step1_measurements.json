@@ -1,0 +1,288 @@
+{
+  "_config": {
+    "hand_confidence": 0.3,
+    "vis_thresh": 0.4,
+    "crop_size": 512,
+    "hand_spread_scale": 2.8,
+    "forearm_scale": 0.75,
+    "wrist_tol": 0.35,
+    "stride": 2
+  },
+  "clips": {
+    "this_is_my_laptop/C7787": {
+      "frames_analysed": 120,
+      "full_frame_both_pct": 18.3,
+      "crop_both_accepted_pct": 10.8,
+      "left": {
+        "wrist_visible_pct": 97.5,
+        "box_formed_pct": 97.5,
+        "box_from_hand_points_pct": 92.5,
+        "box_from_forearm_pct": 5.0,
+        "crop_returned_hand_pct": 12.5,
+        "accepted_pct": 11.7,
+        "rejected_far_pct": 0.8,
+        "rejected_handedness_pct": 0.0,
+        "wrist_err_median": 0.0919,
+        "wrist_err_p90": 0.1997,
+        "handedness_score_median": 0.999,
+        "handedness_labels": {
+          "left": 15
+        }
+      },
+      "right": {
+        "wrist_visible_pct": 99.2,
+        "box_formed_pct": 99.2,
+        "box_from_hand_points_pct": 98.3,
+        "box_from_forearm_pct": 0.8,
+        "crop_returned_hand_pct": 41.7,
+        "accepted_pct": 40.0,
+        "rejected_far_pct": 1.7,
+        "rejected_handedness_pct": 0.0,
+        "wrist_err_median": 0.1963,
+        "wrist_err_p90": 0.2635,
+        "handedness_score_median": 0.992,
+        "handedness_labels": {
+          "right": 49,
+          "left": 1
+        }
+      },
+      "role": "blocked"
+    },
+    "this_is_my_laptop/C7788": {
+      "frames_analysed": 108,
+      "full_frame_both_pct": 23.1,
+      "crop_both_accepted_pct": 11.1,
+      "left": {
+        "wrist_visible_pct": 97.2,
+        "box_formed_pct": 97.2,
+        "box_from_hand_points_pct": 93.5,
+        "box_from_forearm_pct": 3.7,
+        "crop_returned_hand_pct": 13.0,
+        "accepted_pct": 12.0,
+        "rejected_far_pct": 0.9,
+        "rejected_handedness_pct": 0.0,
+        "wrist_err_median": 0.1051,
+        "wrist_err_p90": 0.1632,
+        "handedness_score_median": 0.998,
+        "handedness_labels": {
+          "left": 14
+        }
+      },
+      "right": {
+        "wrist_visible_pct": 98.1,
+        "box_formed_pct": 98.1,
+        "box_from_hand_points_pct": 96.3,
+        "box_from_forearm_pct": 1.9,
+        "crop_returned_hand_pct": 33.3,
+        "accepted_pct": 32.4,
+        "rejected_far_pct": 0.9,
+        "rejected_handedness_pct": 0.0,
+        "wrist_err_median": 0.1379,
+        "wrist_err_p90": 0.2501,
+        "handedness_score_median": 0.99,
+        "handedness_labels": {
+          "right": 35,
+          "left": 1
+        }
+      },
+      "role": "blocked"
+    },
+    "this_is_my_laptop/C7789": {
+      "frames_analysed": 132,
+      "full_frame_both_pct": 19.7,
+      "crop_both_accepted_pct": 10.6,
+      "left": {
+        "wrist_visible_pct": 98.5,
+        "box_formed_pct": 98.5,
+        "box_from_hand_points_pct": 94.7,
+        "box_from_forearm_pct": 3.8,
+        "crop_returned_hand_pct": 11.4,
+        "accepted_pct": 10.6,
+        "rejected_far_pct": 0.8,
+        "rejected_handedness_pct": 0.0,
+        "wrist_err_median": 0.138,
+        "wrist_err_p90": 0.1928,
+        "handedness_score_median": 0.999,
+        "handedness_labels": {
+          "left": 15
+        }
+      },
+      "right": {
+        "wrist_visible_pct": 99.2,
+        "box_formed_pct": 99.2,
+        "box_from_hand_points_pct": 98.5,
+        "box_from_forearm_pct": 0.8,
+        "crop_returned_hand_pct": 32.6,
+        "accepted_pct": 32.6,
+        "rejected_far_pct": 0.0,
+        "rejected_handedness_pct": 0.0,
+        "wrist_err_median": 0.1489,
+        "wrist_err_p90": 0.2519,
+        "handedness_score_median": 0.994,
+        "handedness_labels": {
+          "right": 42,
+          "left": 1
+        }
+      },
+      "role": "blocked"
+    },
+    "this_is_my_laptop/C7790": {
+      "frames_analysed": 144,
+      "full_frame_both_pct": 18.1,
+      "crop_both_accepted_pct": 13.2,
+      "left": {
+        "wrist_visible_pct": 96.5,
+        "box_formed_pct": 96.5,
+        "box_from_hand_points_pct": 96.5,
+        "box_from_forearm_pct": 0.0,
+        "crop_returned_hand_pct": 15.3,
+        "accepted_pct": 14.6,
+        "rejected_far_pct": 0.7,
+        "rejected_handedness_pct": 0.0,
+        "wrist_err_median": 0.0805,
+        "wrist_err_p90": 0.2715,
+        "handedness_score_median": 0.999,
+        "handedness_labels": {
+          "left": 21,
+          "right": 1
+        }
+      },
+      "right": {
+        "wrist_visible_pct": 99.3,
+        "box_formed_pct": 99.3,
+        "box_from_hand_points_pct": 96.5,
+        "box_from_forearm_pct": 2.8,
+        "crop_returned_hand_pct": 34.0,
+        "accepted_pct": 33.3,
+        "rejected_far_pct": 0.7,
+        "rejected_handedness_pct": 0.0,
+        "wrist_err_median": 0.1356,
+        "wrist_err_p90": 0.1994,
+        "handedness_score_median": 0.994,
+        "handedness_labels": {
+          "right": 48,
+          "left": 1
+        }
+      },
+      "role": "blocked"
+    },
+    "this_is_my_laptop/C7791": {
+      "frames_analysed": 108,
+      "full_frame_both_pct": 31.5,
+      "crop_both_accepted_pct": 16.7,
+      "left": {
+        "wrist_visible_pct": 92.6,
+        "box_formed_pct": 92.6,
+        "box_from_hand_points_pct": 88.0,
+        "box_from_forearm_pct": 4.6,
+        "crop_returned_hand_pct": 17.6,
+        "accepted_pct": 16.7,
+        "rejected_far_pct": 0.9,
+        "rejected_handedness_pct": 0.0,
+        "wrist_err_median": 0.0962,
+        "wrist_err_p90": 0.178,
+        "handedness_score_median": 0.999,
+        "handedness_labels": {
+          "right": 1,
+          "left": 18
+        }
+      },
+      "right": {
+        "wrist_visible_pct": 97.2,
+        "box_formed_pct": 97.2,
+        "box_from_hand_points_pct": 93.5,
+        "box_from_forearm_pct": 3.7,
+        "crop_returned_hand_pct": 46.3,
+        "accepted_pct": 46.3,
+        "rejected_far_pct": 0.0,
+        "rejected_handedness_pct": 0.0,
+        "wrist_err_median": 0.1386,
+        "wrist_err_p90": 0.2298,
+        "handedness_score_median": 0.994,
+        "handedness_labels": {
+          "right": 48,
+          "left": 2
+        }
+      },
+      "role": "blocked"
+    },
+    "doubt_is_clear/C7848": {
+      "frames_analysed": 96,
+      "full_frame_both_pct": 99.0,
+      "crop_both_accepted_pct": 93.8,
+      "left": {
+        "wrist_visible_pct": 100.0,
+        "box_formed_pct": 100.0,
+        "box_from_hand_points_pct": 100.0,
+        "box_from_forearm_pct": 0.0,
+        "crop_returned_hand_pct": 96.9,
+        "accepted_pct": 96.9,
+        "rejected_far_pct": 0.0,
+        "rejected_handedness_pct": 0.0,
+        "wrist_err_median": 0.055,
+        "wrist_err_p90": 0.0921,
+        "handedness_score_median": 0.999,
+        "handedness_labels": {
+          "left": 93
+        }
+      },
+      "right": {
+        "wrist_visible_pct": 100.0,
+        "box_formed_pct": 100.0,
+        "box_from_hand_points_pct": 100.0,
+        "box_from_forearm_pct": 0.0,
+        "crop_returned_hand_pct": 99.0,
+        "accepted_pct": 96.9,
+        "rejected_far_pct": 2.1,
+        "rejected_handedness_pct": 0.0,
+        "wrist_err_median": 0.0547,
+        "wrist_err_p90": 0.0959,
+        "handedness_score_median": 0.992,
+        "handedness_labels": {
+          "right": 94,
+          "left": 1
+        }
+      },
+      "role": "control"
+    },
+    "doubt_is_clear/C7849": {
+      "frames_analysed": 108,
+      "full_frame_both_pct": 98.1,
+      "crop_both_accepted_pct": 88.0,
+      "left": {
+        "wrist_visible_pct": 100.0,
+        "box_formed_pct": 100.0,
+        "box_from_hand_points_pct": 100.0,
+        "box_from_forearm_pct": 0.0,
+        "crop_returned_hand_pct": 94.4,
+        "accepted_pct": 94.4,
+        "rejected_far_pct": 0.0,
+        "rejected_handedness_pct": 0.0,
+        "wrist_err_median": 0.0416,
+        "wrist_err_p90": 0.0936,
+        "handedness_score_median": 0.998,
+        "handedness_labels": {
+          "left": 102
+        }
+      },
+      "right": {
+        "wrist_visible_pct": 100.0,
+        "box_formed_pct": 100.0,
+        "box_from_hand_points_pct": 100.0,
+        "box_from_forearm_pct": 0.0,
+        "crop_returned_hand_pct": 90.7,
+        "accepted_pct": 90.7,
+        "rejected_far_pct": 0.0,
+        "rejected_handedness_pct": 0.0,
+        "wrist_err_median": 0.0546,
+        "wrist_err_p90": 0.0828,
+        "handedness_score_median": 0.997,
+        "handedness_labels": {
+          "right": 96,
+          "left": 2
+        }
+      },
+      "role": "control"
+    }
+  }
+}

@@ -19,6 +19,10 @@ import { GLTFLoader, OrbitControls } from 'three-stdlib';
 import { translateToSigns } from '../signer/glossTranslate';
 import { knownPhrases, type SignEntry } from '../signer/SignLibrary';
 import { PlaybackSpeedControl } from '../ui/PlaybackSpeedControl';
+import {
+  applyAppearance, isDressed, HAIR_COLOURS, SHIRT_COLOURS, SKIN_TONES,
+  type AppearanceConfig,
+} from './appearance';
 
 const app = document.getElementById('app')!;
 const hudSign = document.getElementById('signName')!;
@@ -118,11 +122,44 @@ const showMsg = (html: string | null) => {
 };
 const setSpeed = () => { if (mixer) mixer.timeScale = playbackRate; };
 
-function loadGlb(slug: string): Promise<{ scene: THREE.Object3D; animations: THREE.AnimationClip[] }> {
+interface LoadedGlb {
+  scene: THREE.Object3D;
+  animations: THREE.AnimationClip[];
+  parser?: { json?: { animations?: { extras?: { restPad?: { head: number; tail: number } } }[] } };
+}
+
+function loadGlb(slug: string): Promise<LoadedGlb> {
   return new Promise((res, rej) => loader.load(`/smplx/${slug}.glb`, res as never, undefined, rej));
 }
 
+/** Frame rate of the baked animation, from its own sample spacing. */
+function fpsOf(gltf: LoadedGlb): number {
+  const track = gltf.animations[0]?.tracks?.[0];
+  if (!track || track.times.length < 2) return 25;
+  return 1 / (track.times[1] - track.times[0]);
+}
+
+/**
+ * Frames of rest ramp baked at each end of this clip, or null.
+ *
+ * three.js copies glTF `extras` onto nodes and materials but not onto an
+ * AnimationClip, so this reads the raw glTF JSON the parser kept.
+ */
+function restPadOf(gltf: LoadedGlb): { head: number; tail: number } | null {
+  return gltf.parser?.json?.animations?.[0]?.extras?.restPad ?? null;
+}
+
+// Rest belongs to the UTTERANCE: the head ramp plays only on the first sign of a
+// sentence and the tail ramp only on the last, so the hands drop once at the end
+// rather than between every word.
+let restPad: { head: number; tail: number } | null = null;
+let clipFps = 25;
+let endTime = Infinity;
+let advanced = false;
+
 function onFinished() {
+  if (advanced) return;      // the manual early stop and the mixer event both land here
+  advanced = true;
   qIndex += 1;
   if (qIndex < queue.length) playNext(token);
   else signing = false;   // sequence done — hold the last pose, clear the caption
@@ -143,10 +180,20 @@ function playNext(myToken: number) {
     capWordEl.textContent = item.word;
     capGlossEl.textContent = item.gloss;
     signing = true;
+    advanced = false;
     action.reset();
     action.loop = THREE.LoopOnce;
     action.clampWhenFinished = true;
     action.paused = false;
+
+    // Skip the head ramp unless this is the first sign of the sentence, and
+    // stop before the tail ramp unless it is the last.
+    if (restPad && qIndex > 0) action.time = restPad.head / clipFps;
+    endTime =
+      restPad && qIndex < queue.length - 1
+        ? action.getClip().duration - restPad.tail / clipFps
+        : Infinity;
+
     action.play();
     setSpeed();
   };
@@ -166,6 +213,9 @@ function playNext(myToken: number) {
     mixer = new THREE.AnimationMixer(current);
     mixer.addEventListener('finished', onFinished);
     action = gltf.animations.length ? mixer.clipAction(gltf.animations[0]) : null;
+    restPad = restPadOf(gltf);
+    clipFps = fpsOf(gltf);
+    paint();
     if (!framed) { frameWaistUp(current); framed = true; }
     start();
   }).catch(() => showMsg(
@@ -200,8 +250,62 @@ new PlaybackSpeedControl(document.body, {
   onChange: (s) => { playbackRate = s; setSpeed(); },
 });
 
+// --- appearance ------------------------------------------------------------
+// The character is recoloured, never rebuilt: geometry is fixed at bake time.
+// The choice is kept here and re-applied after every load, because each sign is
+// a separate GLB with its own material instances.
+const look: AppearanceConfig = {
+  skin: SKIN_TONES[1].hex,
+  hair: HAIR_COLOURS[0].hex,
+  shirt: SHIRT_COLOURS[0].hex,
+};
+
+function paint(): void {
+  if (!current) return;
+  if (!isDressed(current)) {
+    document.getElementById('lookNote')!.style.display = 'block';
+    return;
+  }
+  document.getElementById('lookNote')!.style.display = 'none';
+  applyAppearance(current, look);
+}
+
+/** One row of colour chips, wired to a slot of `look`. */
+function swatches(
+  hostId: string,
+  options: ReadonlyArray<{ name: string; hex: number }>,
+  slot: keyof AppearanceConfig,
+): void {
+  const host = document.getElementById(hostId)!;
+  const buttons = options.map((o) => {
+    const b = document.createElement('button');
+    b.className = 'chip';
+    b.style.background = '#' + o.hex.toString(16).padStart(6, '0');
+    b.title = o.name;
+    b.setAttribute('aria-pressed', String(look[slot] === o.hex));
+    b.addEventListener('click', () => {
+      look[slot] = o.hex;
+      buttons.forEach((other, i) =>
+        other.setAttribute('aria-pressed', String(options[i].hex === o.hex)));
+      paint();
+    });
+    host.appendChild(b);
+    return b;
+  });
+}
+
+swatches('swSkin', SKIN_TONES, 'skin');
+swatches('swHair', HAIR_COLOURS, 'hair');
+swatches('swShirt', SHIRT_COLOURS, 'shirt');
+
 renderer.setAnimationLoop(() => {
   mixer?.update(clock.getDelta());
+  // Stop a middle sign before its rest ramp. The mixer only fires 'finished' at
+  // the clip's natural end, so an early stop has to be noticed here.
+  if (signing && action && action.time >= endTime) {
+    action.paused = true;
+    onFinished();
+  }
   controls.update();
 
   // Caption above the head, tracking it in 3-D, shown only while a sign plays.
@@ -236,11 +340,14 @@ function showIdle(slug = 'we') {
     mixer = new THREE.AnimationMixer(current);
     mixer.addEventListener('finished', onFinished);
     action = gltf.animations.length ? mixer.clipAction(gltf.animations[0]) : null;
+    restPad = restPadOf(gltf);
+    clipFps = fpsOf(gltf);
     if (action) {
       action.loop = THREE.LoopOnce; action.clampWhenFinished = true;
       action.play(); action.time = 0; action.paused = true;
     }
     mixer.update(0);                                   // apply the resting first frame
+    paint();
     if (!framed) { frameWaistUp(current); framed = true; }
     signing = false;
     hudSign.textContent = '—'; hudSub.textContent = 'SMPL-X · experiment';

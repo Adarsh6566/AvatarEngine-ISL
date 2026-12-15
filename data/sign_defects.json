@@ -1,0 +1,133 @@
+{
+  "schema": "sign_defects.v1",
+  "purpose": "Known, evidenced defects in shipped captured-motion signs. Hand-maintained: every finding cites the evidence it came from, and offline/tools/build_quality_records.py copies these into data/sign_quality.json without inventing any.",
+  "rules": [
+    "A sign with no finding here is NOT thereby correct. Absence of a defect record is absence of evidence, not evidence of correctness.",
+    "A finding lists the exact signs its evidence covers. It is never extrapolated to signs the evidence did not measure.",
+    "`confirmed` is true only where the evidence measures the sign itself. A corpus-level measurement that covers a set of signs is recorded with scope `corpus` and per_sign_confirmed false."
+  ],
+  "findings": [
+    {
+      "id": "handshape-reconstructed-bulk-ingest-2026-10-30",
+      "category": "handshape_reconstructed",
+      "summary": "Arm path sound, handshape not. The finger channel carries LESS variation between signers than the arm channel (ratio 0.62-0.81, where genuine handshape variation reads above 1.0, as INCLUDE footage does at 1.29-1.81); the tracker saw a hand in 76% of frames against INCLUDE's 100%, and 29% of what is present was reconstructed rather than observed. Because handshape is phonemic in ISL, a correct arm path with a reconstructed hand is a DIFFERENT sign, not a rougher one.",
+      "component": "both hands, finger joints",
+      "scope": "corpus",
+      "per_sign_confirmed": false,
+      "confirmed": true,
+      "confidence": "high",
+      "review_status": "measured_geometrically_not_reviewed_linguistically",
+      "evidence": [
+        "docs/BULK_INGEST_ROLLBACK.md - 'What is wrong with them', including the gate table: take spread 7/35, hand repair 0/35, beats own best take 2/35, all three 0/35",
+        "docs/CHANGELOG.md 2026-10-30 (bulk ingest)",
+        "offline/output/dataset-40words/canon-crop/report.json - the per-sign build rows these signs shipped from",
+        "offline/experiments/hand_reliability.py; offline/output/experiments/reliability/hand_reliability.csv (67 hand-clips over 5 signs) against offline/output/experiments/reliability-include/hand_reliability.csv as the control"
+      ],
+      "evidence_limits": "The 76% / 29% / 0.62-0.81 figures are corpus-level, and the reliability CSV samples 5 of the 26 signs (eat, father, food, hello, water). No per-sign active-hand repair figure exists for these signs, because the reports they shipped from predate build.py's `hand_repair_active` field.",
+      "signs": [
+        "come",
+        "drink",
+        "eat",
+        "father",
+        "food",
+        "friend",
+        "go",
+        "goodbye",
+        "help",
+        "mother",
+        "no",
+        "please",
+        "read",
+        "sister",
+        "sit",
+        "sorry",
+        "stop",
+        "student",
+        "tea",
+        "teacher",
+        "today",
+        "water",
+        "what",
+        "where",
+        "write",
+        "yes"
+      ]
+    },
+    {
+      "id": "hand-interpenetration-clearance-cap-2026-10-31",
+      "category": "hand_interpenetration",
+      "summary": "The two hands end up inside each other on frames the playback clearance pass cannot open: the push needed exceeds its 4.8cm cap. Measured per sign through the real retargeter.",
+      "component": "both hands",
+      "scope": "per_sign",
+      "per_sign_confirmed": true,
+      "confirmed": true,
+      "confidence": "high",
+      "review_status": "measured_geometrically_not_reviewed_linguistically",
+      "evidence": [
+        "frontend/avatar/animation/handClearance.test.ts - 'no sign leaves the two hands inside each other', run 2026-10-31: friend 37 frames closest 0.1cm needs 19.8cm; goodbye 1 frame closest 1.5cm needs 3.3cm; help 37 frames closest 0.4cm needs 16.2cm; i_help_you 11 frames closest 0.3cm needs 12.5cm; please_come_to_tata_motors 18 frames closest 0.5cm needs 13.1cm; write 21 frames closest 0.3cm needs 13.5cm (cap 4.8cm)",
+        "frontend/avatar/animation/handClearance.ts - why the cap exists and why captured hands cannot answer the question"
+      ],
+      "evidence_limits": "Several of these are genuine CONTACT signs, where hands meeting is correct and the clearance target of 2.5cm is what conflicts. The measurement says the hands overlap on this rig; it does not establish that the sign is wrong. offline/smplx/build_glb.py exempts only `we` from clearance, and the VRM and GLB/RPM paths have no exemption at all (audit gap E).",
+      "signs": [
+        "friend",
+        "goodbye",
+        "help",
+        "i_help_you",
+        "please_come_to_tata_motors",
+        "write"
+      ]
+    },
+    {
+      "id": "judder-after-clearance-2026-10-31",
+      "category": "motion_discontinuity_after_clearance",
+      "summary": "Pushing the hands apart enlarges one inter-frame arm step beyond the test's tolerance, i.e. the correction itself introduces a visible step.",
+      "component": "arm",
+      "scope": "per_sign",
+      "per_sign_confirmed": true,
+      "confirmed": true,
+      "confidence": "high",
+      "review_status": "measured_geometrically_not_reviewed_linguistically",
+      "evidence": [
+        "frontend/avatar/animation/handClearance.test.ts - 'separating the hands does not make them judder', run 2026-10-31: goodbye arm 0 step grew by 0.884% of hip->head, worst at frame 4 (+1.291%)"
+      ],
+      "evidence_limits": "A playback-time artefact of the clearance pass, not a defect in the canonical motion data.",
+      "signs": [
+        "goodbye"
+      ]
+    },
+    {
+      "id": "hand-outside-camera-frame-2026-11-02",
+      "category": "hand_not_observed",
+      "summary": "One hand was never in the camera frame. Across 113 takes of the nine signs re-encoded in M2.11.1, the left wrist's median position is 1.39 FRAME HEIGHTS below the bottom edge of the picture, and 1285 of 1341 hand-detection refusals are `patch smaller than 24 px` -- the hand box lies off the image. The pose model places the wrist confidently (visibility 0.70-0.82); it is not losing it. No extraction configuration recovers it: five were compared and none beat the production baseline. The stream records the hand as not observed, which is what the footage supports; it is NOT a resting hand that was measured and found still.",
+      "component": "one hand, the non-dominant one",
+      "scope": "per_sign",
+      "per_sign_confirmed": true,
+      "confirmed": true,
+      "confidence": "high",
+      "review_status": "measured_geometrically_not_reviewed_linguistically",
+      "evidence": [
+        "docs/M2_11_LEFT_HAND_RECOVERY.md - the per-sign and per-take audit",
+        "offline/output/m2_11/visibility.json - 113 takes, every source hash re-computed and matching the dataset record, with per-frame wrist pixel positions and detection refusals",
+        "offline/output/m2_11/extraction.json - five extraction configurations on the 18 takes where the wrist is in frame at all; none beat the production baseline",
+        "offline/output/m2_11_1/promotion.json - the 186 checks behind the re-encoding, and the before/after hashes",
+        "per sign: brother 3 takes, median left wrist 1.15 frame heights down, 3 of 3 class D; come 4 takes, median left wrist 1.14 frame heights down, 4 of 4 class D; eat 18 takes, median left wrist 1.44 frame heights down, 18 of 18 class D; father 16 takes, median left wrist 1.42 frame heights down, 15 of 16 class D; go 17 takes, median left wrist 1.39 frame heights down, 16 of 17 class D; mother 18 takes, median left wrist 1.44 frame heights down, 18 of 18 class D; no 17 takes, median left wrist 1.39 frame heights down, 17 of 17 class D; please 18 takes, median left wrist 1.38 frame heights down, 18 of 18 class D; when 2 takes, median left wrist 1.11 frame heights down, 2 of 2 class D"
+      ],
+      "evidence_limits": "This records that the hand was not photographed, not that the sign is one-handed -- though 93 of 108 classified takes are `left: unused, right: active`, which points that way. Whether the resting hand belongs in frame is a question about the sign and needs an ISL-proficient reviewer. The four signs listed here that were already encoded with a null hand are included because the same gap applied to them and was never recorded; their per-take visibility was measured by M2.5, not by M2.11.",
+      "signs": [
+        "brother",
+        "come",
+        "do_you_have_a_problem",
+        "do_you_understand",
+        "eat",
+        "father",
+        "go",
+        "i_have_a_doubt",
+        "i_m_sorry",
+        "mother",
+        "no",
+        "please",
+        "when"
+      ]
+    }
+  ]
+}

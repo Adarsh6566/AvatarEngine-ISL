@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Segment Picker</title>
+<style>
+  /* Dark by default: this is watched against video for long stretches, and a
+     bright chrome around a grey-background clip is tiring and shifts how the
+     footage reads. */
+  :root {
+    --bg:#15161c; --panel:#1d1f27; --line:#2e3140; --ink:#e9eaf0;
+    --soft:#9b9eb0; --faint:#6c6f80; --accent:#ffb454; --ok:#5fcf9e;
+    --bad:#ef6a6a; --sel:rgba(255,180,84,.22);
+    color-scheme: dark;
+  }
+  * { box-sizing:border-box; }
+  html,body { height:100%; margin:0; }
+  body {
+    background:var(--bg); color:var(--ink); display:grid;
+    grid-template-columns: 1fr 290px; grid-template-rows:auto 1fr;
+    font:14px/1.5 ui-sans-serif,system-ui,sans-serif;
+  }
+  header {
+    grid-column:1/-1; display:flex; align-items:center; gap:14px;
+    padding:10px 16px; border-bottom:1px solid var(--line); background:var(--panel);
+  }
+  header b { font-size:15px; letter-spacing:-.01em; }
+  .count { font:500 12px/1 ui-monospace,monospace; color:var(--faint); }
+  .spacer { margin-left:auto; }
+  .btn {
+    border:1px solid var(--line); background:transparent; color:var(--soft);
+    border-radius:8px; padding:6px 12px; cursor:pointer; font:inherit; font-size:13px;
+  }
+  .btn:hover { border-color:var(--accent); color:var(--accent); }
+  .btn.go { background:var(--accent); border-color:var(--accent); color:#1b1206; font-weight:650; }
+
+  main { padding:16px; min-width:0; display:grid; grid-template-rows:1fr auto auto; gap:12px; }
+  .stage { position:relative; min-height:0; display:grid; place-items:center;
+           background:#0c0d12; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  video { max-width:100%; max-height:100%; display:block; }
+  .title { position:absolute; top:10px; left:12px; padding:5px 11px; border-radius:999px;
+           background:rgba(12,13,18,.82); font-weight:600; font-size:13px; }
+  .kind { position:absolute; top:10px; right:12px; padding:5px 11px; border-radius:999px;
+          background:rgba(12,13,18,.82); font:500 11px/1 ui-monospace,monospace;
+          letter-spacing:.08em; text-transform:uppercase; color:var(--soft); }
+
+  /* The trace is the whole point of the layout: where the hands are up is
+     visible before anything is played, so a 59s clip does not have to be
+     watched end to end. */
+  .track { position:relative; height:66px; border:1px solid var(--line);
+           border-radius:10px; background:var(--panel); overflow:hidden; cursor:pointer; }
+  .trace { position:absolute; inset:0; display:flex; align-items:flex-end; gap:0; }
+  .trace i { flex:1; background:var(--faint); opacity:.65; }
+  .sel { position:absolute; top:0; bottom:0; background:var(--sel);
+         border-left:2px solid var(--accent); border-right:2px solid var(--accent); }
+  .play { position:absolute; top:0; bottom:0; width:2px; background:var(--ok); }
+  .sugg { position:absolute; bottom:0; height:5px; background:var(--ok); opacity:.55; }
+
+  .row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .time { font:500 12px/1 ui-monospace,monospace; color:var(--soft); }
+  .time b { color:var(--accent); }
+
+  aside { border-left:1px solid var(--line); background:var(--panel);
+          overflow:auto; padding:12px; min-height:0; }
+
+  /* Below this the two columns stop fitting and the list lands on top of the
+     video. Stack instead: the stage keeps a floor so a clip is still watchable
+     and the list takes what is left. */
+  @media (max-width: 760px) {
+    body { grid-template-columns: minmax(0,1fr);
+           grid-template-rows: auto minmax(0,1fr) minmax(120px,30vh); }
+    aside { border-left:0; border-top:1px solid var(--line); }
+    main { grid-template-rows: minmax(160px,1fr) auto auto auto; }
+    header { flex-wrap:wrap; }
+    header .spacer { width:100%; margin:0; }
+  }
+  aside h2 { margin:0 0 8px; font:600 10.5px/1 ui-monospace,monospace;
+             letter-spacing:.12em; text-transform:uppercase; color:var(--faint); }
+  .item { display:flex; align-items:center; gap:8px; padding:6px 8px; border-radius:7px;
+          cursor:pointer; font-size:13px; }
+  .item:hover { background:#262936; }
+  .item[aria-current="true"] { background:#33281a; color:var(--accent); }
+  .item .dot { width:8px; height:8px; border-radius:50%; background:var(--faint); flex:none; }
+  .item.done .dot { background:var(--ok); }
+  .item.skip .dot { background:var(--bad); }
+  .item .nm { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .item .s { margin-left:auto; font:500 10.5px/1 ui-monospace,monospace; color:var(--faint); }
+
+  kbd { border:1px solid var(--line); border-radius:5px; padding:2px 6px;
+        font:500 11px/1 ui-monospace,monospace; color:var(--soft); background:#262936; }
+  .help { font-size:12px; color:var(--faint); display:flex; gap:12px; flex-wrap:wrap; }
+</style>
+</head>
+<body>
+<header>
+  <b>Segment Picker</b>
+  <span class="count" id="count">–</span>
+  <span class="spacer"></span>
+  <button class="btn" id="prev">← Prev</button>
+  <button class="btn" id="skip">Unusable (X)</button>
+  <button class="btn go" id="next">Accept &amp; next (Enter)</button>
+</header>
+
+<main>
+  <div class="stage">
+    <video id="v" preload="metadata"></video>
+    <div class="title" id="title">–</div>
+    <div class="kind" id="kind"></div>
+  </div>
+
+  <div class="track" id="track">
+    <div class="trace" id="trace"></div>
+    <div class="sel" id="sel" hidden></div>
+    <div class="play" id="play"></div>
+  </div>
+
+  <div class="row">
+    <button class="btn" id="playBtn">Play ⏯</button>
+    <button class="btn" id="loop">Loop selection (L)</button>
+    <button class="btn" id="setIn">Set in (I)</button>
+    <button class="btn" id="setOut">Set out (O)</button>
+    <button class="btn" id="whole">Whole clip (W)</button>
+    <span class="time" id="time">0.00 / 0.00 &nbsp; selection <b id="seltime">–</b></span>
+  </div>
+  <div class="help">
+    <span><kbd>Space</kbd> play/pause</span>
+    <span><kbd>←</kbd><kbd>→</kbd> 1 frame</span>
+    <span><kbd>Shift</kbd>+<kbd>←→</kbd> 0.5s</span>
+    <span><kbd>I</kbd>/<kbd>O</kbd> in/out</span>
+    <span><kbd>1</kbd>–<kbd>9</kbd> pick a suggested burst</span>
+    <span><kbd>W</kbd> whole clip</span>
+    <span><kbd>L</kbd> loop</span>
+    <span><kbd>X</kbd> unusable</span>
+    <span><kbd>Enter</kbd> accept &amp; next</span>
+  </div>
+</main>
+
+<aside>
+  <h2>Clips</h2>
+  <div id="list"></div>
+</aside>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let CLIPS = {}, SEG = {}, keys = [], at = 0, looping = false;
+
+const cur = () => keys[at];
+const info = () => CLIPS[cur()];
+const seg = () => SEG[cur()] || null;
+
+async function load() {
+  const r = await fetch('/api/state');
+  const d = await r.json();
+  CLIPS = d.clips; SEG = d.segments || {};
+  // Longest first: the clips that actually need a decision come first, and the
+  // short ones at the end are mostly one keypress each.
+  keys = Object.keys(CLIPS).sort((a, b) => CLIPS[b].seconds - CLIPS[a].seconds);
+  const firstUndone = keys.findIndex((k) => !SEG[k]);
+  at = firstUndone < 0 ? 0 : firstUndone;
+  renderList(); show();
+}
+
+function renderList() {
+  const el = $('list'); el.textContent = '';
+  keys.forEach((k, i) => {
+    const s = SEG[k];
+    const d = document.createElement('div');
+    d.className = 'item' + (s ? (s.status === 'skip' ? ' skip' : ' done') : '');
+    d.setAttribute('aria-current', String(i === at));
+    d.innerHTML = `<span class="dot"></span><span class="nm"></span><span class="s"></span>`;
+    d.querySelector('.nm').textContent = k.replace(/_/g, ' ');
+    d.querySelector('.s').textContent =
+      s && s.status !== 'skip' ? (s.t1 - s.t0).toFixed(1) + 's'
+      : s ? '—' : CLIPS[k].seconds.toFixed(0) + 's';
+    d.onclick = () => { at = i; show(); };
+    el.appendChild(d);
+  });
+  const done = keys.filter((k) => SEG[k]).length;
+  $('count').textContent = `${done} / ${keys.length} decided`;
+}
+
+function show() {
+  const k = cur(), c = info();
+  $('title').textContent = (c.name || k).replace(/_/g, ' ');
+  $('kind').textContent = `${c.kind || ''} · ${c.seconds}s · ${c.bursts.length} bursts`;
+  const v = $('v');
+  v.src = '/clip/' + encodeURIComponent(k);
+  v.load();
+
+  const tr = $('trace'); tr.textContent = '';
+  c.trace.forEach((h) => {
+    const i = document.createElement('i');
+    i.style.height = Math.max(3, (h / 9) * 100) + '%';
+    tr.appendChild(i);
+  });
+  // Suggested bursts drawn as a strip along the bottom, numbered by the key
+  // that selects them.
+  [...document.querySelectorAll('.sugg')].forEach((n) => n.remove());
+  c.bursts.slice(0, 9).forEach((b, n) => {
+    const s = document.createElement('div');
+    s.className = 'sugg';
+    s.style.left = (b.t0 / c.seconds * 100) + '%';
+    s.style.width = Math.max(0.6, (b.seconds / c.seconds * 100)) + '%';
+    s.title = `${n + 1}: ${b.t0}–${b.t1}s`;
+    $('track').appendChild(s);
+  });
+
+  if (!SEG[k]) {
+    // Pre-seed: a clip that already looks like one sign defaults to the whole
+    // thing, otherwise to its longest burst. Either way it is a proposal.
+    if (c.likely_whole || !c.bursts.length) setSel(0, c.seconds, false);
+    else {
+      const b = c.bursts.reduce((x, y) => (y.seconds > x.seconds ? y : x));
+      setSel(b.t0, b.t1, false);
+    }
+  } else if (SEG[k].status !== 'skip') setSel(SEG[k].t0, SEG[k].t1, false);
+  else setSel(0, c.seconds, false);
+
+  renderList(); paint();
+}
+
+let sel = { t0: 0, t1: 0 };
+function setSel(t0, t1, save = true) {
+  const c = info();
+  sel.t0 = Math.max(0, Math.min(t0, c.seconds));
+  sel.t1 = Math.max(sel.t0 + 0.08, Math.min(t1, c.seconds));
+  paint();
+  if (save) commit('ok');
+}
+
+function paint() {
+  const c = info(), v = $('v');
+  const s = $('sel'); s.hidden = false;
+  s.style.left = (sel.t0 / c.seconds * 100) + '%';
+  s.style.width = ((sel.t1 - sel.t0) / c.seconds * 100) + '%';
+  $('play').style.left = ((v.currentTime || 0) / c.seconds * 100) + '%';
+  $('time').innerHTML = `${(v.currentTime || 0).toFixed(2)} / ${c.seconds.toFixed(2)}`
+    + ` &nbsp; selection <b>${sel.t0.toFixed(2)}–${sel.t1.toFixed(2)}`
+    + ` (${(sel.t1 - sel.t0).toFixed(2)}s)</b>`;
+}
+
+async function commit(status) {
+  const c = info();
+  SEG[cur()] = status === 'skip'
+    ? { status: 'skip' }
+    : { status: 'ok', t0: +sel.t0.toFixed(3), t1: +sel.t1.toFixed(3),
+        f0: Math.round(sel.t0 * c.fps), f1: Math.round(sel.t1 * c.fps),
+        fps: c.fps, frames: c.frames };
+  renderList();
+  await fetch('/api/segments', { method: 'POST',
+    headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(SEG) });
+}
+
+function step(d) { const v = $('v'); v.currentTime = Math.max(0, v.currentTime + d); }
+function go(d) { at = Math.max(0, Math.min(keys.length - 1, at + d)); show(); }
+
+$('v').addEventListener('timeupdate', () => {
+  paint();
+  const v = $('v');
+  if (looping && v.currentTime >= sel.t1) v.currentTime = sel.t0;
+});
+$('v').addEventListener('loadedmetadata', paint);
+$('track').addEventListener('click', (e) => {
+  const r = e.currentTarget.getBoundingClientRect();
+  $('v').currentTime = ((e.clientX - r.left) / r.width) * info().seconds;
+});
+$('playBtn').onclick = () => { const v = $('v'); v.paused ? v.play() : v.pause(); };
+$('loop').onclick = () => { looping = !looping; $('loop').style.borderColor = looping ? 'var(--accent)' : ''; if (looping) { $('v').currentTime = sel.t0; $('v').play(); } };
+$('setIn').onclick = () => setSel($('v').currentTime, sel.t1);
+$('setOut').onclick = () => setSel(sel.t0, $('v').currentTime);
+$('whole').onclick = () => setSel(0, info().seconds);
+$('skip').onclick = () => { commit('skip'); go(1); };
+$('next').onclick = () => { commit('ok'); go(1); };
+$('prev').onclick = () => go(-1);
+
+addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT') return;
+  const v = $('v'), c = info();
+  const k = e.key;
+  if (k === ' ') { e.preventDefault(); v.paused ? v.play() : v.pause(); }
+  else if (k === 'ArrowLeft') { e.preventDefault(); step(e.shiftKey ? -0.5 : -1 / c.fps); }
+  else if (k === 'ArrowRight') { e.preventDefault(); step(e.shiftKey ? 0.5 : 1 / c.fps); }
+  else if (k === 'i' || k === 'I') setSel(v.currentTime, sel.t1);
+  else if (k === 'o' || k === 'O') setSel(sel.t0, v.currentTime);
+  else if (k === 'w' || k === 'W') setSel(0, c.seconds);
+  else if (k === 'l' || k === 'L') $('loop').click();
+  else if (k === 'x' || k === 'X') { commit('skip'); go(1); }
+  else if (k === 'Enter') { commit('ok'); go(1); }
+  else if (k >= '1' && k <= '9') {
+    const b = c.bursts[+k - 1];
+    if (b) { setSel(b.t0, b.t1); v.currentTime = b.t0; }
+  }
+});
+
+load();
+</script>
+</body>
+</html>

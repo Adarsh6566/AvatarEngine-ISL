@@ -1,0 +1,8887 @@
+{
+ "corpus_a": {
+  "alright": {
+   "fps": 25.0,
+   "frames": 69,
+   "method": "DTW barycenter averaging, trimmed mean, bone-length enforced",
+   "takes": [
+    "MVI_0037",
+    "MVI_0038",
+    "MVI_0039",
+    "MVI_0040",
+    "MVI_0043",
+    "MVI_0044",
+    "MVI_0045",
+    "MVI_9923",
+    "MVI_9924",
+    "MVI_9925",
+    "MVI_9926",
+    "MVI_9963",
+    "MVI_9964",
+    "MVI_9965",
+    "MVI_9966",
+    "MVI_9988",
+    "MVI_9989",
+    "MVI_9990"
+   ]
+  },
+  "good_afternoon": {
+   "fps": 25.0,
+   "frames": 69,
+   "method": "DTW barycenter averaging, trimmed mean, bone-length enforced",
+   "takes": [
+    "MVI_0046",
+    "MVI_0047",
+    "MVI_0048",
+    "MVI_0049",
+    "MVI_0050",
+    "MVI_0050_ (1)",
+    "MVI_0050_ (2)",
+    "MVI_0051",
+    "MVI_9936",
+    "MVI_9937",
+    "MVI_9938",
+    "MVI_9939",
+    "MVI_9972",
+    "MVI_9973",
+    "MVI_9974",
+    "MVI_9975",
+    "MVI_9994",
+    "MVI_9995",
+    "MVI_9996"
+   ]
+  },
+  "good_evening": {
+   "fps": 25.0,
+   "frames": 73,
+   "method": "DTW barycenter averaging, trimmed mean, bone-length enforced",
+   "takes": [
+    "MVI_0001",
+    "MVI_0052",
+    "MVI_0053",
+    "MVI_0054",
+    "MVI_0055",
+    "MVI_005_4 (1)",
+    "MVI_005_4 (2)",
+    "MVI_005_4 (3)",
+    "MVI_9940",
+    "MVI_9941",
+    "MVI_9942",
+    "MVI_9943",
+    "MVI_9976",
+    "MVI_9977",
+    "MVI_9978",
+    "MVI_9979",
+    "MVI_9998",
+    "MVI_9999"
+   ]
+  },
+  "good_morning": {
+   "fps": 25.0,
+   "frames": 69,
+   "method": "DTW barycenter averaging, trimmed mean, bone-length enforced",
+   "takes": [
+    "MVI_0042",
+    "MVI_0043",
+    "MVI_0044",
+    "MVI_0045",
+    "MVI_0046",
+    "MVI_0047",
+    "MVI_0048",
+    "MVI_0100",
+    "MVI_9932",
+    "MVI_9933",
+    "MVI_9934",
+    "MVI_9935",
+    "MVI_9968",
+    "MVI_9969",
+    "MVI_9970",
+    "MVI_9971",
+    "MVI_9991",
+    "MVI_9992",
+    "MVI_9993"
+   ]
+  },
+  "good_night": {
+   "fps": 25.0,
+   "frames": 67,
+   "method": "DTW barycenter averaging, trimmed mean, bone-length enforced",
+   "takes": [
+    "MVI_0002",
+    "MVI_0003",
+    "MVI_0004",
+    "MVI_0055",
+    "MVI_0056",
+    "MVI_0057",
+    "MVI_0057_",
+    "MVI_0058",
+    "MVI_0059",
+    "MVI_005_6",
+    "MVI_9944",
+    "MVI_9945",
+    "MVI_9946",
+    "MVI_9947",
+    "MVI_9980",
+    "MVI_9981",
+    "MVI_9982",
+    "MVI_9983"
+   ]
+  },
+  "he": {
+   "fps": 25.0,
+   "frames": 76,
+   "method": "DTW barycenter averaging, trimmed mean, bone-length enforced",
+   "takes": [
+    "MVI_0005",
+    "MVI_0006",
+    "MVI_0007",
+    "MVI_0008",
+    "MVI_0018",
+    "MVI_0019",
+    "MVI_0020",
+    "MVI_0070",
+    "MVI_0071",
+    "MVI_9889",
+    "MVI_9890",
+    "MVI_9891",
+    "MVI_9892",
+    "MVI_9927",
+    "MVI_9928",
+    "MVI_9930",
+    "MVI_9931",
+    "MVI_9963",
+    "MVI_9964",
+    "MVI_9965"
+   ]
+  },
+  "hello": {
+   "fps": 25.0,
+   "frames": 62,
+   "method": "DTW barycenter averaging, trimmed mean, bone-length enforced",
+   "takes": [
+    "MVI_0029",
+    "MVI_0030",
+    "MVI_0031",
+    "MVI_0032",
+    "MVI_0037",
+    "MVI_0038",
+    "MVI_0039",
+    "MVI_0091",
+    "MVI_9914",
+    "MVI_9915",
+    "MVI_9916",
+    "MVI_9917",
+    "MVI_9954",
+    "MVI_9955",
+    "MVI_9956",
+    "MVI_9957",
+    "MVI_9982",
+    "MVI_9983",
+    "MVI_9984"
+   ]
+  },
+  "how_are_you": {
+   "fps": 25.0,
+   "frames": 87,
+   "method": "DTW barycenter averaging, trimmed mean, bone-length enforced",
+   "takes": [
+    "MVI_0033",
+    "MVI_0034",
+    "MVI_0035",
+    "MVI_0036",
+    "MVI_0040",
+    "MVI_0041",
+    "MVI_0042",
+    "MVI_0092",
+    "MVI_0093",
+    "MVI_0094",
+    "MVI_9918",
+    "MVI_9919",
+    "MVI_9920",
+    "MVI_9921",
+    "MVI_9959",
+    "MVI_9960",
+    "MVI_9961",
+    "MVI_9962",
+    "MVI_9985",
+    "MVI_9986",
+    "MVI_9987"
+   ]
+  },
+  "i": {
+   "fps": 25.0,
+   "frames": 67,
+   "method": "DTW barycenter averaging, trimmed mean, bone-length enforced",
+   "takes": [
+    "MVI_0001",
+    "MVI_0002",
+    "MVI_0003",
+    "MVI_0012",
+    "MVI_0013",
+    "MVI_0014",
+    "MVI_0064",
+    "MVI_0065",
+    "MVI_0066",
+    "MVI_9878",
+    "MVI_9879",
+    "MVI_9880",
+    "MVI_9918",
+    "MVI_9919",
+    "MVI_9920",
+    "MVI_9922",
+    "MVI_9957",
+    "MVI_9958",
+    "MVI_9959",
+    "MVI_9995"
+   ]
+  },
+  "it": {
+   "fps": 25.0,
+   "frames": 60,
+   "method": "DTW barycenter averaging, trimmed mean, bone-length enforced",
+   "takes": [
+    "MVI_0013",
+    "MVI_0014",
+    "MVI_0015",
+    "MVI_0016",
+    "MVI_0024",
+    "MVI_0025",
+    "MVI_0026",
+    "MVI_0076",
+    "MVI_0078",
+    "MVI_9897",
+    "MVI_9898",
+    "MVI_9899",
+    "MVI_9900",
+    "MVI_9936",
+    "MVI_9937",
+    "MVI_9938",
+    "MVI_9939",
+    "MVI_9969",
+    "MVI_9970",
+    "MVI_9971"
+   ]
+  },
+  "pleased": {
+   "fps": 25.0,
+   "frames": 66,
+   "method": "DTW barycenter averaging, trimmed mean, bone-length enforced",
+   "takes": [
+    "MVI_0009",
+    "MVI_0010",
+    "MVI_0011",
+    "MVI_0061",
+    "MVI_0062",
+    "MVI_0063",
+    "MVI_0065",
+    "MVI_0066",
+    "MVI_0067",
+    "MVI_0068",
+    "MVI_0115",
+    "MVI_9952",
+    "MVI_9953",
+    "MVI_9954",
+    "MVI_9988",
+    "MVI_9989",
+    "MVI_9990",
+    "MVI_9991"
+   ]
+  },
+  "she": {
+   "fps": 25.0,
+   "frames": 77,
+   "method": "DTW barycenter averaging, trimmed mean, bone-length enforced",
+   "takes": [
+    "MVI_0009",
+    "MVI_0010",
+    "MVI_0011",
+    "MVI_0012",
+    "MVI_0021",
+    "MVI_0022",
+    "MVI_0023",
+    "MVI_0073",
+    "MVI_0074",
+    "MVI_0075",
+    "MVI_9893",
+    "MVI_9894",
+    "MVI_9895",
+    "MVI_9896",
+    "MVI_9932",
+    "MVI_9933",
+    "MVI_9934",
+    "MVI_9935",
+    "MVI_9966",
+    "MVI_9967",
+    "MVI_9968"
+   ]
+  },
+  "thank_you": {
+   "fps": 25.0,
+   "frames": 64,
+   "method": "DTW barycenter averaging, trimmed mean, bone-length enforced",
+   "takes": [
+    "MVI_0006",
+    "MVI_0007",
+    "MVI_0008",
+    "MVI_0058",
+    "MVI_0059",
+    "MVI_0060",
+    "MVI_0060_",
+    "MVI_0061",
+    "MVI_0062",
+    "MVI_0063",
+    "MVI_0111",
+    "MVI_0112",
+    "MVI_9948",
+    "MVI_9949",
+    "MVI_9950",
+    "MVI_9951",
+    "MVI_9984",
+    "MVI_9985",
+    "MVI_9986",
+    "MVI_9987"
+   ]
+  },
+  "they": {
+   "fps": 25.0,
+   "frames": 74,
+   "method": "DTW barycenter averaging, trimmed mean, bone-length enforced",
+   "takes": [
+    "MVI_0025",
+    "MVI_0026",
+    "MVI_0027",
+    "MVI_0028",
+    "MVI_0033",
+    "MVI_0034",
+    "MVI_0035",
+    "MVI_0085",
+    "MVI_0087",
+    "MVI_0088",
+    "MVI_9910",
+    "MVI_9911",
+    "MVI_9912",
+    "MVI_9913",
+    "MVI_9950",
+    "MVI_9951",
+    "MVI_9952",
+    "MVI_9953",
+    "MVI_9979",
+    "MVI_9980",
+    "MVI_9981"
+   ]
+  },
+  "we": {
+   "fps": 25.0,
+   "frames": 65,
+   "method": "DTW barycenter averaging, trimmed mean, bone-length enforced",
+   "takes": [
+    "MVI_0017",
+    "MVI_0018",
+    "MVI_0019",
+    "MVI_0020",
+    "MVI_0027",
+    "MVI_0028",
+    "MVI_0029",
+    "MVI_9901",
+    "MVI_9902",
+    "MVI_9903",
+    "MVI_9904",
+    "MVI_9940",
+    "MVI_9941",
+    "MVI_9942",
+    "MVI_9943",
+    "MVI_9972",
+    "MVI_9973",
+    "MVI_9974"
+   ]
+  },
+  "you": {
+   "fps": 25.0,
+   "frames": 70,
+   "method": "DTW barycenter averaging, trimmed mean, bone-length enforced",
+   "takes": [
+    "MVI_0015",
+    "MVI_0016",
+    "MVI_0017",
+    "MVI_0067",
+    "MVI_0068",
+    "MVI_0069",
+    "MVI_9885",
+    "MVI_9886",
+    "MVI_9887",
+    "MVI_9888",
+    "MVI_9923",
+    "MVI_9924",
+    "MVI_9925",
+    "MVI_9926",
+    "MVI_9960",
+    "MVI_9961",
+    "MVI_9962",
+    "MVI_9996",
+    "MVI_9997",
+    "MVI_9998",
+    "MVI_9999"
+   ]
+  },
+  "you_plural": {
+   "fps": 25.0,
+   "frames": 78,
+   "method": "DTW barycenter averaging, trimmed mean, bone-length enforced",
+   "takes": [
+    "MVI_0021",
+    "MVI_0022",
+    "MVI_0023",
+    "MVI_0024",
+    "MVI_0030",
+    "MVI_0031",
+    "MVI_0032",
+    "MVI_9905",
+    "MVI_9907",
+    "MVI_9908",
+    "MVI_9909",
+    "MVI_9945",
+    "MVI_9946",
+    "MVI_9947",
+    "MVI_9948",
+    "MVI_9975",
+    "MVI_9976",
+    "MVI_9977"
+   ]
+  }
+ },
+ "corpus_a_survival": {
+  "lost_to_averaging": 194,
+  "per_take_on_disk": 19,
+  "recoverable": [
+   "MVI_0052",
+   "MVI_0053",
+   "MVI_0054",
+   "MVI_0056",
+   "MVI_0057",
+   "MVI_0058",
+   "MVI_0060",
+   "MVI_0062",
+   "MVI_0063",
+   "MVI_0065",
+   "MVI_0066",
+   "MVI_0067",
+   "MVI_0115",
+   "MVI_9949",
+   "MVI_9953",
+   "MVI_9990",
+   "MVI_9991"
+  ],
+  "referenced": 211,
+  "take_slots": 329
+ },
+ "corpus_b": {
+  "do_you_have_a_problem": {
+   "fps": 50.0,
+   "frames": 252,
+   "method": "DTW barycenter averaging, trimmed mean, bone-length enforced",
+   "takes": [
+    "C7811",
+    "C7813",
+    "C7814",
+    "C7815"
+   ]
+  },
+  "doubt_is_clear": {
+   "fps": 50.0,
+   "frames": 276,
+   "method": "DTW barycenter averaging, trimmed mean, bone-length enforced",
+   "takes": [
+    "C7848",
+    "C7849",
+    "C7850",
+    "C7851",
+    "C7852"
+   ]
+  },
+  "i_help_you": {
+   "fps": 50.0,
+   "frames": 264,
+   "method": "DTW barycenter averaging, trimmed mean, bone-length enforced",
+   "takes": [
+    "A_C7782_r0",
+    "A_C7782_r1",
+    "A_C7782_r2",
+    "A_C7782_r3",
+    "A_C7782_r4",
+    "A_C7782_r5",
+    "A_C7782_r6",
+    "A_C7783_r0",
+    "A_C7783_r1",
+    "A_C7783_r2",
+    "A_C7783_r3",
+    "A_C7783_r4",
+    "A_C7783_r5",
+    "A_C7783_r6",
+    "A_C7784_r0",
+    "A_C7784_r1",
+    "A_C7784_r2",
+    "A_C7784_r3",
+    "A_C7784_r4",
+    "A_C7784_r5",
+    "A_C7784_r6",
+    "A_C7785_r0",
+    "A_C7785_r1",
+    "A_C7785_r2",
+    "A_C7785_r3",
+    "A_C7785_r4",
+    "A_C7785_r5",
+    "A_C7785_r6",
+    "A_C7786_r0",
+    "A_C7786_r1",
+    "A_C7786_r2",
+    "A_C7786_r3",
+    "A_C7786_r4",
+    "A_C7786_r5",
+    "A_C7786_r6",
+    "L_C7777_r0",
+    "L_C7777_r1",
+    "L_C7777_r2",
+    "L_C7777_r3",
+    "L_C7777_r4",
+    "L_C7777_r5",
+    "L_C7777_r6",
+    "L_C7778_r0",
+    "L_C7778_r1",
+    "L_C7778_r2",
+    "L_C7778_r3",
+    "L_C7778_r4",
+    "L_C7778_r5",
+    "L_C7778_r6",
+    "L_C7779_r0",
+    "L_C7779_r1",
+    "L_C7779_r2",
+    "L_C7779_r3",
+    "L_C7779_r4",
+    "L_C7779_r5",
+    "L_C7779_r6",
+    "L_C7780_r0",
+    "L_C7780_r1",
+    "L_C7780_r2",
+    "L_C7780_r3",
+    "L_C7780_r4",
+    "L_C7780_r5",
+    "L_C7780_r6",
+    "L_C7781_r0",
+    "L_C7781_r1",
+    "L_C7781_r2",
+    "L_C7781_r3",
+    "L_C7781_r4",
+    "L_C7781_r5",
+    "L_C7781_r6"
+   ]
+  },
+  "i_m_hungry": {
+   "fps": 50.0,
+   "frames": 213,
+   "method": "DTW barycenter averaging, trimmed mean, bone-length enforced",
+   "takes": [
+    "C7829",
+    "C7830",
+    "C7831",
+    "C7832",
+    "C7833"
+   ]
+  },
+  "please_come_to_tata_motors": {
+   "fps": 50.0,
+   "frames": 441,
+   "method": "DTW barycenter averaging, trimmed mean, bone-length enforced",
+   "takes": [
+    "C7840",
+    "C7842",
+    "C7843",
+    "C7845",
+    "C7847"
+   ]
+  },
+  "today_s_lecture": {
+   "fps": 50.0,
+   "frames": 230,
+   "method": "DTW barycenter averaging, trimmed mean, bone-length enforced",
+   "takes": [
+    "C7856",
+    "C7857",
+    "C7858",
+    "C7859",
+    "C7860"
+   ]
+  },
+  "you_are_beautuful": {
+   "fps": 50.0,
+   "frames": 216,
+   "method": "DTW barycenter averaging, trimmed mean, bone-length enforced",
+   "takes": [
+    "C7822",
+    "C7824",
+    "C7826",
+    "C7827",
+    "C7828"
+   ]
+  },
+  "you_did_a_mistake": {
+   "fps": 50.0,
+   "frames": 276,
+   "method": "DTW barycenter averaging, trimmed mean, bone-length enforced",
+   "takes": [
+    "C7861",
+    "C7862",
+    "C7863",
+    "C7864",
+    "C7865",
+    "C7866"
+   ]
+  }
+ },
+ "media": {
+  "do_you_have_a_problem/C7810": {
+   "audio_channels": 2,
+   "bytes": 67385453,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 216,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:52:02+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 216,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7810M01.XML",
+   "sign": "do_you_have_a_problem",
+   "sign_folder": "DO YOU HAVE A PROBLEM",
+   "video": "C7810.MP4"
+  },
+  "do_you_have_a_problem/C7811": {
+   "audio_channels": 2,
+   "bytes": 67385453,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 216,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:52:17+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 216,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7811M01.XML",
+   "sign": "do_you_have_a_problem",
+   "sign_folder": "DO YOU HAVE A PROBLEM",
+   "video": "C7811.MP4"
+  },
+  "do_you_have_a_problem/C7813": {
+   "audio_channels": 2,
+   "bytes": 67385213,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 192,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:52:36+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 192,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7813M01.XML",
+   "sign": "do_you_have_a_problem",
+   "sign_folder": "DO YOU HAVE A PROBLEM",
+   "video": "C7813.MP4"
+  },
+  "do_you_have_a_problem/C7814": {
+   "audio_channels": 2,
+   "bytes": 67385213,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 192,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:52:42+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 192,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7814M01.XML",
+   "sign": "do_you_have_a_problem",
+   "sign_folder": "DO YOU HAVE A PROBLEM",
+   "video": "C7814.MP4"
+  },
+  "do_you_have_a_problem/C7815": {
+   "audio_channels": 2,
+   "bytes": 67384737,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 144,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:52:58+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 144,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7815M01.XML",
+   "sign": "do_you_have_a_problem",
+   "sign_folder": "DO YOU HAVE A PROBLEM",
+   "video": "C7815.MP4"
+  },
+  "do_you_understand/C7792": {
+   "audio_channels": 2,
+   "bytes": 67385254,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 192,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:44:39+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 192,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7792M01.XML",
+   "sign": "do_you_understand",
+   "sign_folder": "DO YOU UNDERSTAND",
+   "video": "C7792.MP4"
+  },
+  "do_you_understand/C7793": {
+   "audio_channels": 2,
+   "bytes": 67385254,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 192,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:44:45+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 192,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7793M01.XML",
+   "sign": "do_you_understand",
+   "sign_folder": "DO YOU UNDERSTAND",
+   "video": "C7793.MP4"
+  },
+  "do_you_understand/C7794": {
+   "audio_channels": 2,
+   "bytes": 67385254,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 192,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:44:51+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 192,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7794M01.XML",
+   "sign": "do_you_understand",
+   "sign_folder": "DO YOU UNDERSTAND",
+   "video": "C7794.MP4"
+  },
+  "do_you_understand/C7795": {
+   "audio_channels": 2,
+   "bytes": 67385254,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 192,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:44:57+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 192,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7795M01.XML",
+   "sign": "do_you_understand",
+   "sign_folder": "DO YOU UNDERSTAND",
+   "video": "C7795.MP4"
+  },
+  "do_you_understand/C7796": {
+   "audio_channels": 2,
+   "bytes": 67385254,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 192,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:45:03+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 192,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7796M01.XML",
+   "sign": "do_you_understand",
+   "sign_folder": "DO YOU UNDERSTAND",
+   "video": "C7796.MP4"
+  },
+  "doubt_is_clear/C7848": {
+   "audio_channels": 2,
+   "bytes": 67385213,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 192,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T13:04:13+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 192,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7848M01.XML",
+   "sign": "doubt_is_clear",
+   "sign_folder": "DOUBT IS CLEAR",
+   "video": "C7848.MP4"
+  },
+  "doubt_is_clear/C7849": {
+   "audio_channels": 2,
+   "bytes": 67385453,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 216,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T13:04:20+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 216,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7849M01.XML",
+   "sign": "doubt_is_clear",
+   "sign_folder": "DOUBT IS CLEAR",
+   "video": "C7849.MP4"
+  },
+  "doubt_is_clear/C7850": {
+   "audio_channels": 2,
+   "bytes": 67385929,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 264,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T13:04:28+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 264,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7850M01.XML",
+   "sign": "doubt_is_clear",
+   "sign_folder": "DOUBT IS CLEAR",
+   "video": "C7850.MP4"
+  },
+  "doubt_is_clear/C7851": {
+   "audio_channels": 2,
+   "bytes": 67385453,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 216,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T13:04:35+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 216,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7851M01.XML",
+   "sign": "doubt_is_clear",
+   "sign_folder": "DOUBT IS CLEAR",
+   "video": "C7851.MP4"
+  },
+  "doubt_is_clear/C7852": {
+   "audio_channels": 2,
+   "bytes": 67385213,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 192,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T13:04:42+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 192,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7852M01.XML",
+   "sign": "doubt_is_clear",
+   "sign_folder": "DOUBT IS CLEAR",
+   "video": "C7852.MP4"
+  },
+  "i_have_a_doubt/C7797": {
+   "audio_channels": 2,
+   "bytes": 67385213,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 192,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:46:15+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 192,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7797M01.XML",
+   "sign": "i_have_a_doubt",
+   "sign_folder": "I HAVE A DOUBT",
+   "video": "C7797.MP4"
+  },
+  "i_have_a_doubt/C7798": {
+   "audio_channels": 2,
+   "bytes": 67385213,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 192,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:46:21+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 192,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7798M01.XML",
+   "sign": "i_have_a_doubt",
+   "sign_folder": "I HAVE A DOUBT",
+   "video": "C7798.MP4"
+  },
+  "i_have_a_doubt/C7800": {
+   "audio_channels": 2,
+   "bytes": 67384977,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 168,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:46:37+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 168,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7800M01.XML",
+   "sign": "i_have_a_doubt",
+   "sign_folder": "I HAVE A DOUBT",
+   "video": "C7800.MP4"
+  },
+  "i_have_a_doubt/C7801": {
+   "audio_channels": 2,
+   "bytes": 67385213,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 192,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:46:44+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 192,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7801M01.XML",
+   "sign": "i_have_a_doubt",
+   "sign_folder": "I HAVE A DOUBT",
+   "video": "C7801.MP4"
+  },
+  "i_have_a_doubt/C7802": {
+   "audio_channels": 2,
+   "bytes": 67385213,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 192,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:46:52+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 192,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7802M01.XML",
+   "sign": "i_have_a_doubt",
+   "sign_folder": "I HAVE A DOUBT",
+   "video": "C7802.MP4"
+  },
+  "i_help_you/C7782": {
+   "audio_channels": 2,
+   "bytes": 67385494,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 216,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:41:14+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 216,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7782M01.XML",
+   "sign": "i_help_you",
+   "sign_folder": "I HELP YOU",
+   "video": "C7782.MP4"
+  },
+  "i_help_you/C7783": {
+   "audio_channels": 2,
+   "bytes": 67385494,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 216,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:41:21+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 216,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7783M01.XML",
+   "sign": "i_help_you",
+   "sign_folder": "I HELP YOU",
+   "video": "C7783.MP4"
+  },
+  "i_help_you/C7784": {
+   "audio_channels": 2,
+   "bytes": 67385494,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 216,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:41:27+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 216,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7784M01.XML",
+   "sign": "i_help_you",
+   "sign_folder": "I HELP YOU",
+   "video": "C7784.MP4"
+  },
+  "i_help_you/C7785": {
+   "audio_channels": 2,
+   "bytes": 67385970,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 264,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:41:33+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 264,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7785M01.XML",
+   "sign": "i_help_you",
+   "sign_folder": "I HELP YOU",
+   "video": "C7785.MP4"
+  },
+  "i_help_you/C7786": {
+   "audio_channels": 2,
+   "bytes": 67385730,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 240,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:41:41+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 240,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7786M01.XML",
+   "sign": "i_help_you",
+   "sign_folder": "I HELP YOU",
+   "video": "C7786.MP4"
+  },
+  "i_help_you_lecturer/C7777": {
+   "audio_channels": 2,
+   "bytes": 67387117,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 384,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:39:53+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 384,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7777M01.XML",
+   "sign": "i_help_you_lecturer",
+   "sign_folder": "I HELP YOU(LECTURER)",
+   "video": "C7777.MP4"
+  },
+  "i_help_you_lecturer/C7778": {
+   "audio_channels": 2,
+   "bytes": 67385213,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 192,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:40:04+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 192,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7778M01.XML",
+   "sign": "i_help_you_lecturer",
+   "sign_folder": "I HELP YOU(LECTURER)",
+   "video": "C7778.MP4"
+  },
+  "i_help_you_lecturer/C7779": {
+   "audio_channels": 2,
+   "bytes": 67385453,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 216,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:40:10+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 216,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7779M01.XML",
+   "sign": "i_help_you_lecturer",
+   "sign_folder": "I HELP YOU(LECTURER)",
+   "video": "C7779.MP4"
+  },
+  "i_help_you_lecturer/C7780": {
+   "audio_channels": 2,
+   "bytes": 67385689,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 240,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:40:17+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 240,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7780M01.XML",
+   "sign": "i_help_you_lecturer",
+   "sign_folder": "I HELP YOU(LECTURER)",
+   "video": "C7780.MP4"
+  },
+  "i_help_you_lecturer/C7781": {
+   "audio_channels": 2,
+   "bytes": 67385453,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 216,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:40:24+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 216,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7781M01.XML",
+   "sign": "i_help_you_lecturer",
+   "sign_folder": "I HELP YOU(LECTURER)",
+   "video": "C7781.MP4"
+  },
+  "i_m_hungry/C7829": {
+   "audio_channels": 2,
+   "bytes": 67385213,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 192,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:57:25+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 192,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7829M01.XML",
+   "sign": "i_m_hungry",
+   "sign_folder": "I'M HUNGRY",
+   "video": "C7829.MP4"
+  },
+  "i_m_hungry/C7830": {
+   "audio_channels": 2,
+   "bytes": 67384977,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 168,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:57:30+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 168,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7830M01.XML",
+   "sign": "i_m_hungry",
+   "sign_folder": "I'M HUNGRY",
+   "video": "C7830.MP4"
+  },
+  "i_m_hungry/C7831": {
+   "audio_channels": 2,
+   "bytes": 67385453,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 216,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:57:36+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 216,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7831M01.XML",
+   "sign": "i_m_hungry",
+   "sign_folder": "I'M HUNGRY",
+   "video": "C7831.MP4"
+  },
+  "i_m_hungry/C7832": {
+   "audio_channels": 2,
+   "bytes": 67385213,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 192,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:57:42+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 192,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7832M01.XML",
+   "sign": "i_m_hungry",
+   "sign_folder": "I'M HUNGRY",
+   "video": "C7832.MP4"
+  },
+  "i_m_hungry/C7833": {
+   "audio_channels": 2,
+   "bytes": 67384977,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 168,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:57:47+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 168,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7833M01.XML",
+   "sign": "i_m_hungry",
+   "sign_folder": "I'M HUNGRY",
+   "video": "C7833.MP4"
+  },
+  "i_m_hungry/C7834": {
+   "audio_channels": 2,
+   "bytes": 67384977,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 168,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:57:53+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 168,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7834M01.XML",
+   "sign": "i_m_hungry",
+   "sign_folder": "I'M HUNGRY",
+   "video": "C7834.MP4"
+  },
+  "i_m_sorry/C7816": {
+   "audio_channels": 2,
+   "bytes": 67385254,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 192,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:53:44+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 192,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7816M01.XML",
+   "sign": "i_m_sorry",
+   "sign_folder": "I'M SORRY",
+   "video": "C7816.MP4"
+  },
+  "i_m_sorry/C7817": {
+   "audio_channels": 2,
+   "bytes": 67386446,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 312,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:53:49+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 312,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7817M01.XML",
+   "sign": "i_m_sorry",
+   "sign_folder": "I'M SORRY",
+   "video": "C7817.MP4"
+  },
+  "i_m_sorry/C7818": {
+   "audio_channels": 2,
+   "bytes": 67385494,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 216,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:53:58+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 216,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7818M01.XML",
+   "sign": "i_m_sorry",
+   "sign_folder": "I'M SORRY",
+   "video": "C7818.MP4"
+  },
+  "i_m_sorry/C7819": {
+   "audio_channels": 2,
+   "bytes": 67385494,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 216,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:54:05+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 216,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7819M01.XML",
+   "sign": "i_m_sorry",
+   "sign_folder": "I'M SORRY",
+   "video": "C7819.MP4"
+  },
+  "please_come_to_tata_motors/C7840": {
+   "audio_channels": 2,
+   "bytes": 67387117,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 384,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T13:00:20+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 384,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7840M01.XML",
+   "sign": "please_come_to_tata_motors",
+   "sign_folder": "PLEASE COME TO TATA MOTORS",
+   "video": "C7840.MP4"
+  },
+  "please_come_to_tata_motors/C7842": {
+   "audio_channels": 2,
+   "bytes": 67387357,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 408,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T13:00:41+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 408,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7842M01.XML",
+   "sign": "please_come_to_tata_motors",
+   "sign_folder": "PLEASE COME TO TATA MOTORS",
+   "video": "C7842.MP4"
+  },
+  "please_come_to_tata_motors/C7843": {
+   "audio_channels": 2,
+   "bytes": 67386641,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 336,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T13:00:51+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 336,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7843M01.XML",
+   "sign": "please_come_to_tata_motors",
+   "sign_folder": "PLEASE COME TO TATA MOTORS",
+   "video": "C7843.MP4"
+  },
+  "please_come_to_tata_motors/C7845": {
+   "audio_channels": 2,
+   "bytes": 134496457,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 432,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T13:01:51+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 432,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7845M01.XML",
+   "sign": "please_come_to_tata_motors",
+   "sign_folder": "PLEASE COME TO TATA MOTORS",
+   "video": "C7845.MP4"
+  },
+  "please_come_to_tata_motors/C7847": {
+   "audio_channels": 2,
+   "bytes": 134496933,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 480,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T13:02:17+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 480,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7847M01.XML",
+   "sign": "please_come_to_tata_motors",
+   "sign_folder": "PLEASE COME TO TATA MOTORS",
+   "video": "C7847.MP4"
+  },
+  "this_is_my_laptop/C7787": {
+   "audio_channels": 2,
+   "bytes": 67385689,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 240,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:43:11+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 240,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7787M01.XML",
+   "sign": "this_is_my_laptop",
+   "sign_folder": "THIS IS MY LAPTOP",
+   "video": "C7787.MP4"
+  },
+  "this_is_my_laptop/C7788": {
+   "audio_channels": 2,
+   "bytes": 67385453,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 216,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:43:18+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 216,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7788M01.XML",
+   "sign": "this_is_my_laptop",
+   "sign_folder": "THIS IS MY LAPTOP",
+   "video": "C7788.MP4"
+  },
+  "this_is_my_laptop/C7789": {
+   "audio_channels": 2,
+   "bytes": 67385929,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 264,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:43:25+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 264,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7789M01.XML",
+   "sign": "this_is_my_laptop",
+   "sign_folder": "THIS IS MY LAPTOP",
+   "video": "C7789.MP4"
+  },
+  "this_is_my_laptop/C7790": {
+   "audio_channels": 2,
+   "bytes": 67386165,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 288,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:43:33+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 288,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7790M01.XML",
+   "sign": "this_is_my_laptop",
+   "sign_folder": "THIS IS MY LAPTOP",
+   "video": "C7790.MP4"
+  },
+  "this_is_my_laptop/C7791": {
+   "audio_channels": 2,
+   "bytes": 67385453,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 216,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:43:45+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 216,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7791M01.XML",
+   "sign": "this_is_my_laptop",
+   "sign_folder": "THIS IS MY LAPTOP",
+   "video": "C7791.MP4"
+  },
+  "today_s_lecture/C7856": {
+   "audio_channels": 2,
+   "bytes": 67385689,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 240,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T13:08:01+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 240,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7856M01.XML",
+   "sign": "today_s_lecture",
+   "sign_folder": "TODAY'S LECTURE",
+   "video": "C7856.MP4"
+  },
+  "today_s_lecture/C7857": {
+   "audio_channels": 2,
+   "bytes": 67385453,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 216,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T13:08:45+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 216,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7857M01.XML",
+   "sign": "today_s_lecture",
+   "sign_folder": "TODAY'S LECTURE",
+   "video": "C7857.MP4"
+  },
+  "today_s_lecture/C7858": {
+   "audio_channels": 2,
+   "bytes": 67385213,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 192,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T13:08:58+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 192,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7858M01.XML",
+   "sign": "today_s_lecture",
+   "sign_folder": "TODAY'S LECTURE",
+   "video": "C7858.MP4"
+  },
+  "today_s_lecture/C7859": {
+   "audio_channels": 2,
+   "bytes": 67384737,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 144,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T13:09:12+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 144,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7859M01.XML",
+   "sign": "today_s_lecture",
+   "sign_folder": "TODAY'S LECTURE",
+   "video": "C7859.MP4"
+  },
+  "today_s_lecture/C7860": {
+   "audio_channels": 2,
+   "bytes": 67385213,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 192,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T13:09:33+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 192,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7860M01.XML",
+   "sign": "today_s_lecture",
+   "sign_folder": "TODAY'S LECTURE",
+   "video": "C7860.MP4"
+  },
+  "why_are_you_late/C7803": {
+   "audio_channels": 2,
+   "bytes": 67385453,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 216,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:47:47+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 216,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7803M01.XML",
+   "sign": "why_are_you_late",
+   "sign_folder": "WHY ARE YOU LATE",
+   "video": "C7803.MP4"
+  },
+  "why_are_you_late/C7804": {
+   "audio_channels": 2,
+   "bytes": 67385213,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 192,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:48:10+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 192,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7804M01.XML",
+   "sign": "why_are_you_late",
+   "sign_folder": "WHY ARE YOU LATE",
+   "video": "C7804.MP4"
+  },
+  "why_are_you_late/C7805": {
+   "audio_channels": 2,
+   "bytes": 67384977,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 168,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:48:16+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 168,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7805M01.XML",
+   "sign": "why_are_you_late",
+   "sign_folder": "WHY ARE YOU LATE",
+   "video": "C7805.MP4"
+  },
+  "why_are_you_late/C7806": {
+   "audio_channels": 2,
+   "bytes": 67385213,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 192,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:48:22+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 192,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7806M01.XML",
+   "sign": "why_are_you_late",
+   "sign_folder": "WHY ARE YOU LATE",
+   "video": "C7806.MP4"
+  },
+  "why_are_you_late/C7807": {
+   "audio_channels": 2,
+   "bytes": 67385213,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 192,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:48:28+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 192,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7807M01.XML",
+   "sign": "why_are_you_late",
+   "sign_folder": "WHY ARE YOU LATE",
+   "video": "C7807.MP4"
+  },
+  "why_are_you_late/C7808": {
+   "audio_channels": 2,
+   "bytes": 67385453,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 216,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:48:45+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 216,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7808M01.XML",
+   "sign": "why_are_you_late",
+   "sign_folder": "WHY ARE YOU LATE",
+   "video": "C7808.MP4"
+  },
+  "you_are_beautuful/C7822": {
+   "audio_channels": 2,
+   "bytes": 67384737,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 144,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:55:26+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 144,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7822M01.XML",
+   "sign": "you_are_beautuful",
+   "sign_folder": "YOU ARE BEAUTUFUL",
+   "video": "C7822.MP4"
+  },
+  "you_are_beautuful/C7824": {
+   "audio_channels": 2,
+   "bytes": 67384977,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 168,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:55:52+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 168,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7824M01.XML",
+   "sign": "you_are_beautuful",
+   "sign_folder": "YOU ARE BEAUTUFUL",
+   "video": "C7824.MP4"
+  },
+  "you_are_beautuful/C7825": {
+   "audio_channels": 2,
+   "bytes": 67384977,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 168,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:56:06+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 168,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7825M01.XML",
+   "sign": "you_are_beautuful",
+   "sign_folder": "YOU ARE BEAUTUFUL",
+   "video": "C7825.MP4"
+  },
+  "you_are_beautuful/C7826": {
+   "audio_channels": 2,
+   "bytes": 67384977,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 168,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:56:16+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 168,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7826M01.XML",
+   "sign": "you_are_beautuful",
+   "sign_folder": "YOU ARE BEAUTUFUL",
+   "video": "C7826.MP4"
+  },
+  "you_are_beautuful/C7827": {
+   "audio_channels": 2,
+   "bytes": 67384977,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 168,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:56:21+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 168,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7827M01.XML",
+   "sign": "you_are_beautuful",
+   "sign_folder": "YOU ARE BEAUTUFUL",
+   "video": "C7827.MP4"
+  },
+  "you_are_beautuful/C7828": {
+   "audio_channels": 2,
+   "bytes": 67384977,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 168,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T12:56:26+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 168,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7828M01.XML",
+   "sign": "you_are_beautuful",
+   "sign_folder": "YOU ARE BEAUTUFUL",
+   "video": "C7828.MP4"
+  },
+  "you_did_a_mistake/C7861": {
+   "audio_channels": 2,
+   "bytes": 67385213,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 192,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T13:10:27+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 192,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7861M01.XML",
+   "sign": "you_did_a_mistake",
+   "sign_folder": "YOU DID A MISTAKE",
+   "video": "C7861.MP4"
+  },
+  "you_did_a_mistake/C7862": {
+   "audio_channels": 2,
+   "bytes": 67385453,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 216,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T13:10:35+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 216,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7862M01.XML",
+   "sign": "you_did_a_mistake",
+   "sign_folder": "YOU DID A MISTAKE",
+   "video": "C7862.MP4"
+  },
+  "you_did_a_mistake/C7863": {
+   "audio_channels": 2,
+   "bytes": 67385453,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 216,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T13:10:44+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 216,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7863M01.XML",
+   "sign": "you_did_a_mistake",
+   "sign_folder": "YOU DID A MISTAKE",
+   "video": "C7863.MP4"
+  },
+  "you_did_a_mistake/C7864": {
+   "audio_channels": 2,
+   "bytes": 67385689,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 240,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T13:10:51+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 240,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7864M01.XML",
+   "sign": "you_did_a_mistake",
+   "sign_folder": "YOU DID A MISTAKE",
+   "video": "C7864.MP4"
+  },
+  "you_did_a_mistake/C7865": {
+   "audio_channels": 2,
+   "bytes": 67385453,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 216,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T13:10:58+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 216,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7865M01.XML",
+   "sign": "you_did_a_mistake",
+   "sign_folder": "YOU DID A MISTAKE",
+   "video": "C7865.MP4"
+  },
+  "you_did_a_mistake/C7866": {
+   "audio_channels": 2,
+   "bytes": 67384501,
+   "capture_fps": "50.00p",
+   "codec": "AVC_1920_1080_HP@L42",
+   "container": {
+    "fps": 50.0,
+    "frames": 120,
+    "height": 1080,
+    "width": 1920
+   },
+   "created": "2026-10-09T13:11:04+05:30",
+   "device": "Sony ILCE-7M4",
+   "duration_frames": 120,
+   "lens": "FE 24-105mm F4 G OSS",
+   "pixels": "1920x1080",
+   "sidecar": "C7866M01.XML",
+   "sign": "you_did_a_mistake",
+   "sign_folder": "YOU DID A MISTAKE",
+   "video": "C7866.MP4"
+  }
+ },
+ "shipped": {
+  "skeleton": [
+   "alright",
+   "do_you_have_a_problem",
+   "doubt_is_clear",
+   "good_afternoon",
+   "good_evening",
+   "good_morning",
+   "good_night",
+   "he",
+   "hello",
+   "how_are_you",
+   "i",
+   "i_help_you",
+   "i_m_hungry",
+   "it",
+   "please_come_to_tata_motors",
+   "pleased",
+   "she",
+   "thank_you",
+   "they",
+   "today_s_lecture",
+   "we",
+   "you",
+   "you_are_beautuful",
+   "you_did_a_mistake",
+   "you_plural"
+  ],
+  "skeleton_only": [],
+  "smplx": [
+   "alright",
+   "do_you_have_a_problem",
+   "doubt_is_clear",
+   "good_afternoon",
+   "good_evening",
+   "good_morning",
+   "good_night",
+   "he",
+   "hello",
+   "how_are_you",
+   "i",
+   "i_help_you",
+   "i_m_hungry",
+   "it",
+   "please_come_to_tata_motors",
+   "pleased",
+   "she",
+   "thank_you",
+   "they",
+   "today_s_lecture",
+   "we",
+   "you",
+   "you_are_beautuful",
+   "you_did_a_mistake",
+   "you_plural"
+  ],
+  "smplx_only": []
+ },
+ "signer": {
+  "do_you_have_a_problem/C7810": {
+   "forearm": 0.3601,
+   "hand": 0.2692,
+   "neck_to_head": 0.1025,
+   "shoulder_width": 0.4886,
+   "upper_arm": 0.3566
+  },
+  "do_you_have_a_problem/C7811": {
+   "forearm": 0.3528,
+   "hand": 0.269,
+   "neck_to_head": 0.1069,
+   "shoulder_width": 0.4871,
+   "upper_arm": 0.3538
+  },
+  "do_you_have_a_problem/C7813": {
+   "forearm": 0.355,
+   "hand": 0.2632,
+   "neck_to_head": 0.1072,
+   "shoulder_width": 0.4869,
+   "upper_arm": 0.3556
+  },
+  "do_you_have_a_problem/C7814": {
+   "forearm": 0.3555,
+   "hand": 0.2633,
+   "neck_to_head": 0.108,
+   "shoulder_width": 0.489,
+   "upper_arm": 0.3543
+  },
+  "do_you_have_a_problem/C7815": {
+   "forearm": 0.3699,
+   "hand": 0.2669,
+   "neck_to_head": 0.1053,
+   "shoulder_width": 0.4865,
+   "upper_arm": 0.3611
+  },
+  "do_you_understand/C7792": {
+   "forearm": 0.3411,
+   "hand": 0.3815,
+   "neck_to_head": 0.1121,
+   "shoulder_width": 0.4452,
+   "upper_arm": 0.3691
+  },
+  "do_you_understand/C7793": {
+   "forearm": 0.3392,
+   "hand": 0.3242,
+   "neck_to_head": 0.1126,
+   "shoulder_width": 0.4455,
+   "upper_arm": 0.3717
+  },
+  "do_you_understand/C7794": {
+   "forearm": 0.3384,
+   "hand": 0.3899,
+   "neck_to_head": 0.1125,
+   "shoulder_width": 0.4467,
+   "upper_arm": 0.3729
+  },
+  "do_you_understand/C7795": {
+   "forearm": 0.3391,
+   "hand": 0.3809,
+   "neck_to_head": 0.1134,
+   "shoulder_width": 0.4459,
+   "upper_arm": 0.3704
+  },
+  "do_you_understand/C7796": {
+   "forearm": 0.3413,
+   "hand": 0.3878,
+   "neck_to_head": 0.1124,
+   "shoulder_width": 0.4493,
+   "upper_arm": 0.372
+  },
+  "doubt_is_clear/C7848": {
+   "forearm": 0.3697,
+   "hand": 0.1297,
+   "neck_to_head": 0.1182,
+   "shoulder_width": 0.5069,
+   "upper_arm": 0.3568
+  },
+  "doubt_is_clear/C7849": {
+   "forearm": 0.3518,
+   "hand": 0.1267,
+   "neck_to_head": 0.116,
+   "shoulder_width": 0.4996,
+   "upper_arm": 0.3578
+  },
+  "doubt_is_clear/C7850": {
+   "forearm": 0.3482,
+   "hand": 0.1236,
+   "neck_to_head": 0.1225,
+   "shoulder_width": 0.4917,
+   "upper_arm": 0.3672
+  },
+  "doubt_is_clear/C7851": {
+   "forearm": 0.3729,
+   "hand": 0.1314,
+   "neck_to_head": 0.1176,
+   "shoulder_width": 0.5086,
+   "upper_arm": 0.3656
+  },
+  "doubt_is_clear/C7852": {
+   "forearm": 0.3627,
+   "hand": 0.1256,
+   "neck_to_head": 0.123,
+   "shoulder_width": 0.5065,
+   "upper_arm": 0.3612
+  },
+  "i_have_a_doubt/C7797": {
+   "forearm": 0.3355,
+   "hand": 0.3924,
+   "neck_to_head": 0.118,
+   "shoulder_width": 0.4597,
+   "upper_arm": 0.3668
+  },
+  "i_have_a_doubt/C7798": {
+   "forearm": 0.3364,
+   "hand": 0.3947,
+   "neck_to_head": 0.117,
+   "shoulder_width": 0.4632,
+   "upper_arm": 0.3629
+  },
+  "i_have_a_doubt/C7800": {
+   "forearm": 0.3349,
+   "hand": 0.395,
+   "neck_to_head": 0.1166,
+   "shoulder_width": 0.4609,
+   "upper_arm": 0.3639
+  },
+  "i_have_a_doubt/C7801": {
+   "forearm": 0.3362,
+   "hand": 0.3985,
+   "neck_to_head": 0.116,
+   "shoulder_width": 0.4622,
+   "upper_arm": 0.3622
+  },
+  "i_have_a_doubt/C7802": {
+   "forearm": 0.3405,
+   "hand": 0.3931,
+   "neck_to_head": 0.1159,
+   "shoulder_width": 0.4636,
+   "upper_arm": 0.3625
+  },
+  "i_help_you/C7782": {
+   "forearm": 0.3388,
+   "hand": 0.1144,
+   "neck_to_head": 0.1231,
+   "shoulder_width": 0.448,
+   "upper_arm": 0.3821
+  },
+  "i_help_you/C7783": {
+   "forearm": 0.3424,
+   "hand": 0.1128,
+   "neck_to_head": 0.1238,
+   "shoulder_width": 0.447,
+   "upper_arm": 0.3838
+  },
+  "i_help_you/C7784": {
+   "forearm": 0.3384,
+   "hand": 0.1069,
+   "neck_to_head": 0.1231,
+   "shoulder_width": 0.4531,
+   "upper_arm": 0.3844
+  },
+  "i_help_you/C7785": {
+   "forearm": 0.3353,
+   "hand": 0.1061,
+   "neck_to_head": 0.1235,
+   "shoulder_width": 0.449,
+   "upper_arm": 0.386
+  },
+  "i_help_you/C7786": {
+   "forearm": 0.3333,
+   "hand": 0.1081,
+   "neck_to_head": 0.1249,
+   "shoulder_width": 0.4485,
+   "upper_arm": 0.3877
+  },
+  "i_help_you_lecturer/C7777": {
+   "forearm": 0.3675,
+   "hand": 0.1207,
+   "neck_to_head": 0.1305,
+   "shoulder_width": 0.5091,
+   "upper_arm": 0.3884
+  },
+  "i_help_you_lecturer/C7778": {
+   "forearm": 0.3752,
+   "hand": 0.1238,
+   "neck_to_head": 0.1319,
+   "shoulder_width": 0.5081,
+   "upper_arm": 0.3837
+  },
+  "i_help_you_lecturer/C7779": {
+   "forearm": 0.3785,
+   "hand": 0.1234,
+   "neck_to_head": 0.1292,
+   "shoulder_width": 0.5278,
+   "upper_arm": 0.3875
+  },
+  "i_help_you_lecturer/C7780": {
+   "forearm": 0.3865,
+   "hand": 0.1221,
+   "neck_to_head": 0.1339,
+   "shoulder_width": 0.5355,
+   "upper_arm": 0.3866
+  },
+  "i_help_you_lecturer/C7781": {
+   "forearm": 0.3854,
+   "hand": 0.1236,
+   "neck_to_head": 0.1305,
+   "shoulder_width": 0.529,
+   "upper_arm": 0.3901
+  },
+  "i_m_hungry/C7829": {
+   "forearm": 0.327,
+   "hand": 0.1004,
+   "neck_to_head": 0.1249,
+   "shoulder_width": 0.4748,
+   "upper_arm": 0.3841
+  },
+  "i_m_hungry/C7830": {
+   "forearm": 0.3247,
+   "hand": 0.0986,
+   "neck_to_head": 0.1242,
+   "shoulder_width": 0.4738,
+   "upper_arm": 0.3825
+  },
+  "i_m_hungry/C7831": {
+   "forearm": 0.3242,
+   "hand": 0.0984,
+   "neck_to_head": 0.1227,
+   "shoulder_width": 0.4715,
+   "upper_arm": 0.389
+  },
+  "i_m_hungry/C7832": {
+   "forearm": 0.3277,
+   "hand": 0.1021,
+   "neck_to_head": 0.1201,
+   "shoulder_width": 0.4769,
+   "upper_arm": 0.3858
+  },
+  "i_m_hungry/C7833": {
+   "forearm": 0.3407,
+   "hand": 0.1055,
+   "neck_to_head": 0.1205,
+   "shoulder_width": 0.4738,
+   "upper_arm": 0.386
+  },
+  "i_m_hungry/C7834": {
+   "forearm": 0.3346,
+   "hand": 0.1006,
+   "neck_to_head": 0.1176,
+   "shoulder_width": 0.4743,
+   "upper_arm": 0.3797
+  },
+  "i_m_sorry/C7816": {
+   "forearm": 0.3514,
+   "hand": 0.2632,
+   "neck_to_head": 0.1168,
+   "shoulder_width": 0.4494,
+   "upper_arm": 0.3537
+  },
+  "i_m_sorry/C7817": {
+   "forearm": 0.3471,
+   "hand": 0.2594,
+   "neck_to_head": 0.1194,
+   "shoulder_width": 0.4416,
+   "upper_arm": 0.3565
+  },
+  "i_m_sorry/C7818": {
+   "forearm": 0.349,
+   "hand": 0.2587,
+   "neck_to_head": 0.1179,
+   "shoulder_width": 0.4506,
+   "upper_arm": 0.3554
+  },
+  "i_m_sorry/C7819": {
+   "forearm": 0.3428,
+   "hand": 0.2646,
+   "neck_to_head": 0.1193,
+   "shoulder_width": 0.4465,
+   "upper_arm": 0.3605
+  },
+  "please_come_to_tata_motors/C7840": {
+   "forearm": 0.3362,
+   "hand": 0.1248,
+   "neck_to_head": 0.1262,
+   "shoulder_width": 0.4839,
+   "upper_arm": 0.3886
+  },
+  "please_come_to_tata_motors/C7842": {
+   "forearm": 0.334,
+   "hand": 0.1231,
+   "neck_to_head": 0.1265,
+   "shoulder_width": 0.4799,
+   "upper_arm": 0.3859
+  },
+  "please_come_to_tata_motors/C7843": {
+   "forearm": 0.3304,
+   "hand": 0.1203,
+   "neck_to_head": 0.1234,
+   "shoulder_width": 0.4873,
+   "upper_arm": 0.379
+  },
+  "please_come_to_tata_motors/C7845": {
+   "forearm": 0.3386,
+   "hand": 0.1212,
+   "neck_to_head": 0.1212,
+   "shoulder_width": 0.4823,
+   "upper_arm": 0.3715
+  },
+  "please_come_to_tata_motors/C7847": {
+   "forearm": 0.3323,
+   "hand": 0.121,
+   "neck_to_head": 0.1247,
+   "shoulder_width": 0.48,
+   "upper_arm": 0.3793
+  },
+  "this_is_my_laptop/C7787": {
+   "forearm": 0.3355,
+   "hand": 0.2542,
+   "neck_to_head": 0.1274,
+   "shoulder_width": 0.468,
+   "upper_arm": 0.3414
+  },
+  "this_is_my_laptop/C7788": {
+   "forearm": 0.3336,
+   "hand": 0.2555,
+   "neck_to_head": 0.1278,
+   "shoulder_width": 0.462,
+   "upper_arm": 0.3405
+  },
+  "this_is_my_laptop/C7789": {
+   "forearm": 0.3204,
+   "hand": 0.4014,
+   "neck_to_head": 0.1276,
+   "shoulder_width": 0.4576,
+   "upper_arm": 0.3481
+  },
+  "this_is_my_laptop/C7790": {
+   "forearm": 0.3238,
+   "hand": 0.4082,
+   "neck_to_head": 0.1243,
+   "shoulder_width": 0.4594,
+   "upper_arm": 0.3522
+  },
+  "this_is_my_laptop/C7791": {
+   "forearm": 0.3278,
+   "hand": 0.2614,
+   "neck_to_head": 0.1275,
+   "shoulder_width": 0.4683,
+   "upper_arm": 0.3405
+  },
+  "today_s_lecture/C7856": {
+   "forearm": 0.3686,
+   "hand": 0.134,
+   "neck_to_head": 0.1201,
+   "shoulder_width": 0.4721,
+   "upper_arm": 0.3318
+  },
+  "today_s_lecture/C7857": {
+   "forearm": 0.4239,
+   "hand": 0.1325,
+   "neck_to_head": 0.124,
+   "shoulder_width": 0.4827,
+   "upper_arm": 0.3256
+  },
+  "today_s_lecture/C7858": {
+   "forearm": 0.4641,
+   "hand": 0.1384,
+   "neck_to_head": 0.1313,
+   "shoulder_width": 0.4952,
+   "upper_arm": 0.3369
+  },
+  "today_s_lecture/C7859": {
+   "forearm": 0.4332,
+   "hand": 0.1313,
+   "neck_to_head": 0.1264,
+   "shoulder_width": 0.4876,
+   "upper_arm": 0.3364
+  },
+  "today_s_lecture/C7860": {
+   "forearm": 0.4393,
+   "hand": 0.1315,
+   "neck_to_head": 0.1246,
+   "shoulder_width": 0.4832,
+   "upper_arm": 0.3507
+  },
+  "why_are_you_late/C7803": {
+   "forearm": 0.3298,
+   "hand": 0.247,
+   "neck_to_head": 0.1221,
+   "shoulder_width": 0.4463,
+   "upper_arm": 0.3528
+  },
+  "why_are_you_late/C7804": {
+   "forearm": 0.3255,
+   "hand": 0.2501,
+   "neck_to_head": 0.1231,
+   "shoulder_width": 0.4498,
+   "upper_arm": 0.3581
+  },
+  "why_are_you_late/C7805": {
+   "forearm": 0.3316,
+   "hand": 0.2365,
+   "neck_to_head": 0.1243,
+   "shoulder_width": 0.4535,
+   "upper_arm": 0.3503
+  },
+  "why_are_you_late/C7806": {
+   "forearm": 0.3297,
+   "hand": 0.2434,
+   "neck_to_head": 0.1228,
+   "shoulder_width": 0.4526,
+   "upper_arm": 0.3552
+  },
+  "why_are_you_late/C7807": {
+   "forearm": 0.333,
+   "hand": 0.2613,
+   "neck_to_head": 0.1209,
+   "shoulder_width": 0.454,
+   "upper_arm": 0.3568
+  },
+  "why_are_you_late/C7808": {
+   "forearm": 0.3331,
+   "hand": 0.2422,
+   "neck_to_head": 0.122,
+   "shoulder_width": 0.4536,
+   "upper_arm": 0.3541
+  },
+  "you_are_beautuful/C7822": {
+   "forearm": 0.3532,
+   "hand": 0.1278,
+   "neck_to_head": 0.1104,
+   "shoulder_width": 0.4574,
+   "upper_arm": 0.3697
+  },
+  "you_are_beautuful/C7824": {
+   "forearm": 0.3543,
+   "hand": 0.2472,
+   "neck_to_head": 0.1117,
+   "shoulder_width": 0.4564,
+   "upper_arm": 0.3646
+  },
+  "you_are_beautuful/C7825": {
+   "forearm": 0.349,
+   "hand": 0.2428,
+   "neck_to_head": 0.1156,
+   "shoulder_width": 0.4545,
+   "upper_arm": 0.3615
+  },
+  "you_are_beautuful/C7826": {
+   "forearm": 0.3465,
+   "hand": 0.253,
+   "neck_to_head": 0.1134,
+   "shoulder_width": 0.4513,
+   "upper_arm": 0.3615
+  },
+  "you_are_beautuful/C7827": {
+   "forearm": 0.3455,
+   "hand": 0.2539,
+   "neck_to_head": 0.1094,
+   "shoulder_width": 0.4533,
+   "upper_arm": 0.3639
+  },
+  "you_are_beautuful/C7828": {
+   "forearm": 0.3479,
+   "hand": 0.255,
+   "neck_to_head": 0.1108,
+   "shoulder_width": 0.4558,
+   "upper_arm": 0.3635
+  },
+  "you_did_a_mistake/C7861": {
+   "forearm": 0.3282,
+   "hand": 0.1209,
+   "neck_to_head": 0.1202,
+   "shoulder_width": 0.4499,
+   "upper_arm": 0.3565
+  },
+  "you_did_a_mistake/C7862": {
+   "forearm": 0.3454,
+   "hand": 0.1243,
+   "neck_to_head": 0.1192,
+   "shoulder_width": 0.4547,
+   "upper_arm": 0.3573
+  },
+  "you_did_a_mistake/C7863": {
+   "forearm": 0.3314,
+   "hand": 0.1248,
+   "neck_to_head": 0.1214,
+   "shoulder_width": 0.4541,
+   "upper_arm": 0.3585
+  },
+  "you_did_a_mistake/C7864": {
+   "forearm": 0.3305,
+   "hand": 0.1256,
+   "neck_to_head": 0.1199,
+   "shoulder_width": 0.4462,
+   "upper_arm": 0.3595
+  },
+  "you_did_a_mistake/C7865": {
+   "forearm": 0.3395,
+   "hand": 0.1274,
+   "neck_to_head": 0.1222,
+   "shoulder_width": 0.4515,
+   "upper_arm": 0.3558
+  },
+  "you_did_a_mistake/C7866": {
+   "forearm": 0.3267,
+   "hand": 0.1131,
+   "neck_to_head": 0.1252,
+   "shoulder_width": 0.4537,
+   "upper_arm": 0.3474
+  }
+ },
+ "skeleton": {
+  "do_you_have_a_problem/C7810": {
+   "body_dropout": 0.05556,
+   "body_screen": "reject",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 216,
+   "gloss": "DO_YOU_HAVE_A_PROBLEM",
+   "hand_class": {
+    "l": "unused",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 1.0,
+     "fraction": 1.0,
+     "never_solved": 1.0,
+     "one_run": 1.0,
+     "present": 1.0,
+     "wrist_rise": 0.046
+    },
+    "r": {
+     "collapse": 0.3611,
+     "fraction": 0.3657,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.4138
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.36574,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "do_you_have_a_problem",
+   "source_video": "C7810.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7810"
+  },
+  "do_you_have_a_problem/C7811": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 216,
+   "gloss": "DO_YOU_HAVE_A_PROBLEM",
+   "hand_class": {
+    "l": "unused",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 1.0,
+     "fraction": 1.0,
+     "never_solved": 1.0,
+     "one_run": 1.0,
+     "present": 1.0,
+     "wrist_rise": 0.0488
+    },
+    "r": {
+     "collapse": 0.3843,
+     "fraction": 0.4028,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.3975
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.40278,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "do_you_have_a_problem",
+   "source_video": "C7810.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7811"
+  },
+  "do_you_have_a_problem/C7813": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 192,
+   "gloss": "DO_YOU_HAVE_A_PROBLEM",
+   "hand_class": {
+    "l": "unused",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 1.0,
+     "fraction": 1.0,
+     "never_solved": 1.0,
+     "one_run": 1.0,
+     "present": 1.0,
+     "wrist_rise": 0.0403
+    },
+    "r": {
+     "collapse": 0.401,
+     "fraction": 0.4115,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.3806
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.41146,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "do_you_have_a_problem",
+   "source_video": "C7810.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7813"
+  },
+  "do_you_have_a_problem/C7814": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 192,
+   "gloss": "DO_YOU_HAVE_A_PROBLEM",
+   "hand_class": {
+    "l": "unused",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 1.0,
+     "fraction": 1.0,
+     "never_solved": 1.0,
+     "one_run": 1.0,
+     "present": 1.0,
+     "wrist_rise": 0.0467
+    },
+    "r": {
+     "collapse": 0.3906,
+     "fraction": 0.401,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.3827
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.40104,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "do_you_have_a_problem",
+   "source_video": "C7810.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7814"
+  },
+  "do_you_have_a_problem/C7815": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 144,
+   "gloss": "DO_YOU_HAVE_A_PROBLEM",
+   "hand_class": {
+    "l": "unused",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 1.0,
+     "fraction": 1.0,
+     "never_solved": 1.0,
+     "one_run": 1.0,
+     "present": 1.0,
+     "wrist_rise": 0.0464
+    },
+    "r": {
+     "collapse": 0.2222,
+     "fraction": 0.2361,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.4704
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.23611,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "do_you_have_a_problem",
+   "source_video": "C7810.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7815"
+  },
+  "do_you_understand/C7792": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 192,
+   "gloss": "DO_YOU_UNDERSTAND",
+   "hand_class": {
+    "l": "unused",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 1.0,
+     "fraction": 1.0,
+     "never_solved": 1.0,
+     "one_run": 1.0,
+     "present": 1.0,
+     "wrist_rise": 0.0342
+    },
+    "r": {
+     "collapse": 0.5052,
+     "fraction": 0.5885,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.3353
+    }
+   },
+   "hand_screen": "reject",
+   "hand_unsolved_active": 0.58854,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "do_you_understand",
+   "source_video": "C7792.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7792"
+  },
+  "do_you_understand/C7793": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 192,
+   "gloss": "DO_YOU_UNDERSTAND",
+   "hand_class": {
+    "l": "unused",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 1.0,
+     "fraction": 1.0,
+     "never_solved": 1.0,
+     "one_run": 1.0,
+     "present": 1.0,
+     "wrist_rise": 0.0438
+    },
+    "r": {
+     "collapse": 0.5,
+     "fraction": 0.5365,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.2904
+    }
+   },
+   "hand_screen": "reject",
+   "hand_unsolved_active": 0.53646,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "do_you_understand",
+   "source_video": "C7792.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7793"
+  },
+  "do_you_understand/C7794": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 192,
+   "gloss": "DO_YOU_UNDERSTAND",
+   "hand_class": {
+    "l": "unused",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 1.0,
+     "fraction": 1.0,
+     "never_solved": 1.0,
+     "one_run": 1.0,
+     "present": 1.0,
+     "wrist_rise": 0.0434
+    },
+    "r": {
+     "collapse": 0.5365,
+     "fraction": 0.5938,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.2767
+    }
+   },
+   "hand_screen": "reject",
+   "hand_unsolved_active": 0.59375,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "do_you_understand",
+   "source_video": "C7792.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7794"
+  },
+  "do_you_understand/C7795": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 192,
+   "gloss": "DO_YOU_UNDERSTAND",
+   "hand_class": {
+    "l": "unused",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 1.0,
+     "fraction": 1.0,
+     "never_solved": 1.0,
+     "one_run": 1.0,
+     "present": 1.0,
+     "wrist_rise": 0.0441
+    },
+    "r": {
+     "collapse": 0.5312,
+     "fraction": 0.5833,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.2633
+    }
+   },
+   "hand_screen": "reject",
+   "hand_unsolved_active": 0.58333,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "do_you_understand",
+   "source_video": "C7792.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7795"
+  },
+  "do_you_understand/C7796": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 192,
+   "gloss": "DO_YOU_UNDERSTAND",
+   "hand_class": {
+    "l": "unused",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 1.0,
+     "fraction": 1.0,
+     "never_solved": 1.0,
+     "one_run": 1.0,
+     "present": 1.0,
+     "wrist_rise": 0.0409
+    },
+    "r": {
+     "collapse": 0.5417,
+     "fraction": 0.5833,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.2827
+    }
+   },
+   "hand_screen": "reject",
+   "hand_unsolved_active": 0.58333,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "do_you_understand",
+   "source_video": "C7792.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7796"
+  },
+  "doubt_is_clear/C7848": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 192,
+   "gloss": "DOUBT_IS_CLEAR",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.0,
+     "fraction": 0.0,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.4638
+    },
+    "r": {
+     "collapse": 0.0,
+     "fraction": 0.0104,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.6371
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.01042,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "doubt_is_clear",
+   "source_video": "C7848.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7848"
+  },
+  "doubt_is_clear/C7849": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 216,
+   "gloss": "DOUBT_IS_CLEAR",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.0,
+     "fraction": 0.0139,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.3887
+    },
+    "r": {
+     "collapse": 0.0,
+     "fraction": 0.037,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.52
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.03704,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "doubt_is_clear",
+   "source_video": "C7848.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7849"
+  },
+  "doubt_is_clear/C7850": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 264,
+   "gloss": "DOUBT_IS_CLEAR",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.0,
+     "fraction": 0.0,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.3246
+    },
+    "r": {
+     "collapse": 0.0,
+     "fraction": 0.0227,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.4664
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.02273,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "doubt_is_clear",
+   "source_video": "C7848.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7850"
+  },
+  "doubt_is_clear/C7851": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 216,
+   "gloss": "DOUBT_IS_CLEAR",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.0,
+     "fraction": 0.0,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.4537
+    },
+    "r": {
+     "collapse": 0.0,
+     "fraction": 0.0278,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.687
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.02778,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "doubt_is_clear",
+   "source_video": "C7848.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7851"
+  },
+  "doubt_is_clear/C7852": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 192,
+   "gloss": "DOUBT_IS_CLEAR",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.0,
+     "fraction": 0.0,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.3532
+    },
+    "r": {
+     "collapse": 0.0,
+     "fraction": 0.026,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.6317
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.02604,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "doubt_is_clear",
+   "source_video": "C7848.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7852"
+  },
+  "i_have_a_doubt/C7797": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 192,
+   "gloss": "I_HAVE_A_DOUBT",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.9948,
+     "fraction": 0.9948,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.0439
+    },
+    "r": {
+     "collapse": 0.5312,
+     "fraction": 0.5365,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.2703
+    }
+   },
+   "hand_screen": "reject",
+   "hand_unsolved_active": 0.99479,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "i_have_a_doubt",
+   "source_video": "C7797.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7797"
+  },
+  "i_have_a_doubt/C7798": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 192,
+   "gloss": "I_HAVE_A_DOUBT",
+   "hand_class": {
+    "l": "unused",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 1.0,
+     "fraction": 1.0,
+     "never_solved": 1.0,
+     "one_run": 1.0,
+     "present": 1.0,
+     "wrist_rise": 0.0398
+    },
+    "r": {
+     "collapse": 0.5677,
+     "fraction": 0.5885,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.2578
+    }
+   },
+   "hand_screen": "reject",
+   "hand_unsolved_active": 0.58854,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "i_have_a_doubt",
+   "source_video": "C7797.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7798"
+  },
+  "i_have_a_doubt/C7800": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 168,
+   "gloss": "I_HAVE_A_DOUBT",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.9464,
+     "fraction": 0.9464,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.0377
+    },
+    "r": {
+     "collapse": 0.5119,
+     "fraction": 0.5714,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.2754
+    }
+   },
+   "hand_screen": "reject",
+   "hand_unsolved_active": 0.94643,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "i_have_a_doubt",
+   "source_video": "C7797.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7800"
+  },
+  "i_have_a_doubt/C7801": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 192,
+   "gloss": "I_HAVE_A_DOUBT",
+   "hand_class": {
+    "l": "unused",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 1.0,
+     "fraction": 1.0,
+     "never_solved": 1.0,
+     "one_run": 1.0,
+     "present": 1.0,
+     "wrist_rise": 0.0478
+    },
+    "r": {
+     "collapse": 0.5365,
+     "fraction": 0.5521,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.2636
+    }
+   },
+   "hand_screen": "reject",
+   "hand_unsolved_active": 0.55208,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "i_have_a_doubt",
+   "source_video": "C7797.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7801"
+  },
+  "i_have_a_doubt/C7802": {
+   "body_dropout": 0.00521,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 192,
+   "gloss": "I_HAVE_A_DOUBT",
+   "hand_class": {
+    "l": "unused",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 1.0,
+     "fraction": 1.0,
+     "never_solved": 1.0,
+     "one_run": 1.0,
+     "present": 1.0,
+     "wrist_rise": 0.0479
+    },
+    "r": {
+     "collapse": 0.5417,
+     "fraction": 0.5521,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.2746
+    }
+   },
+   "hand_screen": "reject",
+   "hand_unsolved_active": 0.55208,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "i_have_a_doubt",
+   "source_video": "C7797.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7802"
+  },
+  "i_help_you/C7782": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 216,
+   "gloss": "I_HELP_YOU",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.0,
+     "fraction": 0.1296,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.1667
+    },
+    "r": {
+     "collapse": 0.0,
+     "fraction": 0.0046,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.2858
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.12963,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "i_help_you",
+   "source_video": "C7782.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7782"
+  },
+  "i_help_you/C7783": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 216,
+   "gloss": "I_HELP_YOU",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.0,
+     "fraction": 0.0556,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.1434
+    },
+    "r": {
+     "collapse": 0.0,
+     "fraction": 0.0046,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.2446
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.05556,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "i_help_you",
+   "source_video": "C7782.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7783"
+  },
+  "i_help_you/C7784": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 216,
+   "gloss": "I_HELP_YOU",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.0741,
+     "fraction": 0.3472,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.127
+    },
+    "r": {
+     "collapse": 0.0,
+     "fraction": 0.0,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.253
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.34722,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "i_help_you",
+   "source_video": "C7782.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7784"
+  },
+  "i_help_you/C7785": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 264,
+   "gloss": "I_HELP_YOU",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.0,
+     "fraction": 0.3598,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.1137
+    },
+    "r": {
+     "collapse": 0.0,
+     "fraction": 0.0,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.225
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.35985,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "i_help_you",
+   "source_video": "C7782.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7785"
+  },
+  "i_help_you/C7786": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 240,
+   "gloss": "I_HELP_YOU",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.0,
+     "fraction": 0.1417,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.1291
+    },
+    "r": {
+     "collapse": 0.0,
+     "fraction": 0.0042,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.2445
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.14167,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "i_help_you",
+   "source_video": "C7782.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7786"
+  },
+  "i_help_you_lecturer/C7777": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 384,
+   "gloss": "I_HELP_YOU_LECTURER",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.0443,
+     "fraction": 0.0833,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.388
+    },
+    "r": {
+     "collapse": 0.0,
+     "fraction": 0.0521,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.2219
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.08333,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "i_help_you_lecturer",
+   "source_video": "C7777.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7777"
+  },
+  "i_help_you_lecturer/C7778": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 192,
+   "gloss": "I_HELP_YOU_LECTURER",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.1667,
+     "fraction": 0.25,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.2058
+    },
+    "r": {
+     "collapse": 0.0,
+     "fraction": 0.0156,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.2075
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.25,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "i_help_you_lecturer",
+   "source_video": "C7777.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7778"
+  },
+  "i_help_you_lecturer/C7779": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 216,
+   "gloss": "I_HELP_YOU_LECTURER",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.0602,
+     "fraction": 0.1343,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.1061
+    },
+    "r": {
+     "collapse": 0.0,
+     "fraction": 0.0694,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.152
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.13426,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "i_help_you_lecturer",
+   "source_video": "C7777.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7779"
+  },
+  "i_help_you_lecturer/C7780": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 240,
+   "gloss": "I_HELP_YOU_LECTURER",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.1417,
+     "fraction": 0.2,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.1686
+    },
+    "r": {
+     "collapse": 0.0625,
+     "fraction": 0.1375,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.1804
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.2,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "i_help_you_lecturer",
+   "source_video": "C7777.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7780"
+  },
+  "i_help_you_lecturer/C7781": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 216,
+   "gloss": "I_HELP_YOU_LECTURER",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.0046,
+     "fraction": 0.0741,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.174
+    },
+    "r": {
+     "collapse": 0.0,
+     "fraction": 0.0417,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.1897
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.07407,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "i_help_you_lecturer",
+   "source_video": "C7777.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7781"
+  },
+  "i_m_hungry/C7829": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 192,
+   "gloss": "I_M_HUNGRY",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.0,
+     "fraction": 0.3177,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.1226
+    },
+    "r": {
+     "collapse": 0.0,
+     "fraction": 0.0417,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.2294
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.31771,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "i_m_hungry",
+   "source_video": "C7829.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7829"
+  },
+  "i_m_hungry/C7830": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 168,
+   "gloss": "I_M_HUNGRY",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.0,
+     "fraction": 0.375,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.1159
+    },
+    "r": {
+     "collapse": 0.0,
+     "fraction": 0.0893,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.2477
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.375,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "i_m_hungry",
+   "source_video": "C7829.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7830"
+  },
+  "i_m_hungry/C7831": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 216,
+   "gloss": "I_M_HUNGRY",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.0,
+     "fraction": 0.1343,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.1151
+    },
+    "r": {
+     "collapse": 0.0,
+     "fraction": 0.0417,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.211
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.13426,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "i_m_hungry",
+   "source_video": "C7829.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7831"
+  },
+  "i_m_hungry/C7832": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 192,
+   "gloss": "I_M_HUNGRY",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.0,
+     "fraction": 0.3281,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.1277
+    },
+    "r": {
+     "collapse": 0.0,
+     "fraction": 0.0677,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.2324
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.32812,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "i_m_hungry",
+   "source_video": "C7829.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7832"
+  },
+  "i_m_hungry/C7833": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 168,
+   "gloss": "I_M_HUNGRY",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.0,
+     "fraction": 0.2619,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.1357
+    },
+    "r": {
+     "collapse": 0.0,
+     "fraction": 0.1429,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.2981
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.2619,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "i_m_hungry",
+   "source_video": "C7829.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7833"
+  },
+  "i_m_hungry/C7834": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 168,
+   "gloss": "I_M_HUNGRY",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.0,
+     "fraction": 0.5476,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.1253
+    },
+    "r": {
+     "collapse": 0.0,
+     "fraction": 0.1012,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.2611
+    }
+   },
+   "hand_screen": "reject",
+   "hand_unsolved_active": 0.54762,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "i_m_hungry",
+   "source_video": "C7829.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7834"
+  },
+  "i_m_sorry/C7816": {
+   "body_dropout": 0.00521,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 192,
+   "gloss": "I_M_SORRY",
+   "hand_class": {
+    "l": "unused",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 1.0,
+     "fraction": 1.0,
+     "never_solved": 1.0,
+     "one_run": 1.0,
+     "present": 1.0,
+     "wrist_rise": 0.0403
+    },
+    "r": {
+     "collapse": 0.2917,
+     "fraction": 0.2969,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.3865
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.29688,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "i_m_sorry",
+   "source_video": "C7816.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7816"
+  },
+  "i_m_sorry/C7817": {
+   "body_dropout": 0.01603,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 312,
+   "gloss": "I_M_SORRY",
+   "hand_class": {
+    "l": "unused",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 1.0,
+     "fraction": 1.0,
+     "never_solved": 1.0,
+     "one_run": 1.0,
+     "present": 1.0,
+     "wrist_rise": 0.0382
+    },
+    "r": {
+     "collapse": 0.6186,
+     "fraction": 0.6186,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.2072
+    }
+   },
+   "hand_screen": "reject",
+   "hand_unsolved_active": 0.61859,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "i_m_sorry",
+   "source_video": "C7816.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7817"
+  },
+  "i_m_sorry/C7818": {
+   "body_dropout": 0.06019,
+   "body_screen": "reject",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 216,
+   "gloss": "I_M_SORRY",
+   "hand_class": {
+    "l": "unused",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 1.0,
+     "fraction": 1.0,
+     "never_solved": 1.0,
+     "one_run": 1.0,
+     "present": 1.0,
+     "wrist_rise": 0.0387
+    },
+    "r": {
+     "collapse": 0.375,
+     "fraction": 0.3889,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.3256
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.38889,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "i_m_sorry",
+   "source_video": "C7816.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7818"
+  },
+  "i_m_sorry/C7819": {
+   "body_dropout": 0.00463,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 216,
+   "gloss": "I_M_SORRY",
+   "hand_class": {
+    "l": "unused",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 1.0,
+     "fraction": 1.0,
+     "never_solved": 1.0,
+     "one_run": 1.0,
+     "present": 1.0,
+     "wrist_rise": 0.0341
+    },
+    "r": {
+     "collapse": 0.5,
+     "fraction": 0.5046,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.2846
+    }
+   },
+   "hand_screen": "reject",
+   "hand_unsolved_active": 0.50463,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "i_m_sorry",
+   "source_video": "C7816.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7819"
+  },
+  "please_come_to_tata_motors/C7840": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 384,
+   "gloss": "PLEASE_COME_TO_TATA_MOTORS",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.0,
+     "fraction": 0.0781,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.2367
+    },
+    "r": {
+     "collapse": 0.0,
+     "fraction": 0.0234,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.5215
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.07812,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "please_come_to_tata_motors",
+   "source_video": "C7840.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7840"
+  },
+  "please_come_to_tata_motors/C7842": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 408,
+   "gloss": "PLEASE_COME_TO_TATA_MOTORS",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.2328,
+     "fraction": 0.2426,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.2085
+    },
+    "r": {
+     "collapse": 0.0,
+     "fraction": 0.0196,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.4592
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.24265,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "please_come_to_tata_motors",
+   "source_video": "C7840.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7842"
+  },
+  "please_come_to_tata_motors/C7843": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 336,
+   "gloss": "PLEASE_COME_TO_TATA_MOTORS",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.1756,
+     "fraction": 0.253,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.2916
+    },
+    "r": {
+     "collapse": 0.0,
+     "fraction": 0.0179,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.4772
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.25298,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "please_come_to_tata_motors",
+   "source_video": "C7840.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7843"
+  },
+  "please_come_to_tata_motors/C7845": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 432,
+   "gloss": "PLEASE_COME_TO_TATA_MOTORS",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.0,
+     "fraction": 0.0556,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.3765
+    },
+    "r": {
+     "collapse": 0.0,
+     "fraction": 0.0139,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.6207
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.05556,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "please_come_to_tata_motors",
+   "source_video": "C7840.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7845"
+  },
+  "please_come_to_tata_motors/C7847": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 480,
+   "gloss": "PLEASE_COME_TO_TATA_MOTORS",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.0,
+     "fraction": 0.0708,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.2732
+    },
+    "r": {
+     "collapse": 0.0,
+     "fraction": 0.0333,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.4807
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.07083,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "please_come_to_tata_motors",
+   "source_video": "C7840.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7847"
+  },
+  "this_is_my_laptop/C7787": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 240,
+   "gloss": "THIS_IS_MY_LAPTOP",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.7958,
+     "fraction": 0.8708,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.1109
+    },
+    "r": {
+     "collapse": 0.3958,
+     "fraction": 0.4792,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.3283
+    }
+   },
+   "hand_screen": "reject",
+   "hand_unsolved_active": 0.87083,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "this_is_my_laptop",
+   "source_video": "C7787.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7787"
+  },
+  "this_is_my_laptop/C7788": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 216,
+   "gloss": "THIS_IS_MY_LAPTOP",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.7546,
+     "fraction": 0.7917,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.1283
+    },
+    "r": {
+     "collapse": 0.4074,
+     "fraction": 0.4722,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.3313
+    }
+   },
+   "hand_screen": "reject",
+   "hand_unsolved_active": 0.79167,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "this_is_my_laptop",
+   "source_video": "C7787.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7788"
+  },
+  "this_is_my_laptop/C7789": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 264,
+   "gloss": "THIS_IS_MY_LAPTOP",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.7727,
+     "fraction": 0.803,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.1175
+    },
+    "r": {
+     "collapse": 0.5076,
+     "fraction": 0.5492,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.2701
+    }
+   },
+   "hand_screen": "reject",
+   "hand_unsolved_active": 0.80303,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "this_is_my_laptop",
+   "source_video": "C7787.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7789"
+  },
+  "this_is_my_laptop/C7790": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 288,
+   "gloss": "THIS_IS_MY_LAPTOP",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.8021,
+     "fraction": 0.8264,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.1338
+    },
+    "r": {
+     "collapse": 0.5347,
+     "fraction": 0.5972,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.2834
+    }
+   },
+   "hand_screen": "reject",
+   "hand_unsolved_active": 0.82639,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "this_is_my_laptop",
+   "source_video": "C7787.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7790"
+  },
+  "this_is_my_laptop/C7791": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 216,
+   "gloss": "THIS_IS_MY_LAPTOP",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.6435,
+     "fraction": 0.7037,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.1497
+    },
+    "r": {
+     "collapse": 0.4306,
+     "fraction": 0.463,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.3239
+    }
+   },
+   "hand_screen": "reject",
+   "hand_unsolved_active": 0.7037,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "this_is_my_laptop",
+   "source_video": "C7787.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7791"
+  },
+  "today_s_lecture/C7856": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 240,
+   "gloss": "TODAY_S_LECTURE",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.0,
+     "fraction": 0.0,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.7144
+    },
+    "r": {
+     "collapse": 0.0,
+     "fraction": 0.0,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.3497
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.0,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "today_s_lecture",
+   "source_video": "C7856.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7856"
+  },
+  "today_s_lecture/C7857": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 216,
+   "gloss": "TODAY_S_LECTURE",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.0,
+     "fraction": 0.0278,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.7464
+    },
+    "r": {
+     "collapse": 0.0139,
+     "fraction": 0.0324,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.3437
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.03241,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "today_s_lecture",
+   "source_video": "C7856.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7857"
+  },
+  "today_s_lecture/C7858": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 192,
+   "gloss": "TODAY_S_LECTURE",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.0,
+     "fraction": 0.0,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.703
+    },
+    "r": {
+     "collapse": 0.0104,
+     "fraction": 0.0208,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.3863
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.02083,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "today_s_lecture",
+   "source_video": "C7856.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7858"
+  },
+  "today_s_lecture/C7859": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 144,
+   "gloss": "TODAY_S_LECTURE",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.0069,
+     "fraction": 0.0278,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.7992
+    },
+    "r": {
+     "collapse": 0.0,
+     "fraction": 0.0347,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.3019
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.03472,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "today_s_lecture",
+   "source_video": "C7856.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7859"
+  },
+  "today_s_lecture/C7860": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 192,
+   "gloss": "TODAY_S_LECTURE",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.0,
+     "fraction": 0.0365,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.7271
+    },
+    "r": {
+     "collapse": 0.0,
+     "fraction": 0.0104,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.2784
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.03646,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "today_s_lecture",
+   "source_video": "C7856.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7860"
+  },
+  "why_are_you_late/C7803": {
+   "body_dropout": 0.18981,
+   "body_screen": "reject",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 216,
+   "gloss": "WHY_ARE_YOU_LATE",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.7778,
+     "fraction": 0.8009,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.1299
+    },
+    "r": {
+     "collapse": 0.5278,
+     "fraction": 0.5278,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.2779
+    }
+   },
+   "hand_screen": "reject",
+   "hand_unsolved_active": 0.80093,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "why_are_you_late",
+   "source_video": "C7803.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7803"
+  },
+  "why_are_you_late/C7804": {
+   "body_dropout": 0.08333,
+   "body_screen": "reject",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 192,
+   "gloss": "WHY_ARE_YOU_LATE",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.776,
+     "fraction": 0.8125,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.1309
+    },
+    "r": {
+     "collapse": 0.4844,
+     "fraction": 0.5052,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.3043
+    }
+   },
+   "hand_screen": "reject",
+   "hand_unsolved_active": 0.8125,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "why_are_you_late",
+   "source_video": "C7803.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7804"
+  },
+  "why_are_you_late/C7805": {
+   "body_dropout": 0.27381,
+   "body_screen": "reject",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 168,
+   "gloss": "WHY_ARE_YOU_LATE",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.7321,
+     "fraction": 0.7619,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.1585
+    },
+    "r": {
+     "collapse": 0.3929,
+     "fraction": 0.3988,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.3412
+    }
+   },
+   "hand_screen": "reject",
+   "hand_unsolved_active": 0.7619,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "why_are_you_late",
+   "source_video": "C7803.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7805"
+  },
+  "why_are_you_late/C7806": {
+   "body_dropout": 0.19271,
+   "body_screen": "reject",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 192,
+   "gloss": "WHY_ARE_YOU_LATE",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.7344,
+     "fraction": 0.7552,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.1614
+    },
+    "r": {
+     "collapse": 0.4531,
+     "fraction": 0.4792,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.3161
+    }
+   },
+   "hand_screen": "reject",
+   "hand_unsolved_active": 0.75521,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "why_are_you_late",
+   "source_video": "C7803.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7806"
+  },
+  "why_are_you_late/C7807": {
+   "body_dropout": 0.125,
+   "body_screen": "reject",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 192,
+   "gloss": "WHY_ARE_YOU_LATE",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.776,
+     "fraction": 0.8177,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.1353
+    },
+    "r": {
+     "collapse": 0.5417,
+     "fraction": 0.5521,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.2722
+    }
+   },
+   "hand_screen": "reject",
+   "hand_unsolved_active": 0.81771,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "why_are_you_late",
+   "source_video": "C7803.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7807"
+  },
+  "why_are_you_late/C7808": {
+   "body_dropout": 0.32407,
+   "body_screen": "reject",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 216,
+   "gloss": "WHY_ARE_YOU_LATE",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.8102,
+     "fraction": 0.8426,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.1224
+    },
+    "r": {
+     "collapse": 0.5926,
+     "fraction": 0.6111,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.2642
+    }
+   },
+   "hand_screen": "reject",
+   "hand_unsolved_active": 0.84259,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "why_are_you_late",
+   "source_video": "C7803.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7808"
+  },
+  "you_are_beautuful/C7822": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 144,
+   "gloss": "YOU_ARE_BEAUTUFUL",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.2847,
+     "fraction": 0.2847,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.0411
+    },
+    "r": {
+     "collapse": 0.0278,
+     "fraction": 0.0972,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.4047
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.28472,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "you_are_beautuful",
+   "source_video": "C7822.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7822"
+  },
+  "you_are_beautuful/C7824": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 168,
+   "gloss": "YOU_ARE_BEAUTUFUL",
+   "hand_class": {
+    "l": "unused",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 1.0,
+     "fraction": 1.0,
+     "never_solved": 1.0,
+     "one_run": 1.0,
+     "present": 1.0,
+     "wrist_rise": 0.053
+    },
+    "r": {
+     "collapse": 0.0179,
+     "fraction": 0.0536,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.386
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.05357,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "you_are_beautuful",
+   "source_video": "C7822.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7824"
+  },
+  "you_are_beautuful/C7825": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 168,
+   "gloss": "YOU_ARE_BEAUTUFUL",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.9702,
+     "fraction": 0.9702,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.0488
+    },
+    "r": {
+     "collapse": 0.0833,
+     "fraction": 0.125,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.4209
+    }
+   },
+   "hand_screen": "reject",
+   "hand_unsolved_active": 0.97024,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "you_are_beautuful",
+   "source_video": "C7822.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7825"
+  },
+  "you_are_beautuful/C7826": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 168,
+   "gloss": "YOU_ARE_BEAUTUFUL",
+   "hand_class": {
+    "l": "unused",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 1.0,
+     "fraction": 1.0,
+     "never_solved": 1.0,
+     "one_run": 1.0,
+     "present": 1.0,
+     "wrist_rise": 0.0494
+    },
+    "r": {
+     "collapse": 0.1905,
+     "fraction": 0.2024,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.4272
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.20238,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "you_are_beautuful",
+   "source_video": "C7822.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7826"
+  },
+  "you_are_beautuful/C7827": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 168,
+   "gloss": "YOU_ARE_BEAUTUFUL",
+   "hand_class": {
+    "l": "unused",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 1.0,
+     "fraction": 1.0,
+     "never_solved": 1.0,
+     "one_run": 1.0,
+     "present": 1.0,
+     "wrist_rise": 0.0548
+    },
+    "r": {
+     "collapse": 0.2202,
+     "fraction": 0.2798,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.3871
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.27976,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "you_are_beautuful",
+   "source_video": "C7822.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7827"
+  },
+  "you_are_beautuful/C7828": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 168,
+   "gloss": "YOU_ARE_BEAUTUFUL",
+   "hand_class": {
+    "l": "unused",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 1.0,
+     "fraction": 1.0,
+     "never_solved": 1.0,
+     "one_run": 1.0,
+     "present": 1.0,
+     "wrist_rise": 0.0499
+    },
+    "r": {
+     "collapse": 0.2083,
+     "fraction": 0.2321,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.3913
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.23214,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "you_are_beautuful",
+   "source_video": "C7822.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7828"
+  },
+  "you_did_a_mistake/C7861": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 192,
+   "gloss": "YOU_DID_A_MISTAKE",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.0,
+     "fraction": 0.0,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.0755
+    },
+    "r": {
+     "collapse": 0.0052,
+     "fraction": 0.0365,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.3171
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.03646,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "you_did_a_mistake",
+   "source_video": "C7861.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7861"
+  },
+  "you_did_a_mistake/C7862": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 216,
+   "gloss": "YOU_DID_A_MISTAKE",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.0,
+     "fraction": 0.0,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.0962
+    },
+    "r": {
+     "collapse": 0.0,
+     "fraction": 0.037,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.3611
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.03704,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "you_did_a_mistake",
+   "source_video": "C7861.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7862"
+  },
+  "you_did_a_mistake/C7863": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 216,
+   "gloss": "YOU_DID_A_MISTAKE",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.0,
+     "fraction": 0.0,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.0695
+    },
+    "r": {
+     "collapse": 0.1065,
+     "fraction": 0.1435,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.3365
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.14352,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "you_did_a_mistake",
+   "source_video": "C7861.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7863"
+  },
+  "you_did_a_mistake/C7864": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 240,
+   "gloss": "YOU_DID_A_MISTAKE",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.0,
+     "fraction": 0.0,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.0664
+    },
+    "r": {
+     "collapse": 0.0958,
+     "fraction": 0.1333,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.3327
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.13333,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "you_did_a_mistake",
+   "source_video": "C7861.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7864"
+  },
+  "you_did_a_mistake/C7865": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 216,
+   "gloss": "YOU_DID_A_MISTAKE",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.0,
+     "fraction": 0.0,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.0629
+    },
+    "r": {
+     "collapse": 0.162,
+     "fraction": 0.1944,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.399
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.19444,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "you_did_a_mistake",
+   "source_video": "C7861.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7865"
+  },
+  "you_did_a_mistake/C7866": {
+   "body_dropout": 0.0,
+   "body_screen": "pass",
+   "estimator": "mediapipe tasks pose+hand (lite) + smoothed",
+   "face_frames_cached": 0,
+   "fps": 50.0,
+   "frames": 120,
+   "gloss": "YOU_DID_A_MISTAKE",
+   "hand_class": {
+    "l": "active",
+    "r": "active"
+   },
+   "hand_evidence": {
+    "l": {
+     "collapse": 0.0,
+     "fraction": 0.0,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.1261
+    },
+    "r": {
+     "collapse": 0.0,
+     "fraction": 0.0,
+     "never_solved": 0.0,
+     "one_run": 0.0,
+     "present": 1.0,
+     "wrist_rise": 0.1578
+    }
+   },
+   "hand_screen": "pass",
+   "hand_unsolved_active": 0.0,
+   "joints": 59,
+   "schema": "source_skeleton.v1 \u2192 view",
+   "sign": "you_did_a_mistake",
+   "source_video": "C7861.MP4",
+   "space": "view (Y-up, root-centered at hips, unit = mean hip\u2192head)",
+   "take": "C7866"
+  }
+ },
+ "vision": {
+  "_face_capture_available": true,
+  "_face_unavailable": null,
+  "_frames_sampled_per_clip": 16,
+  "takes": {
+   "do_you_have_a_problem/C7810": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.6031,
+    "face_px_median": 120.2,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.3589,
+    "interocular_px_median": 68.3,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "eyeLookDownLeft",
+      0.642
+     ],
+     [
+      "eyeLookDownRight",
+      0.625
+     ],
+     [
+      "mouthPucker",
+      0.521
+     ],
+     [
+      "eyeSquintLeft",
+      0.486
+     ],
+     [
+      "eyeBlinkLeft",
+      0.481
+     ],
+     [
+      "eyeBlinkRight",
+      0.476
+     ],
+     [
+      "eyeSquintRight",
+      0.423
+     ],
+     [
+      "eyeLookUpLeft",
+      0.359
+     ]
+    ],
+    "wrist_low_frac_median": 0.9772
+   },
+   "do_you_have_a_problem/C7811": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.6053,
+    "face_px_median": 120.5,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.3553,
+    "interocular_px_median": 69.0,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "eyeSquintLeft",
+      0.561
+     ],
+     [
+      "eyeSquintRight",
+      0.455
+     ],
+     [
+      "mouthPucker",
+      0.403
+     ],
+     [
+      "mouthSmileLeft",
+      0.343
+     ],
+     [
+      "eyeLookDownLeft",
+      0.332
+     ],
+     [
+      "eyeLookUpLeft",
+      0.308
+     ],
+     [
+      "mouthSmileRight",
+      0.307
+     ],
+     [
+      "eyeLookDownRight",
+      0.302
+     ]
+    ],
+    "wrist_low_frac_median": 0.9672
+   },
+   "do_you_have_a_problem/C7813": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.6199,
+    "face_px_median": 120.2,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.3644,
+    "interocular_px_median": 68.9,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthPucker",
+      0.609
+     ],
+     [
+      "mouthSmileLeft",
+      0.479
+     ],
+     [
+      "mouthSmileRight",
+      0.413
+     ],
+     [
+      "eyeLookDownLeft",
+      0.322
+     ],
+     [
+      "eyeSquintRight",
+      0.311
+     ],
+     [
+      "eyeLookDownRight",
+      0.282
+     ],
+     [
+      "eyeBlinkLeft",
+      0.268
+     ],
+     [
+      "browDownRight",
+      0.245
+     ]
+    ],
+    "wrist_low_frac_median": 0.9821
+   },
+   "do_you_have_a_problem/C7814": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.6085,
+    "face_px_median": 118.3,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.3623,
+    "interocular_px_median": 67.8,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthSmileRight",
+      0.557
+     ],
+     [
+      "mouthPucker",
+      0.556
+     ],
+     [
+      "mouthSmileLeft",
+      0.539
+     ],
+     [
+      "eyeLookDownLeft",
+      0.283
+     ],
+     [
+      "eyeSquintLeft",
+      0.278
+     ],
+     [
+      "eyeLookDownRight",
+      0.255
+     ],
+     [
+      "browDownRight",
+      0.209
+     ],
+     [
+      "browDownLeft",
+      0.196
+     ]
+    ],
+    "wrist_low_frac_median": 0.9817
+   },
+   "do_you_have_a_problem/C7815": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.6127,
+    "face_px_median": 120.6,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.3706,
+    "interocular_px_median": 68.7,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthPucker",
+      0.793
+     ],
+     [
+      "eyeLookDownLeft",
+      0.532
+     ],
+     [
+      "eyeLookDownRight",
+      0.502
+     ],
+     [
+      "eyeBlinkLeft",
+      0.412
+     ],
+     [
+      "eyeBlinkRight",
+      0.406
+     ],
+     [
+      "eyeSquintRight",
+      0.393
+     ],
+     [
+      "mouthSmileLeft",
+      0.374
+     ],
+     [
+      "mouthSmileRight",
+      0.341
+     ]
+    ],
+    "wrist_low_frac_median": 1.0038
+   },
+   "do_you_understand/C7792": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.5619,
+    "face_px_median": 103.5,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.3582,
+    "interocular_px_median": 60.2,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthSmileRight",
+      0.697
+     ],
+     [
+      "mouthSmileLeft",
+      0.651
+     ],
+     [
+      "mouthUpperUpRight",
+      0.521
+     ],
+     [
+      "mouthUpperUpLeft",
+      0.424
+     ],
+     [
+      "mouthShrugLower",
+      0.393
+     ],
+     [
+      "eyeLookDownLeft",
+      0.384
+     ],
+     [
+      "eyeLookDownRight",
+      0.359
+     ],
+     [
+      "browOuterUpLeft",
+      0.298
+     ]
+    ],
+    "wrist_low_frac_median": 0.9299
+   },
+   "do_you_understand/C7793": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.5545,
+    "face_px_median": 99.9,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.3593,
+    "interocular_px_median": 58.4,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthDimpleLeft",
+      0.717
+     ],
+     [
+      "mouthSmileRight",
+      0.603
+     ],
+     [
+      "mouthSmileLeft",
+      0.601
+     ],
+     [
+      "mouthUpperUpRight",
+      0.552
+     ],
+     [
+      "mouthRight",
+      0.481
+     ],
+     [
+      "mouthUpperUpLeft",
+      0.478
+     ],
+     [
+      "mouthRollUpper",
+      0.449
+     ],
+     [
+      "eyeLookDownLeft",
+      0.316
+     ]
+    ],
+    "wrist_low_frac_median": 0.9306
+   },
+   "do_you_understand/C7794": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.5625,
+    "face_px_median": 101.9,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.3593,
+    "interocular_px_median": 59.1,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthUpperUpRight",
+      0.637
+     ],
+     [
+      "mouthUpperUpLeft",
+      0.513
+     ],
+     [
+      "mouthSmileRight",
+      0.51
+     ],
+     [
+      "mouthSmileLeft",
+      0.493
+     ],
+     [
+      "eyeLookDownLeft",
+      0.292
+     ],
+     [
+      "browOuterUpLeft",
+      0.29
+     ],
+     [
+      "eyeLookDownRight",
+      0.269
+     ],
+     [
+      "mouthPressLeft",
+      0.143
+     ]
+    ],
+    "wrist_low_frac_median": 0.9301
+   },
+   "do_you_understand/C7795": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.5621,
+    "face_px_median": 101.7,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.3589,
+    "interocular_px_median": 59.1,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthUpperUpRight",
+      0.579
+     ],
+     [
+      "mouthSmileRight",
+      0.523
+     ],
+     [
+      "mouthSmileLeft",
+      0.488
+     ],
+     [
+      "mouthUpperUpLeft",
+      0.479
+     ],
+     [
+      "eyeLookDownLeft",
+      0.286
+     ],
+     [
+      "eyeLookDownRight",
+      0.274
+     ],
+     [
+      "eyeBlinkRight",
+      0.242
+     ],
+     [
+      "mouthPressLeft",
+      0.21
+     ]
+    ],
+    "wrist_low_frac_median": 0.9332
+   },
+   "do_you_understand/C7796": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.5622,
+    "face_px_median": 101.4,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.3602,
+    "interocular_px_median": 59.4,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthUpperUpRight",
+      0.449
+     ],
+     [
+      "mouthSmileLeft",
+      0.38
+     ],
+     [
+      "mouthUpperUpLeft",
+      0.376
+     ],
+     [
+      "mouthSmileRight",
+      0.36
+     ],
+     [
+      "eyeLookDownLeft",
+      0.281
+     ],
+     [
+      "eyeLookDownRight",
+      0.251
+     ],
+     [
+      "browOuterUpLeft",
+      0.229
+     ],
+     [
+      "eyeBlinkRight",
+      0.172
+     ]
+    ],
+    "wrist_low_frac_median": 0.9355
+   },
+   "doubt_is_clear/C7848": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.5916,
+    "face_px_median": 114.8,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2196,
+    "interocular_px_median": 67.1,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthSmileLeft",
+      0.795
+     ],
+     [
+      "mouthSmileRight",
+      0.75
+     ],
+     [
+      "browDownRight",
+      0.547
+     ],
+     [
+      "browDownLeft",
+      0.456
+     ],
+     [
+      "mouthPressLeft",
+      0.35
+     ],
+     [
+      "mouthShrugLower",
+      0.311
+     ],
+     [
+      "eyeLookDownLeft",
+      0.285
+     ],
+     [
+      "eyeLookDownRight",
+      0.282
+     ]
+    ],
+    "wrist_low_frac_median": 0.6351
+   },
+   "doubt_is_clear/C7849": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.6088,
+    "face_px_median": 115.5,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2135,
+    "interocular_px_median": 66.4,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthShrugLower",
+      0.364
+     ],
+     [
+      "mouthSmileLeft",
+      0.348
+     ],
+     [
+      "eyeLookDownLeft",
+      0.273
+     ],
+     [
+      "mouthSmileRight",
+      0.273
+     ],
+     [
+      "eyeLookDownRight",
+      0.253
+     ],
+     [
+      "mouthDimpleLeft",
+      0.223
+     ],
+     [
+      "mouthDimpleRight",
+      0.223
+     ],
+     [
+      "eyeSquintLeft",
+      0.214
+     ]
+    ],
+    "wrist_low_frac_median": 0.8481
+   },
+   "doubt_is_clear/C7850": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.6084,
+    "face_px_median": 118.0,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2109,
+    "interocular_px_median": 68.2,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "browDownRight",
+      0.823
+     ],
+     [
+      "browDownLeft",
+      0.751
+     ],
+     [
+      "mouthShrugLower",
+      0.415
+     ],
+     [
+      "eyeLookInRight",
+      0.294
+     ],
+     [
+      "eyeLookOutLeft",
+      0.291
+     ],
+     [
+      "eyeLookDownLeft",
+      0.28
+     ],
+     [
+      "eyeSquintLeft",
+      0.272
+     ],
+     [
+      "eyeLookDownRight",
+      0.271
+     ]
+    ],
+    "wrist_low_frac_median": 0.8545
+   },
+   "doubt_is_clear/C7851": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.5932,
+    "face_px_median": 117.1,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2178,
+    "interocular_px_median": 66.0,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "browDownRight",
+      0.638
+     ],
+     [
+      "browDownLeft",
+      0.562
+     ],
+     [
+      "mouthSmileLeft",
+      0.379
+     ],
+     [
+      "mouthDimpleRight",
+      0.326
+     ],
+     [
+      "eyeLookDownLeft",
+      0.323
+     ],
+     [
+      "mouthDimpleLeft",
+      0.309
+     ],
+     [
+      "eyeLookDownRight",
+      0.303
+     ],
+     [
+      "mouthSmileRight",
+      0.289
+     ]
+    ],
+    "wrist_low_frac_median": 0.6375
+   },
+   "doubt_is_clear/C7852": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.6047,
+    "face_px_median": 119.2,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2248,
+    "interocular_px_median": 68.4,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthSmileLeft",
+      0.763
+     ],
+     [
+      "mouthSmileRight",
+      0.68
+     ],
+     [
+      "browDownRight",
+      0.576
+     ],
+     [
+      "browDownLeft",
+      0.483
+     ],
+     [
+      "mouthShrugLower",
+      0.361
+     ],
+     [
+      "eyeLookDownLeft",
+      0.251
+     ],
+     [
+      "mouthPressLeft",
+      0.247
+     ],
+     [
+      "eyeLookOutLeft",
+      0.245
+     ]
+    ],
+    "wrist_low_frac_median": 0.8546
+   },
+   "i_have_a_doubt/C7797": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.6585,
+    "face_px_median": 116.6,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2853,
+    "interocular_px_median": 68.8,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthSmileLeft",
+      0.547
+     ],
+     [
+      "mouthSmileRight",
+      0.477
+     ],
+     [
+      "mouthUpperUpRight",
+      0.405
+     ],
+     [
+      "mouthShrugLower",
+      0.4
+     ],
+     [
+      "mouthUpperUpLeft",
+      0.39
+     ],
+     [
+      "eyeLookDownLeft",
+      0.355
+     ],
+     [
+      "eyeLookDownRight",
+      0.355
+     ],
+     [
+      "eyeSquintRight",
+      0.264
+     ]
+    ],
+    "wrist_low_frac_median": 0.9553
+   },
+   "i_have_a_doubt/C7798": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.6608,
+    "face_px_median": 117.0,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.284,
+    "interocular_px_median": 69.1,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthShrugLower",
+      0.635
+     ],
+     [
+      "mouthSmileLeft",
+      0.602
+     ],
+     [
+      "eyeLookDownRight",
+      0.589
+     ],
+     [
+      "eyeLookDownLeft",
+      0.577
+     ],
+     [
+      "eyeBlinkLeft",
+      0.499
+     ],
+     [
+      "mouthSmileRight",
+      0.446
+     ],
+     [
+      "eyeBlinkRight",
+      0.418
+     ],
+     [
+      "eyeSquintLeft",
+      0.381
+     ]
+    ],
+    "wrist_low_frac_median": 0.9537
+   },
+   "i_have_a_doubt/C7800": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.663,
+    "face_px_median": 118.0,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.284,
+    "interocular_px_median": 69.9,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthUpperUpRight",
+      0.684
+     ],
+     [
+      "mouthLowerDownRight",
+      0.68
+     ],
+     [
+      "mouthSmileLeft",
+      0.679
+     ],
+     [
+      "mouthUpperUpLeft",
+      0.677
+     ],
+     [
+      "mouthLowerDownLeft",
+      0.541
+     ],
+     [
+      "mouthSmileRight",
+      0.513
+     ],
+     [
+      "eyeLookDownRight",
+      0.392
+     ],
+     [
+      "eyeLookDownLeft",
+      0.387
+     ]
+    ],
+    "wrist_low_frac_median": 0.9596
+   },
+   "i_have_a_doubt/C7801": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.6578,
+    "face_px_median": 117.9,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2848,
+    "interocular_px_median": 70.3,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthUpperUpLeft",
+      0.498
+     ],
+     [
+      "mouthUpperUpRight",
+      0.446
+     ],
+     [
+      "mouthSmileLeft",
+      0.432
+     ],
+     [
+      "mouthLowerDownRight",
+      0.355
+     ],
+     [
+      "eyeLookDownLeft",
+      0.347
+     ],
+     [
+      "eyeLookDownRight",
+      0.347
+     ],
+     [
+      "eyeBlinkRight",
+      0.304
+     ],
+     [
+      "mouthSmileRight",
+      0.275
+     ]
+    ],
+    "wrist_low_frac_median": 0.9532
+   },
+   "i_have_a_doubt/C7802": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.6605,
+    "face_px_median": 118.0,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2838,
+    "interocular_px_median": 69.9,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthShrugLower",
+      0.713
+     ],
+     [
+      "mouthSmileLeft",
+      0.527
+     ],
+     [
+      "browDownRight",
+      0.442
+     ],
+     [
+      "mouthUpperUpRight",
+      0.438
+     ],
+     [
+      "mouthUpperUpLeft",
+      0.429
+     ],
+     [
+      "browDownLeft",
+      0.38
+     ],
+     [
+      "mouthSmileRight",
+      0.377
+     ],
+     [
+      "mouthLowerDownRight",
+      0.376
+     ]
+    ],
+    "wrist_low_frac_median": 0.9552
+   },
+   "i_help_you/C7782": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.6158,
+    "face_px_median": 110.1,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2425,
+    "interocular_px_median": 63.0,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "eyeLookDownLeft",
+      0.39
+     ],
+     [
+      "eyeLookDownRight",
+      0.32
+     ],
+     [
+      "mouthPucker",
+      0.313
+     ],
+     [
+      "browInnerUp",
+      0.284
+     ],
+     [
+      "eyeSquintLeft",
+      0.246
+     ],
+     [
+      "eyeSquintRight",
+      0.191
+     ],
+     [
+      "mouthSmileRight",
+      0.17
+     ],
+     [
+      "mouthSmileLeft",
+      0.144
+     ]
+    ],
+    "wrist_low_frac_median": 0.8762
+   },
+   "i_help_you/C7783": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.6105,
+    "face_px_median": 109.9,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2439,
+    "interocular_px_median": 61.8,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthPucker",
+      0.409
+     ],
+     [
+      "eyeLookDownLeft",
+      0.311
+     ],
+     [
+      "mouthSmileRight",
+      0.299
+     ],
+     [
+      "mouthSmileLeft",
+      0.283
+     ],
+     [
+      "browInnerUp",
+      0.279
+     ],
+     [
+      "eyeLookDownRight",
+      0.251
+     ],
+     [
+      "eyeSquintRight",
+      0.182
+     ],
+     [
+      "mouthShrugLower",
+      0.155
+     ]
+    ],
+    "wrist_low_frac_median": 0.8884
+   },
+   "i_help_you/C7784": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.6159,
+    "face_px_median": 110.0,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2413,
+    "interocular_px_median": 62.8,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthPucker",
+      0.376
+     ],
+     [
+      "mouthSmileLeft",
+      0.259
+     ],
+     [
+      "mouthSmileRight",
+      0.253
+     ],
+     [
+      "browInnerUp",
+      0.248
+     ],
+     [
+      "eyeLookDownLeft",
+      0.208
+     ],
+     [
+      "eyeBlinkRight",
+      0.175
+     ],
+     [
+      "eyeLookDownRight",
+      0.166
+     ],
+     [
+      "eyeBlinkLeft",
+      0.165
+     ]
+    ],
+    "wrist_low_frac_median": 0.8815
+   },
+   "i_help_you/C7785": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.6191,
+    "face_px_median": 110.7,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2401,
+    "interocular_px_median": 63.2,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "eyeLookDownLeft",
+      0.402
+     ],
+     [
+      "eyeLookDownRight",
+      0.35
+     ],
+     [
+      "mouthSmileRight",
+      0.338
+     ],
+     [
+      "mouthSmileLeft",
+      0.272
+     ],
+     [
+      "eyeSquintLeft",
+      0.226
+     ],
+     [
+      "mouthPucker",
+      0.213
+     ],
+     [
+      "browInnerUp",
+      0.202
+     ],
+     [
+      "eyeSquintRight",
+      0.174
+     ]
+    ],
+    "wrist_low_frac_median": 0.8842
+   },
+   "i_help_you/C7786": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.6184,
+    "face_px_median": 110.9,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2407,
+    "interocular_px_median": 63.8,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthSmileLeft",
+      0.515
+     ],
+     [
+      "mouthSmileRight",
+      0.483
+     ],
+     [
+      "eyeLookDownLeft",
+      0.363
+     ],
+     [
+      "eyeLookDownRight",
+      0.305
+     ],
+     [
+      "browInnerUp",
+      0.22
+     ],
+     [
+      "eyeSquintLeft",
+      0.218
+     ],
+     [
+      "eyeSquintRight",
+      0.208
+     ],
+     [
+      "eyeLookUpLeft",
+      0.103
+     ]
+    ],
+    "wrist_low_frac_median": 0.8869
+   },
+   "i_help_you_lecturer/C7777": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.5472,
+    "face_px_median": 113.0,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2464,
+    "interocular_px_median": 61.8,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "browOuterUpLeft",
+      0.912
+     ],
+     [
+      "browInnerUp",
+      0.904
+     ],
+     [
+      "browOuterUpRight",
+      0.829
+     ],
+     [
+      "eyeLookDownRight",
+      0.675
+     ],
+     [
+      "eyeLookDownLeft",
+      0.672
+     ],
+     [
+      "eyeBlinkLeft",
+      0.635
+     ],
+     [
+      "jawOpen",
+      0.599
+     ],
+     [
+      "eyeBlinkRight",
+      0.514
+     ]
+    ],
+    "wrist_low_frac_median": 0.6205
+   },
+   "i_help_you_lecturer/C7778": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.5275,
+    "face_px_median": 112.9,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.245,
+    "interocular_px_median": 60.1,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "browInnerUp",
+      0.955
+     ],
+     [
+      "browOuterUpLeft",
+      0.903
+     ],
+     [
+      "browOuterUpRight",
+      0.789
+     ],
+     [
+      "jawOpen",
+      0.711
+     ],
+     [
+      "mouthSmileRight",
+      0.622
+     ],
+     [
+      "mouthSmileLeft",
+      0.572
+     ],
+     [
+      "mouthLowerDownRight",
+      0.434
+     ],
+     [
+      "mouthLowerDownLeft",
+      0.386
+     ]
+    ],
+    "wrist_low_frac_median": 0.6181
+   },
+   "i_help_you_lecturer/C7779": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.5215,
+    "face_px_median": 113.0,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2502,
+    "interocular_px_median": 61.6,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthLowerDownRight",
+      0.626
+     ],
+     [
+      "mouthLowerDownLeft",
+      0.579
+     ],
+     [
+      "eyeLookOutLeft",
+      0.499
+     ],
+     [
+      "jawOpen",
+      0.463
+     ],
+     [
+      "eyeLookInRight",
+      0.364
+     ],
+     [
+      "mouthSmileRight",
+      0.291
+     ],
+     [
+      "mouthPucker",
+      0.286
+     ],
+     [
+      "browOuterUpLeft",
+      0.235
+     ]
+    ],
+    "wrist_low_frac_median": 0.6272
+   },
+   "i_help_you_lecturer/C7780": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.5191,
+    "face_px_median": 112.8,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2399,
+    "interocular_px_median": 60.4,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "browOuterUpLeft",
+      0.748
+     ],
+     [
+      "mouthPressRight",
+      0.724
+     ],
+     [
+      "browInnerUp",
+      0.664
+     ],
+     [
+      "mouthLowerDownRight",
+      0.659
+     ],
+     [
+      "mouthPressLeft",
+      0.606
+     ],
+     [
+      "mouthStretchLeft",
+      0.555
+     ],
+     [
+      "mouthLowerDownLeft",
+      0.533
+     ],
+     [
+      "browOuterUpRight",
+      0.511
+     ]
+    ],
+    "wrist_low_frac_median": 0.6273
+   },
+   "i_help_you_lecturer/C7781": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.5345,
+    "face_px_median": 112.2,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2413,
+    "interocular_px_median": 60.4,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "browInnerUp",
+      0.831
+     ],
+     [
+      "browOuterUpLeft",
+      0.775
+     ],
+     [
+      "browOuterUpRight",
+      0.747
+     ],
+     [
+      "mouthLowerDownRight",
+      0.462
+     ],
+     [
+      "jawOpen",
+      0.437
+     ],
+     [
+      "mouthSmileLeft",
+      0.41
+     ],
+     [
+      "eyeLookDownRight",
+      0.4
+     ],
+     [
+      "eyeLookDownLeft",
+      0.397
+     ]
+    ],
+    "wrist_low_frac_median": 0.6267
+   },
+   "i_m_hungry/C7829": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.5941,
+    "face_px_median": 114.1,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.263,
+    "interocular_px_median": 61.6,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "browInnerUp",
+      0.821
+     ],
+     [
+      "browOuterUpLeft",
+      0.638
+     ],
+     [
+      "browOuterUpRight",
+      0.546
+     ],
+     [
+      "eyeLookDownLeft",
+      0.359
+     ],
+     [
+      "eyeLookDownRight",
+      0.334
+     ],
+     [
+      "eyeBlinkLeft",
+      0.316
+     ],
+     [
+      "eyeBlinkRight",
+      0.296
+     ],
+     [
+      "mouthUpperUpRight",
+      0.269
+     ]
+    ],
+    "wrist_low_frac_median": 0.8617
+   },
+   "i_m_hungry/C7830": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.59,
+    "face_px_median": 113.0,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2651,
+    "interocular_px_median": 61.8,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "browInnerUp",
+      0.88
+     ],
+     [
+      "browOuterUpLeft",
+      0.778
+     ],
+     [
+      "browOuterUpRight",
+      0.696
+     ],
+     [
+      "mouthSmileRight",
+      0.531
+     ],
+     [
+      "mouthSmileLeft",
+      0.476
+     ],
+     [
+      "eyeLookDownLeft",
+      0.403
+     ],
+     [
+      "eyeLookDownRight",
+      0.385
+     ],
+     [
+      "mouthShrugLower",
+      0.328
+     ]
+    ],
+    "wrist_low_frac_median": 0.8585
+   },
+   "i_m_hungry/C7831": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.5907,
+    "face_px_median": 115.8,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2657,
+    "interocular_px_median": 62.2,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthSmileRight",
+      0.715
+     ],
+     [
+      "mouthSmileLeft",
+      0.688
+     ],
+     [
+      "eyeLookDownLeft",
+      0.36
+     ],
+     [
+      "eyeLookDownRight",
+      0.332
+     ],
+     [
+      "eyeSquintLeft",
+      0.216
+     ],
+     [
+      "mouthPucker",
+      0.186
+     ],
+     [
+      "browDownLeft",
+      0.153
+     ],
+     [
+      "browDownRight",
+      0.12
+     ]
+    ],
+    "wrist_low_frac_median": 0.8727
+   },
+   "i_m_hungry/C7832": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.594,
+    "face_px_median": 115.2,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2677,
+    "interocular_px_median": 63.4,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthSmileRight",
+      0.641
+     ],
+     [
+      "mouthSmileLeft",
+      0.601
+     ],
+     [
+      "eyeLookDownLeft",
+      0.42
+     ],
+     [
+      "eyeLookDownRight",
+      0.397
+     ],
+     [
+      "eyeSquintLeft",
+      0.396
+     ],
+     [
+      "eyeSquintRight",
+      0.239
+     ],
+     [
+      "eyeLookUpLeft",
+      0.232
+     ],
+     [
+      "eyeLookUpRight",
+      0.208
+     ]
+    ],
+    "wrist_low_frac_median": 0.8669
+   },
+   "i_m_hungry/C7833": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.5931,
+    "face_px_median": 115.5,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2701,
+    "interocular_px_median": 63.5,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "eyeLookDownLeft",
+      0.245
+     ],
+     [
+      "mouthSmileRight",
+      0.228
+     ],
+     [
+      "eyeLookDownRight",
+      0.227
+     ],
+     [
+      "eyeSquintLeft",
+      0.186
+     ],
+     [
+      "mouthSmileLeft",
+      0.165
+     ],
+     [
+      "browDownLeft",
+      0.152
+     ],
+     [
+      "browDownRight",
+      0.127
+     ],
+     [
+      "eyeSquintRight",
+      0.119
+     ]
+    ],
+    "wrist_low_frac_median": 0.8587
+   },
+   "i_m_hungry/C7834": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.5959,
+    "face_px_median": 113.5,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2708,
+    "interocular_px_median": 64.3,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "eyeLookDownLeft",
+      0.377
+     ],
+     [
+      "eyeLookDownRight",
+      0.358
+     ],
+     [
+      "mouthSmileRight",
+      0.313
+     ],
+     [
+      "eyeSquintLeft",
+      0.292
+     ],
+     [
+      "mouthSmileLeft",
+      0.288
+     ],
+     [
+      "eyeSquintRight",
+      0.273
+     ],
+     [
+      "eyeLookUpLeft",
+      0.241
+     ],
+     [
+      "eyeLookUpRight",
+      0.219
+     ]
+    ],
+    "wrist_low_frac_median": 0.8473
+   },
+   "i_m_sorry/C7816": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.631,
+    "face_px_median": 121.9,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.354,
+    "interocular_px_median": 67.3,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "eyeLookDownLeft",
+      0.409
+     ],
+     [
+      "eyeLookDownRight",
+      0.36
+     ],
+     [
+      "eyeBlinkLeft",
+      0.277
+     ],
+     [
+      "mouthShrugUpper",
+      0.244
+     ],
+     [
+      "mouthSmileLeft",
+      0.23
+     ],
+     [
+      "eyeBlinkRight",
+      0.225
+     ],
+     [
+      "browDownRight",
+      0.21
+     ],
+     [
+      "browDownLeft",
+      0.181
+     ]
+    ],
+    "wrist_low_frac_median": 1.0166
+   },
+   "i_m_sorry/C7817": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.6407,
+    "face_px_median": 118.2,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.3524,
+    "interocular_px_median": 66.0,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "eyeLookDownLeft",
+      0.205
+     ],
+     [
+      "eyeLookDownRight",
+      0.171
+     ],
+     [
+      "mouthShrugUpper",
+      0.155
+     ],
+     [
+      "eyeSquintLeft",
+      0.153
+     ],
+     [
+      "eyeLookInRight",
+      0.138
+     ],
+     [
+      "eyeLookOutLeft",
+      0.138
+     ],
+     [
+      "eyeBlinkRight",
+      0.127
+     ],
+     [
+      "eyeSquintRight",
+      0.126
+     ]
+    ],
+    "wrist_low_frac_median": 1.0241
+   },
+   "i_m_sorry/C7818": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.6332,
+    "face_px_median": 119.9,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.3521,
+    "interocular_px_median": 66.3,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "eyeLookDownLeft",
+      0.358
+     ],
+     [
+      "eyeSquintLeft",
+      0.355
+     ],
+     [
+      "eyeLookDownRight",
+      0.302
+     ],
+     [
+      "mouthShrugUpper",
+      0.27
+     ],
+     [
+      "mouthShrugLower",
+      0.266
+     ],
+     [
+      "mouthSmileRight",
+      0.265
+     ],
+     [
+      "mouthSmileLeft",
+      0.244
+     ],
+     [
+      "browDownRight",
+      0.209
+     ]
+    ],
+    "wrist_low_frac_median": 1.0231
+   },
+   "i_m_sorry/C7819": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.6349,
+    "face_px_median": 118.6,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.3497,
+    "interocular_px_median": 66.8,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "eyeLookDownLeft",
+      0.291
+     ],
+     [
+      "mouthSmileLeft",
+      0.271
+     ],
+     [
+      "mouthShrugUpper",
+      0.26
+     ],
+     [
+      "eyeLookDownRight",
+      0.252
+     ],
+     [
+      "mouthSmileRight",
+      0.221
+     ],
+     [
+      "eyeBlinkRight",
+      0.183
+     ],
+     [
+      "eyeSquintLeft",
+      0.177
+     ],
+     [
+      "browDownRight",
+      0.172
+     ]
+    ],
+    "wrist_low_frac_median": 1.0204
+   },
+   "please_come_to_tata_motors/C7840": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.5717,
+    "face_px_median": 103.7,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2044,
+    "interocular_px_median": 59.7,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthShrugLower",
+      0.815
+     ],
+     [
+      "eyeLookInRight",
+      0.587
+     ],
+     [
+      "eyeLookOutLeft",
+      0.569
+     ],
+     [
+      "eyeLookDownRight",
+      0.515
+     ],
+     [
+      "eyeLookDownLeft",
+      0.505
+     ],
+     [
+      "mouthSmileLeft",
+      0.398
+     ],
+     [
+      "eyeBlinkLeft",
+      0.368
+     ],
+     [
+      "eyeSquintLeft",
+      0.366
+     ]
+    ],
+    "wrist_low_frac_median": 0.8052
+   },
+   "please_come_to_tata_motors/C7842": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.5705,
+    "face_px_median": 103.1,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2,
+    "interocular_px_median": 60.2,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "eyeLookInRight",
+      0.723
+     ],
+     [
+      "eyeLookOutLeft",
+      0.706
+     ],
+     [
+      "mouthShrugLower",
+      0.567
+     ],
+     [
+      "eyeLookDownLeft",
+      0.418
+     ],
+     [
+      "mouthSmileLeft",
+      0.405
+     ],
+     [
+      "mouthSmileRight",
+      0.403
+     ],
+     [
+      "eyeLookDownRight",
+      0.402
+     ],
+     [
+      "eyeSquintLeft",
+      0.379
+     ]
+    ],
+    "wrist_low_frac_median": 0.7934
+   },
+   "please_come_to_tata_motors/C7843": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.5689,
+    "face_px_median": 104.4,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2042,
+    "interocular_px_median": 60.1,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthShrugLower",
+      0.436
+     ],
+     [
+      "mouthDimpleLeft",
+      0.414
+     ],
+     [
+      "eyeLookInRight",
+      0.364
+     ],
+     [
+      "mouthSmileLeft",
+      0.344
+     ],
+     [
+      "eyeLookOutLeft",
+      0.331
+     ],
+     [
+      "eyeLookDownLeft",
+      0.311
+     ],
+     [
+      "eyeBlinkLeft",
+      0.302
+     ],
+     [
+      "eyeLookDownRight",
+      0.286
+     ]
+    ],
+    "wrist_low_frac_median": 0.7184
+   },
+   "please_come_to_tata_motors/C7845": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.5659,
+    "face_px_median": 103.4,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2074,
+    "interocular_px_median": 59.8,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthDimpleLeft",
+      0.775
+     ],
+     [
+      "mouthShrugLower",
+      0.481
+     ],
+     [
+      "eyeLookInRight",
+      0.433
+     ],
+     [
+      "eyeLookOutLeft",
+      0.391
+     ],
+     [
+      "mouthSmileLeft",
+      0.34
+     ],
+     [
+      "eyeSquintRight",
+      0.308
+     ],
+     [
+      "eyeLookDownLeft",
+      0.303
+     ],
+     [
+      "eyeLookDownRight",
+      0.278
+     ]
+    ],
+    "wrist_low_frac_median": 0.7797
+   },
+   "please_come_to_tata_motors/C7847": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.5767,
+    "face_px_median": 104.7,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2018,
+    "interocular_px_median": 59.9,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "eyeLookInRight",
+      0.726
+     ],
+     [
+      "eyeLookOutLeft",
+      0.698
+     ],
+     [
+      "mouthShrugLower",
+      0.48
+     ],
+     [
+      "mouthSmileLeft",
+      0.426
+     ],
+     [
+      "eyeLookDownLeft",
+      0.395
+     ],
+     [
+      "eyeLookDownRight",
+      0.349
+     ],
+     [
+      "mouthSmileRight",
+      0.3
+     ],
+     [
+      "eyeSquintRight",
+      0.265
+     ]
+    ],
+    "wrist_low_frac_median": 0.7856
+   },
+   "this_is_my_laptop/C7787": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.689,
+    "face_px_median": 129.2,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2479,
+    "interocular_px_median": 70.8,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "eyeLookDownLeft",
+      0.255
+     ],
+     [
+      "eyeLookDownRight",
+      0.225
+     ],
+     [
+      "eyeSquintLeft",
+      0.217
+     ],
+     [
+      "browDownRight",
+      0.203
+     ],
+     [
+      "browDownLeft",
+      0.201
+     ],
+     [
+      "eyeSquintRight",
+      0.179
+     ],
+     [
+      "eyeLookInRight",
+      0.154
+     ],
+     [
+      "mouthShrugUpper",
+      0.151
+     ]
+    ],
+    "wrist_low_frac_median": 0.973
+   },
+   "this_is_my_laptop/C7788": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.6882,
+    "face_px_median": 127.4,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2504,
+    "interocular_px_median": 69.3,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "eyeSquintLeft",
+      0.242
+     ],
+     [
+      "eyeSquintRight",
+      0.197
+     ],
+     [
+      "browDownLeft",
+      0.167
+     ],
+     [
+      "eyeLookDownLeft",
+      0.163
+     ],
+     [
+      "browDownRight",
+      0.145
+     ],
+     [
+      "eyeLookDownRight",
+      0.145
+     ],
+     [
+      "eyeLookInLeft",
+      0.122
+     ],
+     [
+      "eyeBlinkLeft",
+      0.102
+     ]
+    ],
+    "wrist_low_frac_median": 0.9775
+   },
+   "this_is_my_laptop/C7789": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.7007,
+    "face_px_median": 129.2,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2456,
+    "interocular_px_median": 70.9,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "eyeSquintRight",
+      0.175
+     ],
+     [
+      "browDownLeft",
+      0.165
+     ],
+     [
+      "browDownRight",
+      0.162
+     ],
+     [
+      "mouthPucker",
+      0.123
+     ],
+     [
+      "eyeLookDownLeft",
+      0.119
+     ],
+     [
+      "eyeSquintLeft",
+      0.116
+     ],
+     [
+      "eyeLookDownRight",
+      0.111
+     ],
+     [
+      "eyeBlinkLeft",
+      0.088
+     ]
+    ],
+    "wrist_low_frac_median": 0.9732
+   },
+   "this_is_my_laptop/C7790": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.6982,
+    "face_px_median": 129.4,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2526,
+    "interocular_px_median": 71.2,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "eyeSquintLeft",
+      0.336
+     ],
+     [
+      "eyeLookInRight",
+      0.326
+     ],
+     [
+      "eyeSquintRight",
+      0.314
+     ],
+     [
+      "eyeLookOutLeft",
+      0.272
+     ],
+     [
+      "browDownRight",
+      0.25
+     ],
+     [
+      "eyeLookDownLeft",
+      0.204
+     ],
+     [
+      "browDownLeft",
+      0.194
+     ],
+     [
+      "eyeLookDownRight",
+      0.184
+     ]
+    ],
+    "wrist_low_frac_median": 0.9771
+   },
+   "this_is_my_laptop/C7791": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.7012,
+    "face_px_median": 127.3,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2463,
+    "interocular_px_median": 71.2,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "eyeSquintRight",
+      0.301
+     ],
+     [
+      "eyeLookDownLeft",
+      0.224
+     ],
+     [
+      "eyeLookDownRight",
+      0.223
+     ],
+     [
+      "eyeSquintLeft",
+      0.21
+     ],
+     [
+      "browDownRight",
+      0.206
+     ],
+     [
+      "browDownLeft",
+      0.204
+     ],
+     [
+      "eyeBlinkLeft",
+      0.121
+     ],
+     [
+      "eyeLookUpRight",
+      0.119
+     ]
+    ],
+    "wrist_low_frac_median": 0.9632
+   },
+   "today_s_lecture/C7856": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.6482,
+    "face_px_median": 115.9,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.1945,
+    "interocular_px_median": 62.5,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthSmileLeft",
+      0.867
+     ],
+     [
+      "mouthSmileRight",
+      0.789
+     ],
+     [
+      "eyeSquintRight",
+      0.295
+     ],
+     [
+      "mouthShrugLower",
+      0.281
+     ],
+     [
+      "eyeSquintLeft",
+      0.199
+     ],
+     [
+      "mouthPressLeft",
+      0.174
+     ],
+     [
+      "eyeLookDownLeft",
+      0.151
+     ],
+     [
+      "eyeLookOutLeft",
+      0.146
+     ]
+    ],
+    "wrist_low_frac_median": 0.5529
+   },
+   "today_s_lecture/C7857": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.6145,
+    "face_px_median": 114.7,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2028,
+    "interocular_px_median": 63.9,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "eyeLookDownLeft",
+      0.352
+     ],
+     [
+      "mouthShrugLower",
+      0.33
+     ],
+     [
+      "eyeLookDownRight",
+      0.316
+     ],
+     [
+      "eyeBlinkLeft",
+      0.167
+     ],
+     [
+      "eyeBlinkRight",
+      0.152
+     ],
+     [
+      "eyeSquintRight",
+      0.137
+     ],
+     [
+      "mouthPucker",
+      0.114
+     ],
+     [
+      "mouthPressLeft",
+      0.102
+     ]
+    ],
+    "wrist_low_frac_median": 0.5846
+   },
+   "today_s_lecture/C7858": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.5606,
+    "face_px_median": 119.7,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2025,
+    "interocular_px_median": 64.9,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthSmileLeft",
+      0.879
+     ],
+     [
+      "mouthSmileRight",
+      0.835
+     ],
+     [
+      "mouthShrugLower",
+      0.27
+     ],
+     [
+      "eyeLookDownLeft",
+      0.246
+     ],
+     [
+      "eyeLookDownRight",
+      0.245
+     ],
+     [
+      "eyeSquintRight",
+      0.225
+     ],
+     [
+      "eyeLookOutLeft",
+      0.181
+     ],
+     [
+      "eyeLookInRight",
+      0.174
+     ]
+    ],
+    "wrist_low_frac_median": 0.5782
+   },
+   "today_s_lecture/C7859": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.5817,
+    "face_px_median": 112.3,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2041,
+    "interocular_px_median": 61.2,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthSmileLeft",
+      0.682
+     ],
+     [
+      "mouthSmileRight",
+      0.55
+     ],
+     [
+      "eyeSquintRight",
+      0.317
+     ],
+     [
+      "mouthShrugLower",
+      0.296
+     ],
+     [
+      "eyeSquintLeft",
+      0.192
+     ],
+     [
+      "eyeLookDownLeft",
+      0.187
+     ],
+     [
+      "eyeLookInRight",
+      0.184
+     ],
+     [
+      "eyeLookOutLeft",
+      0.169
+     ]
+    ],
+    "wrist_low_frac_median": 0.5763
+   },
+   "today_s_lecture/C7860": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.6008,
+    "face_px_median": 122.9,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.1994,
+    "interocular_px_median": 66.0,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthSmileLeft",
+      0.381
+     ],
+     [
+      "mouthSmileRight",
+      0.257
+     ],
+     [
+      "mouthShrugLower",
+      0.256
+     ],
+     [
+      "eyeSquintRight",
+      0.225
+     ],
+     [
+      "eyeLookDownLeft",
+      0.22
+     ],
+     [
+      "eyeLookDownRight",
+      0.21
+     ],
+     [
+      "mouthPressLeft",
+      0.159
+     ],
+     [
+      "eyeSquintLeft",
+      0.137
+     ]
+    ],
+    "wrist_low_frac_median": 0.5922
+   },
+   "why_are_you_late/C7803": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.6957,
+    "face_px_median": 125.0,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.258,
+    "interocular_px_median": 69.9,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthSmileLeft",
+      0.579
+     ],
+     [
+      "mouthSmileRight",
+      0.554
+     ],
+     [
+      "eyeLookInRight",
+      0.294
+     ],
+     [
+      "eyeLookOutLeft",
+      0.236
+     ],
+     [
+      "browDownLeft",
+      0.229
+     ],
+     [
+      "browDownRight",
+      0.227
+     ],
+     [
+      "eyeLookDownLeft",
+      0.196
+     ],
+     [
+      "mouthPucker",
+      0.178
+     ]
+    ],
+    "wrist_low_frac_median": 0.9712
+   },
+   "why_are_you_late/C7804": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.6987,
+    "face_px_median": 126.0,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.254,
+    "interocular_px_median": 71.4,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthUpperUpRight",
+      0.788
+     ],
+     [
+      "mouthUpperUpLeft",
+      0.738
+     ],
+     [
+      "mouthSmileLeft",
+      0.733
+     ],
+     [
+      "mouthSmileRight",
+      0.717
+     ],
+     [
+      "mouthPucker",
+      0.704
+     ],
+     [
+      "eyeBlinkLeft",
+      0.574
+     ],
+     [
+      "eyeBlinkRight",
+      0.513
+     ],
+     [
+      "browDownLeft",
+      0.39
+     ]
+    ],
+    "wrist_low_frac_median": 0.9784
+   },
+   "why_are_you_late/C7805": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.6909,
+    "face_px_median": 125.2,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2538,
+    "interocular_px_median": 71.7,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthSmileLeft",
+      0.644
+     ],
+     [
+      "mouthSmileRight",
+      0.589
+     ],
+     [
+      "mouthUpperUpRight",
+      0.362
+     ],
+     [
+      "mouthPucker",
+      0.312
+     ],
+     [
+      "browDownLeft",
+      0.309
+     ],
+     [
+      "browDownRight",
+      0.301
+     ],
+     [
+      "eyeLookInRight",
+      0.27
+     ],
+     [
+      "mouthUpperUpLeft",
+      0.251
+     ]
+    ],
+    "wrist_low_frac_median": 0.9645
+   },
+   "why_are_you_late/C7806": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.6928,
+    "face_px_median": 125.5,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2558,
+    "interocular_px_median": 70.6,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthSmileLeft",
+      0.484
+     ],
+     [
+      "mouthSmileRight",
+      0.431
+     ],
+     [
+      "browDownLeft",
+      0.303
+     ],
+     [
+      "browDownRight",
+      0.298
+     ],
+     [
+      "eyeLookDownLeft",
+      0.247
+     ],
+     [
+      "eyeLookDownRight",
+      0.239
+     ],
+     [
+      "eyeBlinkLeft",
+      0.237
+     ],
+     [
+      "mouthUpperUpRight",
+      0.219
+     ]
+    ],
+    "wrist_low_frac_median": 0.9743
+   },
+   "why_are_you_late/C7807": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.6965,
+    "face_px_median": 127.3,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2526,
+    "interocular_px_median": 71.9,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthPucker",
+      0.627
+     ],
+     [
+      "mouthSmileLeft",
+      0.548
+     ],
+     [
+      "mouthSmileRight",
+      0.536
+     ],
+     [
+      "eyeBlinkLeft",
+      0.524
+     ],
+     [
+      "eyeBlinkRight",
+      0.499
+     ],
+     [
+      "browDownLeft",
+      0.472
+     ],
+     [
+      "browDownRight",
+      0.458
+     ],
+     [
+      "eyeLookDownLeft",
+      0.414
+     ]
+    ],
+    "wrist_low_frac_median": 0.9827
+   },
+   "why_are_you_late/C7808": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.6997,
+    "face_px_median": 126.6,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2519,
+    "interocular_px_median": 71.6,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthSmileLeft",
+      0.657
+     ],
+     [
+      "mouthSmileRight",
+      0.647
+     ],
+     [
+      "mouthUpperUpRight",
+      0.575
+     ],
+     [
+      "mouthUpperUpLeft",
+      0.4
+     ],
+     [
+      "browDownLeft",
+      0.282
+     ],
+     [
+      "mouthLowerDownRight",
+      0.262
+     ],
+     [
+      "eyeBlinkRight",
+      0.225
+     ],
+     [
+      "eyeSquintRight",
+      0.225
+     ]
+    ],
+    "wrist_low_frac_median": 0.9866
+   },
+   "you_are_beautuful/C7822": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.6119,
+    "face_px_median": 108.1,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2856,
+    "interocular_px_median": 65.1,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthPucker",
+      0.718
+     ],
+     [
+      "mouthSmileLeft",
+      0.593
+     ],
+     [
+      "mouthSmileRight",
+      0.553
+     ],
+     [
+      "browInnerUp",
+      0.421
+     ],
+     [
+      "mouthLowerDownRight",
+      0.384
+     ],
+     [
+      "mouthLowerDownLeft",
+      0.382
+     ],
+     [
+      "mouthUpperUpLeft",
+      0.35
+     ],
+     [
+      "mouthUpperUpRight",
+      0.311
+     ]
+    ],
+    "wrist_low_frac_median": 0.9215
+   },
+   "you_are_beautuful/C7824": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.6213,
+    "face_px_median": 108.6,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2885,
+    "interocular_px_median": 64.4,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthSmileLeft",
+      0.653
+     ],
+     [
+      "mouthSmileRight",
+      0.611
+     ],
+     [
+      "jawOpen",
+      0.358
+     ],
+     [
+      "browOuterUpRight",
+      0.278
+     ],
+     [
+      "mouthUpperUpRight",
+      0.259
+     ],
+     [
+      "mouthLowerDownLeft",
+      0.249
+     ],
+     [
+      "mouthUpperUpLeft",
+      0.237
+     ],
+     [
+      "browInnerUp",
+      0.226
+     ]
+    ],
+    "wrist_low_frac_median": 0.9253
+   },
+   "you_are_beautuful/C7825": {
+    "blendshape_hit_rate": 0.9375,
+    "body_height_frac_median": 0.6133,
+    "face_px_median": 106.0,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2907,
+    "interocular_px_median": 62.5,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthUpperUpRight",
+      0.307
+     ],
+     [
+      "mouthUpperUpLeft",
+      0.249
+     ],
+     [
+      "mouthSmileRight",
+      0.225
+     ],
+     [
+      "mouthSmileLeft",
+      0.224
+     ],
+     [
+      "eyeLookInRight",
+      0.173
+     ],
+     [
+      "browInnerUp",
+      0.165
+     ],
+     [
+      "eyeLookOutLeft",
+      0.154
+     ],
+     [
+      "browOuterUpRight",
+      0.149
+     ]
+    ],
+    "wrist_low_frac_median": 0.9203
+   },
+   "you_are_beautuful/C7826": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.6167,
+    "face_px_median": 106.7,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2917,
+    "interocular_px_median": 62.9,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthDimpleLeft",
+      0.516
+     ],
+     [
+      "mouthSmileRight",
+      0.379
+     ],
+     [
+      "mouthSmileLeft",
+      0.341
+     ],
+     [
+      "browInnerUp",
+      0.328
+     ],
+     [
+      "browOuterUpLeft",
+      0.311
+     ],
+     [
+      "mouthUpperUpRight",
+      0.261
+     ],
+     [
+      "mouthUpperUpLeft",
+      0.248
+     ],
+     [
+      "mouthPucker",
+      0.192
+     ]
+    ],
+    "wrist_low_frac_median": 0.9241
+   },
+   "you_are_beautuful/C7827": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.6148,
+    "face_px_median": 107.8,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2961,
+    "interocular_px_median": 63.7,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthSmileRight",
+      0.389
+     ],
+     [
+      "mouthSmileLeft",
+      0.28
+     ],
+     [
+      "eyeSquintRight",
+      0.259
+     ],
+     [
+      "browOuterUpRight",
+      0.201
+     ],
+     [
+      "mouthUpperUpRight",
+      0.182
+     ],
+     [
+      "browInnerUp",
+      0.18
+     ],
+     [
+      "eyeLookInRight",
+      0.173
+     ],
+     [
+      "eyeLookUpLeft",
+      0.164
+     ]
+    ],
+    "wrist_low_frac_median": 0.9228
+   },
+   "you_are_beautuful/C7828": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.6045,
+    "face_px_median": 106.5,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2969,
+    "interocular_px_median": 62.0,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthSmileRight",
+      0.554
+     ],
+     [
+      "mouthSmileLeft",
+      0.538
+     ],
+     [
+      "mouthUpperUpLeft",
+      0.444
+     ],
+     [
+      "mouthUpperUpRight",
+      0.377
+     ],
+     [
+      "browInnerUp",
+      0.366
+     ],
+     [
+      "mouthLowerDownLeft",
+      0.325
+     ],
+     [
+      "mouthLowerDownRight",
+      0.312
+     ],
+     [
+      "browOuterUpRight",
+      0.257
+     ]
+    ],
+    "wrist_low_frac_median": 0.9209
+   },
+   "you_did_a_mistake/C7861": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.6731,
+    "face_px_median": 118.4,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2446,
+    "interocular_px_median": 65.7,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthSmileLeft",
+      0.853
+     ],
+     [
+      "mouthSmileRight",
+      0.826
+     ],
+     [
+      "mouthUpperUpLeft",
+      0.79
+     ],
+     [
+      "mouthUpperUpRight",
+      0.765
+     ],
+     [
+      "mouthShrugLower",
+      0.69
+     ],
+     [
+      "eyeLookDownLeft",
+      0.572
+     ],
+     [
+      "eyeLookDownRight",
+      0.533
+     ],
+     [
+      "eyeBlinkLeft",
+      0.528
+     ]
+    ],
+    "wrist_low_frac_median": 0.9147
+   },
+   "you_did_a_mistake/C7862": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.6701,
+    "face_px_median": 119.3,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2516,
+    "interocular_px_median": 66.0,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "eyeLookDownLeft",
+      0.641
+     ],
+     [
+      "eyeBlinkLeft",
+      0.619
+     ],
+     [
+      "eyeBlinkRight",
+      0.608
+     ],
+     [
+      "eyeLookDownRight",
+      0.599
+     ],
+     [
+      "eyeSquintLeft",
+      0.437
+     ],
+     [
+      "mouthShrugLower",
+      0.427
+     ],
+     [
+      "browInnerUp",
+      0.326
+     ],
+     [
+      "eyeSquintRight",
+      0.306
+     ]
+    ],
+    "wrist_low_frac_median": 0.917
+   },
+   "you_did_a_mistake/C7863": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.665,
+    "face_px_median": 118.1,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2543,
+    "interocular_px_median": 66.6,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthShrugLower",
+      0.648
+     ],
+     [
+      "eyeLookDownLeft",
+      0.589
+     ],
+     [
+      "eyeBlinkRight",
+      0.548
+     ],
+     [
+      "eyeLookDownRight",
+      0.541
+     ],
+     [
+      "eyeBlinkLeft",
+      0.451
+     ],
+     [
+      "mouthPucker",
+      0.449
+     ],
+     [
+      "browInnerUp",
+      0.417
+     ],
+     [
+      "mouthPressRight",
+      0.282
+     ]
+    ],
+    "wrist_low_frac_median": 0.9154
+   },
+   "you_did_a_mistake/C7864": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.666,
+    "face_px_median": 116.8,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2516,
+    "interocular_px_median": 66.2,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthShrugLower",
+      0.468
+     ],
+     [
+      "eyeLookDownLeft",
+      0.407
+     ],
+     [
+      "browInnerUp",
+      0.338
+     ],
+     [
+      "eyeLookDownRight",
+      0.329
+     ],
+     [
+      "mouthDimpleRight",
+      0.265
+     ],
+     [
+      "eyeBlinkRight",
+      0.234
+     ],
+     [
+      "mouthPucker",
+      0.173
+     ],
+     [
+      "mouthPressRight",
+      0.154
+     ]
+    ],
+    "wrist_low_frac_median": 0.9089
+   },
+   "you_did_a_mistake/C7865": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.6571,
+    "face_px_median": 117.0,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2562,
+    "interocular_px_median": 65.2,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthShrugLower",
+      0.595
+     ],
+     [
+      "eyeBlinkLeft",
+      0.552
+     ],
+     [
+      "eyeLookDownLeft",
+      0.508
+     ],
+     [
+      "eyeBlinkRight",
+      0.498
+     ],
+     [
+      "eyeLookDownRight",
+      0.462
+     ],
+     [
+      "eyeSquintLeft",
+      0.389
+     ],
+     [
+      "mouthPucker",
+      0.386
+     ],
+     [
+      "mouthDimpleRight",
+      0.315
+     ]
+    ],
+    "wrist_low_frac_median": 0.9104
+   },
+   "you_did_a_mistake/C7866": {
+    "blendshape_hit_rate": 1.0,
+    "body_height_frac_median": 0.6997,
+    "face_px_median": 118.8,
+    "frame": "1920x1080",
+    "frames_sampled": 16,
+    "head_top_frac_median": 0.2256,
+    "interocular_px_median": 66.3,
+    "pose_found": 16,
+    "top_moving_blendshapes": [
+     [
+      "mouthUpperUpLeft",
+      0.833
+     ],
+     [
+      "mouthUpperUpRight",
+      0.817
+     ],
+     [
+      "browInnerUp",
+      0.574
+     ],
+     [
+      "mouthSmileLeft",
+      0.545
+     ],
+     [
+      "mouthSmileRight",
+      0.524
+     ],
+     [
+      "eyeSquintLeft",
+      0.347
+     ],
+     [
+      "eyeBlinkLeft",
+      0.338
+     ],
+     [
+      "eyeLookOutLeft",
+      0.286
+     ]
+    ],
+    "wrist_low_frac_median": 0.9189
+   }
+  }
+ }
+}

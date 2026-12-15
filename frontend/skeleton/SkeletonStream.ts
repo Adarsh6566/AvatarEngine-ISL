@@ -39,6 +39,41 @@ export interface SkeletonStreamSource {
   readonly coordinate_space?: string;
 }
 
+/**
+ * Frames of eased transition the clip carries at each end, added by
+ * offline/canonical/rest.py so a sign starts and ends on a known still pose.
+ *
+ * Carried through because the rest pose belongs to an UTTERANCE, not to a sign:
+ * played in a sentence, every clip returning to rest would drop the hands
+ * between every word. A player uses the head pad only on the first sign and the
+ * tail pad only on the last, and skips both in between.
+ */
+export interface SkeletonRestPad {
+  readonly head: number;
+  readonly tail: number;
+}
+
+/**
+ * Frame range to play for a sign at a given position in an utterance.
+ *
+ * The rest ramps belong to the UTTERANCE, not to the sign: signing "I HELP YOU"
+ * should drop the hands once at the end, not after every word. So the head ramp
+ * is played only by the first sign and the tail ramp only by the last. A clip
+ * with no ramps, or a single sign on its own, plays whole.
+ */
+export function playRange(
+  stream: Pick<SkeletonStream, 'frames' | 'restPad'>,
+  first: boolean,
+  last: boolean,
+): { from: number; to: number } {
+  const n = stream.frames.length;
+  const pad = stream.restPad;
+  if (!pad || n === 0) return { from: 0, to: Math.max(n - 1, 0) };
+  const from = first ? 0 : Math.min(pad.head, n - 1);
+  const to = last ? n - 1 : Math.max(n - 1 - pad.tail, from);
+  return { from, to };
+}
+
 export interface SkeletonStream {
   readonly schema: string;
   /** Human-readable description of the coordinate space the positions are in. */
@@ -49,6 +84,7 @@ export interface SkeletonStream {
   readonly joints: readonly SkeletonJointSpec[];
   readonly frames: readonly SkeletonStreamFrame[];
   readonly source?: SkeletonStreamSource;
+  readonly restPad?: SkeletonRestPad;
 }
 
 export interface SkeletonEdge {
@@ -185,6 +221,12 @@ export function parseSkeletonStream(raw: unknown): SkeletonStream {
     duration: typeof meta.duration === 'number' ? meta.duration : frames.length / fps,
     joints,
     frames,
+    restPad:
+      isObject(meta.rest_padded) &&
+      typeof meta.rest_padded.head === 'number' &&
+      typeof meta.rest_padded.tail === 'number'
+        ? { head: meta.rest_padded.head, tail: meta.rest_padded.tail }
+        : undefined,
     source: {
       gloss: typeof meta.gloss === 'string' ? meta.gloss : undefined,
       source_video: typeof meta.source_video === 'string' ? meta.source_video : undefined,

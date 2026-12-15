@@ -29,6 +29,7 @@ import numpy as np
 from .dba import (
     barycenter,
     despike,
+    despike_window,
     distance_matrix,
     dtw,
     enforce_bone_lengths,
@@ -37,7 +38,7 @@ from .dba import (
     resample,
     temporal_smooth,
 )
-from .hands import MAX_UNSOLVED_FRACTION, blend_hands, stabilize_hands, unsolved_fraction
+from .hands import MAX_UNSOLVED_FRACTION, blend_hands, screen_unsolved, stabilize_hands
 from .takes import FINGER_TOKENS, Take, alignment_features, load_sign, signal_indices
 
 SIGNS = (
@@ -94,7 +95,24 @@ def two_way_split_quality(D: np.ndarray) -> tuple[float, list[int]]:
     return best
 
 
-SIGMA_LADDER = (0.0, 0.4, 0.6, 0.8, 1.0, 1.4, 2.0)
+# Smoothing widths to try, in MILLISECONDS of clip time.
+#
+# This was a tuple of FRAMES (0, 0.4, 0.6, 0.8, 1.0, 1.4, 2.0), calibrated on
+# the 25fps corpus. A Gaussian's effect is set by its width in TIME, so the
+# same frame count is half the filter at twice the frame rate: the ladder's top
+# rung was 80ms of smoothing for the seventeen and only 40ms for the 50fps
+# October footage. The October signs are therefore not smoothed less because
+# they needed less -- they could not reach the same width at all. today_s_lecture
+# walked the entire ladder without meeting the target and shipped at the end of
+# it; the ladder, not the sign, was the limit.
+#
+# The first seven values are exactly the old ladder at 25fps (0.4/25 = 16ms and
+# so on), so every existing sign rebuilds unchanged. Two rungs are added past
+# the old ceiling for clips that genuinely need more than 80ms.
+SIGMA_LADDER_MS = (0.0, 16.0, 24.0, 32.0, 40.0, 56.0, 80.0, 112.0, 160.0)
+
+# The 25fps reference the per-frame constants in this pipeline were tuned at.
+REF_FPS = 25.0
 
 # Absolute ceiling on arm jerk, in view units per frame squared.
 #
@@ -111,6 +129,32 @@ SIGMA_LADDER = (0.0, 0.4, 0.6, 0.8, 1.0, 1.4, 2.0)
 # at 0.0154 and `how_are_you` at 0.0145. It is a measured threshold, not a
 # derived one: it will want revisiting as the vocabulary grows.
 MAX_ARM_JERK = 0.011
+
+
+# How much finger range of motion may be spent buying steadiness, as a fraction
+# of the unsmoothed barycenter's range.
+#
+# The ladder used to stop at the first width that cleared MAX_ARM_JERK, and that
+# ceiling was set just above the WORST sign that still read as steady. So a sign
+# only had to become as good as the worst acceptable example, and then stopped --
+# while the next rung up was nearly free. Measured across the October set:
+#
+#     doubt_is_clear   16ms -> 40ms   arm jerk 5.71 -> 2.84   ROM cost 0.8%
+#     i_help_you       24ms -> 56ms   arm jerk 5.07 -> 2.54   ROM cost 2.0%
+#     today_s_lecture  32ms -> 80ms   arm jerk 6.62 -> 3.41   ROM cost 2.8%
+#
+# Roughly 1-3% of range halves the jitter. ROM also OVERSTATES the cost: it is a
+# peak-to-peak measure, and a Gaussian flattens fast transitions while leaving
+# the held plateaus that carry handshape alone, so most of what it reports lost
+# is travel between poses rather than the poses themselves.
+#
+# 3% is a policy choice, not a derived number -- the curves have no knee to find,
+# they fall off roughly geometrically. It is set low deliberately.
+#
+# Setting this to 0 reproduces the old stopping rule exactly: the only rung with
+# full range is the narrowest, so the choice collapses back onto the first width
+# that passes the gate.
+ROM_BUDGET = 0.03
 
 
 ARM_STAT_JOINTS = ("lElbow", "lWrist", "lHand", "rElbow", "rWrist", "rHand")
@@ -172,11 +216,12 @@ def _finger_stats(data: np.ndarray, joint_names: tuple[str, ...]) -> tuple[float
 
 def finish(
     raw: np.ndarray,
-    sigma: float,
+    sigma_ms: float,
     joint_names: tuple[str, ...],
     parents: dict[str, str | None],
     lengths: dict[str, float],
     fps: float,
+    finger_sigma_ms: float | None = None,
 ) -> np.ndarray:
     """The post-averaging chain, in the one order that works.
 
@@ -192,14 +237,39 @@ def finish(
     adjacent reference frames the mean hand frame jumps. Repairing the inputs
     alone measurably did not fix the output — this was checked, not assumed.
     """
-    out = enforce_bone_lengths(temporal_smooth(despike(raw), sigma), joint_names, parents, lengths)
+    # Both widths are converted from time to frames here, at the clip's own
+    # rate, so a 25fps and a 50fps recording of the same sign get the same
+    # physical filter. At 25fps sigma_frames == the old ladder value exactly.
+    sigma = sigma_ms / 1000.0 * fps
+
+    # `finger_sigma_ms` decouples the hand's ROTATION-space width from the arm's
+    # positional one. None means "same width", which is what this function has
+    # always done, so the default path is byte-identical.
+    #
+    # It exists because the two are not the same question. The arm width is
+    # chosen by `choose_sigma` against a gate the arm participates in, and on
+    # footage where that gate climbs the ladder the hand inherits a width it was
+    # never measured to need: measured over 28 signer-held-out folds, dropping
+    # the finger width to its floor returned 10.2 points of hand-relative finger
+    # range (28/28 folds, d=1.35) with EXACTLY zero change in arm jerk or
+    # maximum arm step, because the arm path below is untouched. See
+    # docs/FINGER_SMOOTHING_ABLATION.md.
+    #
+    # The gate is deliberately NOT given this argument. `choose_sigma` still
+    # evaluates every rung with one width, so the chosen arm width, the parity
+    # targets and `fingers.p95` all mean what they meant before; only the final
+    # build differs.
+    finger_sigma = sigma if finger_sigma_ms is None else finger_sigma_ms / 1000.0 * fps
+    out = enforce_bone_lengths(
+        temporal_smooth(despike(raw, despike_window(fps)), sigma), joint_names, parents, lengths
+    )
     # The fingers are rebuilt from `raw`, not from `out`: despike and the
     # Gaussian are per-axis position filters and a hand is the one place they
     # cannot go. They are kept for the arms and torso, where a joint is free to
     # move on its own, and the hand gets the equivalent damping in rotation
     # space inside stabilize_hands at the same width. The hand ROOT still comes
     # from `out`, so the hand follows the smoothed arm.
-    out, _ = stabilize_hands(out, joint_names, parents, fps, smooth=sigma, source=raw)
+    out, _ = stabilize_hands(out, joint_names, parents, fps, smooth=finger_sigma, source=raw)
     return out
 
 
@@ -210,8 +280,10 @@ def choose_sigma(
     parents: dict[str, str | None],
     lengths: dict[str, float],
     fps: float,
-) -> tuple[float, list[tuple[float, float, float]]]:
+) -> tuple[float, list[tuple[float, float, float]], bool]:
     """Smallest smoothing width that is steady enough on two different tests.
+
+    Returns (width in MILLISECONDS, ladder trace, whether the target was met).
 
     Step statistics are held to PARITY with the takes — a relative bar, since
     how fast a sign travels is a property of the sign. Jerk is held to an
@@ -248,23 +320,50 @@ def choose_sigma(
     # relative bar would be met at sigma 0 for all seventeen and the trembling
     # ones would ship trembling.
     if any("arm" in s for s in per_take):
-        targets[("arm", "jerk")] = MAX_ARM_JERK
+        # Rescaled to the clip's frame rate. MAX_ARM_JERK is a per-FRAME figure
+        # measured on a 25fps corpus, but jerk is a second difference, so the
+        # same physical trembling scores (25/fps)^2 of that at another rate --
+        # a quarter as much at 50fps. Left unscaled the ceiling silently
+        # loosened by 4x on 50fps footage: i_help_you_lecturer measured 0.00859
+        # per frame and passed, while being 21.5 units/s^2 against a corpus mean
+        # of 4.3, and shipped with no smoothing at all. The seventeen 25fps
+        # signs multiply by exactly 1 and are unaffected.
+        targets[("arm", "jerk")] = MAX_ARM_JERK * (25.0 / fps) ** 2
+    # The whole ladder is walked now rather than stopping at the first pass,
+    # because the choice needs the cost curve and not just the first point on it.
+    # It is nine finishes per sign instead of one to seven -- seconds, against
+    # minutes of averaging.
     trace: list[tuple[float, float, float]] = []
-    chosen = SIGMA_LADDER[-1]
-    for s in SIGMA_LADDER:
+    passes: list[tuple[float, float]] = []          # (width, finger ROM)
+    for s in SIGMA_LADDER_MS:
         cand = finish(raw, s, joint_names, parents, lengths, fps)
         steps, rng = _motion_stats(cand, joint_names)
         trace.append((s, steps.get("fingers", {}).get("median", 0.0), rng))
-        met = all(
-            steps.get(g, {}).get(stat, 0.0) <= target for (g, stat), target in targets.items()
-        )
-        if met and chosen == SIGMA_LADDER[-1]:
-            chosen = s
-            break
-    return chosen, trace
+        if all(steps.get(g, {}).get(stat, 0.0) <= target for (g, stat), target in targets.items()):
+            passes.append((s, rng))
+
+    # `satisfied` is tracked separately from the chosen width so an exhausted
+    # ladder stays distinguishable from a target met on the last rung. Before,
+    # both reported as the top width, and today_s_lecture looked like a sign that
+    # wanted 80ms rather than one the ladder could not satisfy.
+    if not passes:
+        return SIGMA_LADDER_MS[-1], trace, False
+
+    # Floor: the narrowest width that passes -- the old rule's answer. Then spend
+    # up to ROM_BUDGET of range going wider, because jitter keeps falling long
+    # after the gate is satisfied. Range is measured against the UNSMOOTHED
+    # barycenter, the only width that has lost nothing yet.
+    rom_unsmoothed = trace[0][2]
+    floor = passes[0][0]
+    affordable = [
+        s for s, rng in passes
+        if s >= floor and rng >= (1.0 - ROM_BUDGET) * rom_unsmoothed
+    ]
+    return (max(affordable) if affordable else floor), trace, True
 
 
-def build_sign(sign: str, cache: Path, out_dir: Path, sigma: float | None = None) -> dict:
+def build_sign(sign: str, cache: Path, out_dir: Path, sigma: float | None = None,
+               finger_sigma_ms: float | None = None, method: str = "dba") -> dict:
     kept, rejected = load_sign(cache, sign)
     if len(kept) < 3:
         return {"sign": sign, "error": f"only {len(kept)} usable takes"}
@@ -286,20 +385,58 @@ def build_sign(sign: str, cache: Path, out_dir: Path, sigma: float | None = None
     # ablation could only describe as a "systematic outlier session": they are
     # the ones where hand tracking failed, which is why they sit apart on every
     # sign at once.
-    unsolved = [unsolved_fraction(t.data, joint_names, parents, t.fps) for t in kept]
+    # Scored over the ACTIVE hands only. A hand that the evidence says was never
+    # in the sign — never solved, collapsed onto the wrist all clip, and parked
+    # low — is left out, because judging a one-handed sign on the hand resting at
+    # the signer's side rejects takes whose signing hand was fine. The threshold
+    # itself is unchanged and still applies to every active hand; a hand that
+    # cannot be told apart from a lost signing hand returns 1.0 and rejects the
+    # take. See hands.screen_unsolved.
+    screened = [screen_unsolved(t.data, joint_names, parents, t.fps) for t in kept]
+    unsolved = [s[0] for s in screened]
+    hand_classes = {
+        t.name: c for t, (_, c, _) in zip(kept, screened)
+    }
+    excused = sorted({f"{t.name}:{side}" for t, (_, c, _) in zip(kept, screened)
+                      for side, k in c.items() if k == "unused"})
+    uncertain = sorted({f"{t.name}:{side}" for t, (_, c, _) in zip(kept, screened)
+                        for side, k in c.items() if k == "uncertain"})
     hand_rejected = [
         (t.name, round(u, 3)) for t, u in zip(kept, unsolved) if u > MAX_UNSOLVED_FRACTION
     ]
     kept = [t for t, u in zip(kept, unsolved) if u <= MAX_UNSOLVED_FRACTION]
     if len(kept) < 3:
-        return {"sign": sign, "error": f"only {len(kept)} takes with a usable hand"}
+        return {"sign": sign, "error": f"only {len(kept)} takes with a usable hand",
+                "hand_excused": excused, "hand_uncertain": uncertain,
+                "hand_rejected": hand_rejected}
 
     repairs = []
     arrays = []
+    # Per take, per hand, alongside the max. `hand_repair_mean` below is a max
+    # OVER BOTH HANDS, which on a one-handed sign is pinned at 100% by the
+    # resting hand no matter what the signing hand did -- `eat` reports 100%
+    # while its signing hand is 32%. Reporting the sides separately is what
+    # makes that readable without re-running the stage by hand.
+    repair_sides: dict[str, dict[str, float]] = {}
     for t in kept:
         fixed, rep = stabilize_hands(t.data, joint_names, parents, t.fps)
         arrays.append(fixed)
         repairs.append(max((v["fraction"] for v in rep.values()), default=0.0))
+        repair_sides[t.name] = {
+            side: round(float(v.get("fraction", float("nan"))), 4)
+            for side, v in rep.items()
+        }
+
+    # The active hand is the one the sign is performed with, so its repair
+    # fraction is the number that means something. Averaged over takes.
+    active_repair: dict[str, float] = {}
+    for side in ("l", "r"):
+        vals = [repair_sides[t.name][side]
+                for t in kept
+                if side in repair_sides.get(t.name, {})
+                and hand_classes.get(t.name, {}).get(side) == "active"]
+        if vals:
+            active_repair[side] = round(float(np.mean(vals)), 4)
 
     # Alignment runs on hand-relative finger features so handshape timing counts
     # for as much as arm travel; averaging still runs on raw positions.
@@ -326,22 +463,44 @@ def build_sign(sign: str, cache: Path, out_dir: Path, sigma: float | None = None
     split_score, labels = two_way_split_quality(D)
     med_i = medoid(D)
 
-    raw, history = barycenter(
-        arrays,
-        featurize,
-        n_frames,
-        refine=lambda members, mean: blend_hands(members, mean, joint_names, parents),
-    )
+    if method == "medoid":
+        # The medoid is a REAL performance, so its handshape is one the signer
+        # actually made rather than a blend of several. That matters when the
+        # takes' handshape phases do not line up well enough for the warp: an
+        # average then interpolates between an open hand and a closed one.
+        #
+        # Measured per sign by leave-one-take-out on the phone session
+        # (offline/experiments/take_holdout.py): the barycenter lost to the
+        # medoid on all seven signs, 2.66 vs 2.13 cm of arm error and 13.39 vs
+        # 11.00 of hand-local handshape error on the held-out take. DBA still
+        # wins on the studio and ISL500 footage, which is why it stays the
+        # default -- see docs/CANONICAL_METHOD_ABLATION.md for that result and
+        # docs/HANDSHAPE_CLARITY.md for why it does not transfer.
+        #
+        # It goes through the SAME `finish` as a barycenter below, so a single
+        # take still gets despiking, smoothing and bone-length enforcement. What
+        # it does not get is the noise cancellation an average provides: one
+        # take keeps all of its own.
+        raw, history = resample(arrays[med_i], n_frames), []
+    else:
+        raw, history = barycenter(
+            arrays,
+            featurize,
+            n_frames,
+            refine=lambda members, mean: blend_hands(members, mean, joint_names, parents),
+        )
 
     lengths = median_bone_lengths(arrays, joint_names, parents)
 
-    used_sigma, sigma_trace = (
+    used_sigma, sigma_trace, sigma_met = (
         choose_sigma(raw, arrays, joint_names, parents, lengths, fps)
         if sigma is None
-        else (sigma, [])
+        else (sigma, [], True)
     )
 
-    canonical = finish(raw, used_sigma, joint_names, parents, lengths, fps)
+    # The gate above ran unchanged; only the final build takes the split width.
+    canonical = finish(raw, used_sigma, joint_names, parents, lengths, fps,
+                       finger_sigma_ms=finger_sigma_ms)
     canon_jitter, canon_range = _finger_stats(canonical, joint_names)
     take_jitter, take_range = (
         float(np.median([_finger_stats(a, joint_names)[0] for a in arrays])),
@@ -359,14 +518,41 @@ def build_sign(sign: str, cache: Path, out_dir: Path, sigma: float | None = None
     best_take_score = float(np.min(per_take))
     best_take = kept[int(np.argmin(per_take))].name
 
-    write_stream(out_dir / f"{sign}.json", canonical, joint_names, parents, fps, sign, kept)
+    # A hand every take agreed was never in the sign is written as ABSENT, not
+    # as twenty joints piled on one point. The collapsed form is what
+    # `offline/tools/validate_canonicals.py` was written to catch: the
+    # retargeter extracts rotations from the resulting zero-length bones and
+    # produces garbage, and the position smoother turns the exact zeros into
+    # tiny arbitrary vectors and makes it visibly worse. `null` is already in
+    # the schema and every consumer handles it.
+    #
+    # Only on unanimity, and only for a hand the screen classed `unused` --
+    # which it does on evidence (never solved, collapsed onto the wrist all
+    # clip, parked low), not on a guess. A hand that is merely hard to track
+    # stays in, because dropping it would discard a real part of the sign.
+    unused = [side for side in ("l", "r")
+              if all(hand_classes.get(t.name, {}).get(side) == "unused" for t in kept)]
+
+    write_stream(out_dir / f"{sign}.json", canonical, joint_names, parents, fps, sign,
+                 kept, method=method,
+                 source_take=kept[med_i].name if method == "medoid" else None,
+                 absent_hands=unused)
 
     return {
         "sign": sign,
+        "method": method,
+        "method_source_take": kept[med_i].name if method == "medoid" else None,
         "takes_used": len(kept),
         "hand_rejected": hand_rejected,
+        "hand_excused": excused,
+        "hand_uncertain": uncertain,
+        "hand_classes": hand_classes,
+        # Max over BOTH hands -- see the note where `repairs` is built. Kept so
+        # existing reports stay comparable; read `hand_repair_active` instead.
         "hand_repair_mean": float(np.mean(repairs)) if repairs else 0.0,
         "hand_repair_max": float(np.max(repairs)) if repairs else 0.0,
+        "hand_repair_active": active_repair,
+        "hand_repair_per_take": repair_sides,
         "takes_rejected": [(t.name, round(t.dropout, 3)) for t in rejected],
         "frames": n_frames,
         "fps": fps,
@@ -380,7 +566,9 @@ def build_sign(sign: str, cache: Path, out_dir: Path, sigma: float | None = None
         "best_take_score": best_take_score,
         "improvement_vs_best_take": (best_take_score - canon_score) / best_take_score,
         "dba_history": [round(h, 5) for h in history],
-        "sigma": used_sigma,
+        "sigma_ms": used_sigma,
+        "sigma": used_sigma / 1000.0 * fps,
+        "sigma_target_met": sigma_met,
         "sigma_trace": [(s_, round(j, 5), round(r, 4)) for s_, j, r in sigma_trace],
         "canon_jitter": canon_jitter,
         "take_jitter": take_jitter,
@@ -403,8 +591,17 @@ def write_stream(
     fps: float,
     sign: str,
     sources: list[Take],
+    method: str = "dba",
+    source_take: str | None = None,
+    absent_hands: list[str] | None = None,
 ) -> None:
     n = data.shape[0]
+    # The wrist stays: it is a real, tracked joint and the arm ends somewhere.
+    # Only the hand root and the fingers go, which is the whole of what
+    # "no hand here" means.
+    drop = {nm for side in (absent_hands or []) for nm in joint_names
+            if nm.startswith(side)
+            and (nm == f"{side}Hand" or any(t in nm for t in FINGER_TOKENS))}
     payload = {
         "meta": {
             "schema": "source_skeleton.v1 → view",
@@ -415,11 +612,23 @@ def write_stream(
             "joints": [{"name": nm, "parent": parents.get(nm)} for nm in joint_names],
             "source_video": f"canonical of {len(sources)} takes",
             "estimator": "mediapipe tasks pose+hand (lite) + smoothed + DTW barycenter",
-            "gloss": GLOSS[sign],
+            # .get, because SIGNS lists the original seventeen and a sign
+            # recorded later is not in it. The default is what the mapping
+            # would have held anyway, so the seventeen are unaffected.
+            "gloss": GLOSS.get(sign, sign.upper()),
             "coordinate_space": "world (Y down, meters, cheap-3D)",
             "canonical": {
-                "method": "DTW barycenter averaging, trimmed mean, bone-length enforced",
+                "method": (
+                    "DTW barycenter averaging, trimmed mean, bone-length enforced"
+                    if method == "dba" else
+                    f"medoid take ({source_take}), despiked, smoothed, "
+                    f"bone-length enforced"),
+                # Every screened take is listed either way: for a medoid build
+                # they are the pool the choice was made from, which is what
+                # makes the choice reproducible. `source_take` says which one
+                # the motion actually is.
                 "takes": [t.name for t in sources],
+                **({"source_take": source_take} if source_take else {}),
             },
         },
         "frames": [
@@ -427,7 +636,8 @@ def write_stream(
                 "index": i,
                 "timestamp": round(i / fps, 4),
                 "joints": {
-                    nm: [round(float(c), 6) for c in data[i, j]] + [1.0]
+                    nm: (None if nm in drop else
+                         [round(float(c), 6) for c in data[i, j]] + [1.0])
                     for j, nm in enumerate(joint_names)
                 },
             }
@@ -444,14 +654,30 @@ def main() -> None:
     ap.add_argument("--cache", required=True, type=Path, help="dir of <sign>/<take>.json")
     ap.add_argument("--out", type=Path, default=Path("offline/output/canonical"))
     ap.add_argument("--signs", nargs="*", default=list(SIGNS))
+    ap.add_argument("--finger-sigma-ms", type=float, default=None,
+                    help="EXPERIMENTAL: smooth the hand rotations at this width "
+                         "instead of the arm's. Omit for production behaviour "
+                         "(see docs/FINGER_SMOOTHING_ABLATION.md).")
     ap.add_argument("--sigma", type=float, default=None,
-                    help="temporal smoothing in frames; omit to auto-select per sign")
+                    help="temporal smoothing in MILLISECONDS; omit to auto-select per sign")
+    ap.add_argument("--method", choices=("dba", "medoid"), default="dba",
+                    help="dba averages every take (the default, and what the "
+                         "studio/ISL500 ablation selected); medoid ships the "
+                         "single most representative take instead, which wins "
+                         "on footage whose handshape phases the warp cannot "
+                         "line up (docs/HANDSHAPE_CLARITY.md)")
     args = ap.parse_args()
+
+    # Created here rather than assumed: --out is a parameter, and a run that
+    # spends minutes averaging only to fail writing the report is a poor
+    # trade for one mkdir.
+    args.out.mkdir(parents=True, exist_ok=True)
 
     reports = []
     for sign in args.signs:
         print(f"\n=== {sign} ===", flush=True)
-        r = build_sign(sign, args.cache, args.out, args.sigma)
+        r = build_sign(sign, args.cache, args.out, args.sigma, args.finger_sigma_ms,
+                       args.method)
         reports.append(r)
         if "error" in r:
             print(f"  SKIPPED: {r['error']}")
@@ -462,15 +688,28 @@ def main() -> None:
         print(f"  frames             {r['frames']} @ {r['fps']:.0f}fps")
         for name, frac in r["hand_rejected"]:
             print(f"    rejected {name}  hand unsolved {frac*100:.0f}%")
+        if r.get("hand_excused"):
+            print(f"    hands excused as unused: {', '.join(r['hand_excused'])}")
+        if r.get("hand_uncertain"):
+            print(f"    hands UNCERTAIN (take rejected): {', '.join(r['hand_uncertain'])}")
+        active = r.get("hand_repair_active") or {}
         print(f"  hand frames fixed  {r['hand_repair_mean']*100:.1f}% mean,"
-              f" {r['hand_repair_max']*100:.1f}% worst take")
+              f" {r['hand_repair_max']*100:.1f}% worst take"
+              + ("   active hand: "
+                 + ", ".join(f"{s}={v*100:.0f}%" for s, v in sorted(active.items()))
+                 if active else ""))
         print(f"  take spread        {r['spread_mean']:.4f} +/- {r['spread_std']:.4f}")
         print(f"  2-way split score  {r['split_score']:.3f}  sizes {r['split_sizes']}")
+        print(f"  method             {r['method']}"
+              + (f"  from take {r['method_source_take']}"
+                 if r.get("method_source_take") else ""))
         print(f"  best single take   {r['best_take']}  score {r['best_take_score']:.4f}")
         print(f"  medoid             score {r['medoid_score']:.4f}")
         print(f"  CANONICAL          score {r['canonical_score']:.4f}"
               f"   ({r['improvement_vs_best_take']*100:+.1f}% vs best take)")
-        print(f"  smoothing sigma    {r['sigma']}  (auto)")
+        print(f"  smoothing width    {r['sigma_ms']:.0f}ms"
+              f" ({r['sigma']:.2f} frames @ {r['fps']:.0f}fps)"
+              f"{'' if r['sigma_target_met'] else '  LADDER EXHAUSTED - target not met'}")
         print(f"  finger jitter      {r['canon_jitter']:.5f} vs takes {r['take_jitter']:.5f}"
               f"  {'OK' if r['canon_jitter'] <= r['take_jitter'] else 'HIGH'}")
         print(f"  finger range       {r['canon_range']:.4f} vs takes {r['take_range']:.4f}"
@@ -481,7 +720,7 @@ def main() -> None:
         if "error" in r:
             continue
         s = r["sign"]
-        print(f"  {{ gloss: '{GLOSS[s]}', path: '/skeleton/{s}.json', words: [...] }},")
+        print(f"  {{ gloss: '{GLOSS.get(s, s.upper())}', path: '/skeleton/{s}.json', words: [...] }},")
 
     with open(args.out / "report.json", "w", encoding="utf-8") as fh:
         json.dump(reports, fh, indent=2)

@@ -165,6 +165,31 @@ def barycenter(
     return ref, history
 
 
+# Width of the despiking median, in MILLISECONDS rather than frames.
+#
+# The filter was written and calibrated against a 25fps corpus at window=3,
+# which is 120ms. Left in frames it halves in physical width on 50fps footage,
+# so an impulse that spans one frame at 25fps spans two at 50 and survives a
+# 3-frame median untouched. The job is "remove impulses shorter than ~120ms",
+# which is a statement about time, not about frames.
+DESPIKE_MS = 120.0
+
+
+def despike_window(fps: float) -> int:
+    """Odd frame count spanning DESPIKE_MS at `fps`.
+
+    25fps gives exactly 3, the hand-tuned value every existing sign was built
+    with, so the original corpus is reproduced bit for bit. Even counts are
+    stepped DOWN to the next odd one: a median needs an odd window to have a
+    middle element, and erring narrow keeps the filter from reaching into real
+    motion.
+    """
+    n = int(round(DESPIKE_MS / 1000.0 * fps))
+    if n % 2 == 0:
+        n -= 1
+    return max(3, n)
+
+
 def despike(data: np.ndarray, window: int = 3) -> np.ndarray:
     """Replace isolated single-frame outliers with the local median.
 

@@ -1,0 +1,82 @@
+# Build context is lecture/, so every path here is relative to that directory.
+#
+# The guiding rule: anything that is produced, cached, downloaded or only
+# interesting on a laptop stays out. What ships is the source and the
+# requirements file, and nothing else.
+
+# --- version control ---------------------------------------------------------
+.git
+.gitignore
+.gitattributes
+
+# --- python build and test artifacts -----------------------------------------
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# --- virtual environments ----------------------------------------------------
+.venv/
+venv/
+env/
+
+# --- runtime state -----------------------------------------------------------
+# Produced by the service. outputs/ is 149 MB on the development machine and is
+# a mounted volume in the container, so copying it in would both bloat the image
+# and be shadowed at runtime.
+outputs/
+.tmp/
+
+# Scratch directories from Phase 1 verification runs.
+.testout*/
+.testtmp*/
+.docker-models/
+
+# --- model and cache artifacts -----------------------------------------------
+# Whisper weights are mounted at /models and fetched on first use; YOLO weights
+# are not a dependency of this service at all. Neither belongs in a layer.
+*.pt
+*.bin
+*.onnx
+*.safetensors
+models/
+.cache/
+huggingface/
+
+# --- development-only files --------------------------------------------------
+# Sample media is for manual testing on a laptop; the container is fed by HTTP.
+samples/
+*.webm
+*.mp4
+*.mkv
+*.wav
+*.mp3
+
+# Notes and docs do not change how the service runs.
+*.md
+
+# --- docker's own files ------------------------------------------------------
+Dockerfile
+.dockerignore
+docker-compose*.yml
+
+# --- editor and OS noise -----------------------------------------------------
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# --- secrets -----------------------------------------------------------------
+# Belt and braces: nothing here should exist in this directory, and if it ever
+# does it must not reach a layer. LECTURE_API_KEY is supplied at runtime.
+.env
+.env.*
+*.pem
+*.key

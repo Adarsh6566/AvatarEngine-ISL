@@ -1,4 +1,5 @@
 import logging
+import os
 import time
 import uuid
 from pathlib import Path as _Path
@@ -24,11 +25,15 @@ from pydantic import BaseModel, Field
 try:
     from language.translator import segment
     from language import gloss_llm
+    from language import semantic_gloss
+    from language import expression_llm
     from schemas import Segment, TranslateRequest, TranslateResponse
     from config import get_cors_origins, get_rate_limit, get_log_level, load_config
 except ImportError:  # when run as `backend.app` from repo root
     from backend.language.translator import segment  # type: ignore[no-redef]
     from backend.language import gloss_llm  # type: ignore[no-redef]
+    from backend.language import semantic_gloss  # type: ignore[no-redef]
+    from backend.language import expression_llm  # type: ignore[no-redef]
     from backend.schemas import Segment, TranslateRequest, TranslateResponse  # type: ignore[no-redef]
     from backend.config import get_cors_origins, get_rate_limit, get_log_level, load_config  # type: ignore[no-redef]
 
@@ -173,26 +178,52 @@ class GlossRequest(BaseModel):
 
 class GlossResponse(BaseModel):
     glosses: list[str]
-    # "llm" when the model produced this, "unavailable" when the caller should
-    # use its own matcher instead. Named so the client can report honestly
-    # rather than silently presenting a fallback as a translation.
+    # "llm" when a model contributed a sign, "rules" when the deterministic
+    # matcher produced the answer, "unavailable" only on the legacy pipeline when
+    # the caller should use its own matcher. Named so the client can report
+    # honestly rather than silently presenting a fallback as a translation.
     source: str
+    # --- additive, all optional: older clients ignore them ------------------
+    # The original text, echoed so every output can be traced back to its input.
+    input: str | None = None
+    # complete | partial | none. "complete" means every word was signed or is
+    # an assumed-silent article/copula; it is never a claim of linguistic
+    # correctness - no ISL reviewer has validated this output.
+    fidelity: str | None = None
+    # One row per sign: which words of the input it stands for and why that was
+    # allowed (listed | inflection | equivalent).
+    trace: list[dict] = Field(default_factory=list)
+    # Words or concepts with NO sign, each with a kind and a severity. Never empty
+    # when something in the input was left unsigned.
+    unsupported: list[dict] = Field(default_factory=list)
+    # Proposals refused, with the reason (including model proposals).
+    rejected: list[dict] = Field(default_factory=list)
+    elided: list[dict] = Field(default_factory=list)
+    warnings: list[str] = Field(default_factory=list)
+    meaning: list[dict] = Field(default_factory=list)
+
+
+def _pipeline() -> str:
+    """`semantic` (default) or `legacy`, the pre-audit prompt-and-filter path."""
+    return os.environ.get("GLOSS_PIPELINE", "semantic").lower()
 
 
 @app.post("/gloss", response_model=GlossResponse)
 def gloss_endpoint(request: GlossRequest) -> GlossResponse:
     """Translate English to a sequence of the caller's own glosses.
 
-    Returns source="unavailable" with no glosses when translation could not be
-    done — no key configured, network down, model unreachable or its reply
-    unusable. That is not an error condition: the client falls back to string
-    matching and keeps signing.
+    The semantic pipeline never drops a word silently: everything the sentence
+    said is either signed (`trace`), assumed silent (`elided`) or reported
+    (`unsupported`). With the legacy pipeline, source="unavailable" and no
+    glosses mean the client should fall back to its own string matcher.
     """
     entries = [gloss_llm.VocabEntry(gloss=v.gloss, words=v.words) for v in request.vocabulary]
-    result = gloss_llm.translate(request.text, entries)
-    if result is None:
-        return GlossResponse(glosses=[], source="unavailable")
-    return GlossResponse(glosses=result, source="llm")
+    if _pipeline() == "legacy":
+        result = gloss_llm.translate(request.text, entries)
+        if result is None:
+            return GlossResponse(glosses=[], source="unavailable")
+        return GlossResponse(glosses=result, source="llm")
+    return GlossResponse(**semantic_gloss.translate_semantic(request.text, entries).as_dict())
 
 
 class GlossBatchRequest(BaseModel):
@@ -208,6 +239,8 @@ class GlossBatchResponse(BaseModel):
     # up against timestamped segments must not have them shift.
     results: list[list[str]]
     source: str
+    # Additive: glosses the guard removed from each row, with the reason.
+    refused: list[list[dict]] = Field(default_factory=list)
 
 
 @app.post("/gloss/batch", response_model=GlossBatchResponse)
@@ -216,4 +249,49 @@ def gloss_batch_endpoint(request: GlossBatchRequest) -> GlossBatchResponse:
     results = gloss_llm.translate_batch(request.texts, entries)
     if results is None:
         return GlossBatchResponse(results=[[] for _ in request.texts], source="unavailable")
-    return GlossBatchResponse(results=results, source="llm")
+    if _pipeline() == "legacy":
+        return GlossBatchResponse(results=results, source="llm")
+    # Same licence as the single path: a gloss survives only if a word in ITS
+    # sentence licenses it. The batch prompt returns glosses without spans, so
+    # this is the check that a model cannot talk its way past.
+    guarded: list[list[str]] = []
+    refused: list[list[dict]] = []
+    for text, glosses in zip(request.texts, results):
+        kept, dropped = semantic_gloss.check_batch_row(text, glosses, entries)
+        guarded.append(kept)
+        refused.append(dropped)
+    return GlossBatchResponse(results=guarded, source="llm", refused=refused)
+
+
+class ExpressionRequest(BaseModel):
+    text: str = Field(min_length=1, max_length=500)
+    # The glosses this text will actually be signed as, so the model labels the
+    # utterance that will be performed rather than the English that produced it.
+    glosses: list[str] = Field(default_factory=list, max_length=32)
+
+
+class ExpressionResponse(BaseModel):
+    # Grammatical non-manual marker: yes_no | wh | negation | topic | neutral.
+    marker: str
+    intensity: float
+    # gloss -> named expression, one per sign the caller listed.
+    expressions: dict[str, str]
+    # "llm" when the model produced this, "unavailable" when the caller should
+    # use its own rule-based classifier instead.
+    source: str
+
+
+@app.post("/expression", response_model=ExpressionResponse)
+def expression_endpoint(request: ExpressionRequest) -> ExpressionResponse:
+    """Label the non-manual grammar an utterance should be signed with.
+
+    Returns source="unavailable" when no model could be reached. That is not an
+    error: the client falls back to its own rule-based classifier and keeps
+    signing with a face. See backend/language/expression_llm.py for why the
+    model is asked for a grammatical CATEGORY and never for an expression.
+    """
+    result = expression_llm.classify(request.text, request.glosses)
+    if result is None:
+        return ExpressionResponse(marker="neutral", intensity=0.0, expressions={},
+                                  source="unavailable")
+    return ExpressionResponse(**result.as_dict())

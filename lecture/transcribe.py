@@ -13,9 +13,13 @@ found on PATH.
 from __future__ import annotations
 
 import os
+import shutil
+import subprocess
+import tempfile
+import wave
 from dataclasses import dataclass, asdict
 from pathlib import Path
-from typing import Iterable
+from typing import Callable, Iterable, Optional
 
 # Small enough to run on CPU at faster than real time, large enough to be
 # usable on clear lecture audio. Bigger models are a config change, not a
@@ -173,21 +177,168 @@ def pick_device() -> tuple[str, str]:
     return "cpu", "int8"
 
 
+# --- long recordings ---------------------------------------------------------------
+#
+# A lecture can run for hours. Handing Whisper the whole file decodes all of it
+# into memory first (three hours of 16 kHz float audio is ~700 MB) and gives no
+# progress until the end. So the audio is extracted once, to a small 16 kHz mono
+# WAV on disk, and transcribed in chunks of about ten minutes. Each cut is moved
+# to the quietest moment near the nominal boundary, so a word is not split
+# between chunks. Memory stays at one chunk (~40 MB) whatever the length.
+
+SAMPLE_RATE = 16_000
+CHUNK_SECONDS = 600
+#: How far before a nominal boundary to look for a pause to cut at.
+CUT_WINDOW_SECONDS = 30
+
+Progress = Callable[[float, float], None]   # (seconds done, seconds total)
+
+
+def _ffmpeg() -> Optional[str]:
+    found = shutil.which("ffmpeg")
+    if found:
+        return found
+    try:
+        import imageio_ffmpeg
+
+        path = imageio_ffmpeg.get_ffmpeg_exe()
+        return path if Path(path).exists() else None
+    except Exception:
+        return None
+
+
+def extract_audio(video_path: Path, wav_path: Path, ffmpeg: str) -> int:
+    """Write the video's audio as 16 kHz mono 16-bit WAV. Returns the sample count."""
+    r = subprocess.run(
+        [ffmpeg, "-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-i", str(video_path),
+         "-vn", "-ac", "1", "-ar", str(SAMPLE_RATE), "-acodec", "pcm_s16le", "-f", "wav", str(wav_path)],
+        capture_output=True, text=True,
+    )
+    if r.returncode != 0 or not wav_path.exists():
+        raise RuntimeError(f"could not read the audio: {(r.stderr or '').strip()[-300:] or 'ffmpeg failed'}")
+    with wave.open(str(wav_path), "rb") as w:
+        return w.getnframes()
+
+
+def _read(w: "wave.Wave_read", start: int, end: int):
+    import numpy as np
+
+    w.setpos(start)
+    raw = w.readframes(max(end - start, 0))
+    return np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
+
+
+def cut_points(w: "wave.Wave_read", total: int, chunk_s: float = CHUNK_SECONDS,
+               window_s: float = CUT_WINDOW_SECONDS) -> list[int]:
+    """Chunk boundaries in samples, each moved to the quietest 0.1 s near its nominal place."""
+    import numpy as np
+
+    window_s = min(window_s, chunk_s / 4)   # never let the search swallow most of a chunk
+    chunk, window, hop = int(chunk_s * SAMPLE_RATE), int(window_s * SAMPLE_RATE), SAMPLE_RATE // 10
+    cuts = [0]
+    while total - cuts[-1] > chunk + window:
+        nominal = cuts[-1] + chunk
+        lo = nominal - window
+        audio = _read(w, lo, nominal)
+        frames = len(audio) // hop
+        if frames:
+            rms = np.sqrt((audio[: frames * hop].reshape(frames, hop) ** 2).mean(axis=1))
+            # Of the near-quietest moments, the one nearest the nominal boundary,
+            # so chunks stay close to their intended length.
+            quiet = np.flatnonzero(rms <= rms.min() + 0.1 * (rms.max() - rms.min()) + 1e-9)
+            cut = lo + int(quiet[-1]) * hop + hop // 2
+        else:
+            cut = nominal
+        cuts.append(cut)
+    cuts.append(total)
+    return cuts
+
+
 def transcribe(
     video_path: Path,
     model_size: str = DEFAULT_MODEL,
     language: str | None = None,
     vad: bool = True,
+    progress: Optional[Progress] = None,
+    chunk_seconds: float = CHUNK_SECONDS,
 ) -> Transcript:
-    """Transcribe a video's audio into timed segments.
+    """Transcribe a video's audio into timed segments, at any length.
 
-    `language=None` lets Whisper detect it, which is right for an unknown
-    upload; pinning it is faster and more accurate when you already know.
+    `language=None` lets Whisper detect it from the first chunk, and that
+    language is then used for the rest, so one recording is not transcribed in
+    two languages. Pinning it is faster and more accurate when you already know.
 
     Voice-activity detection is on by default: lecture recordings are mostly
     silence and room noise between sentences, and without it Whisper narrates
     that silence — inventing text where nobody spoke.
+
+    `progress(done_s, total_s)` is called after every chunk.
     """
+    global _CUDA_UNAVAILABLE_REASON
+
+    ffmpeg = _ffmpeg()
+    if ffmpeg is None:  # no way to extract audio: the original whole-file path
+        return _transcribe_whole(video_path, model_size, language, vad)
+
+    device, compute_type = pick_device()
+
+    def run(audio, dev: str, ctype: str, lang: str | None):
+        model = _load(model_size, dev, ctype)
+        segs, info = model.transcribe(  # type: ignore[attr-defined]
+            audio, language=lang, vad_filter=vad, beam_size=5,
+        )
+        return list(segs), info   # consume here, so a GPU failure surfaces inside the try
+
+    with tempfile.TemporaryDirectory(prefix="lecture-audio-") as tmp:
+        wav_path = Path(tmp) / "audio.wav"
+        total = extract_audio(Path(video_path), wav_path, ffmpeg)
+        total_s = total / SAMPLE_RATE
+        if progress:
+            progress(0.0, total_s)
+        segments: list[Segment] = []
+        lang, lang_p = language, 1.0 if language else 0.0
+        with wave.open(str(wav_path), "rb") as w:
+            cuts = cut_points(w, total, chunk_seconds)
+            for i in range(len(cuts) - 1):
+                a, b = cuts[i], cuts[i + 1]
+                audio = _read(w, a, b)
+                try:
+                    segs, info = run(audio, device, compute_type, lang)
+                except Exception as e:
+                    # A GPU that cannot actually run Whisper must not take the
+                    # transcript down with it: fall back to the CPU and carry on.
+                    if device == "cpu" or not _looks_like_missing_cuda(e):
+                        raise
+                    _CUDA_UNAVAILABLE_REASON = str(e)
+                    print(f"[transcribe] GPU unusable, falling back to CPU: {e}")
+                    device, compute_type = "cpu", "int8"
+                    segs, info = run(audio, device, compute_type, lang)
+                if lang is None:
+                    lang, lang_p = info.language, float(info.language_probability)
+                offset = a / SAMPLE_RATE
+                segments += [
+                    Segment(start=offset + float(s.start), end=offset + float(s.end), text=s.text.strip())
+                    for s in segs if s.text and s.text.strip()
+                ]
+                if progress:
+                    progress(b / SAMPLE_RATE, total_s)
+
+    return Transcript(
+        language=lang or "unknown",
+        language_probability=lang_p,
+        duration=total_s,
+        model=f"{model_size} ({device}/{compute_type})",
+        segments=segments,
+    )
+
+
+def _transcribe_whole(
+    video_path: Path,
+    model_size: str = DEFAULT_MODEL,
+    language: str | None = None,
+    vad: bool = True,
+) -> Transcript:
+    """The original single-pass path, kept for a machine with no ffmpeg at all."""
     global _CUDA_UNAVAILABLE_REASON
 
     device, compute_type = pick_device()
@@ -204,9 +355,6 @@ def transcribe(
     try:
         segments_iter, info = run(device, compute_type)
     except Exception as e:
-        # A GPU that cannot actually run Whisper must not take the transcript
-        # down with it. Falling back keeps the pipeline working on any machine,
-        # which matters more here than the speed the GPU would have added.
         if device == "cpu" or not _looks_like_missing_cuda(e):
             raise
         _CUDA_UNAVAILABLE_REASON = str(e)

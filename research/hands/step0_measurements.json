@@ -1,0 +1,627 @@
+{
+ "_config": {
+  "hand_confidence": 0.3,
+  "vis_thresh": 0.4,
+  "blur_crop_size": 128,
+  "frame_blur_width": 480,
+  "stride": 2
+ },
+ "clips": {
+  "this_is_my_laptop/C7787": {
+   "role": "blocked",
+   "video": "C:\\Users\\DELL\\Documents\\Sign Recordings\\THIS IS MY LAPTOP\\C7787.MP4",
+   "from_existing_outputs": {
+    "present": true,
+    "cached_frames": 240,
+    "cached_fps": 50.0,
+    "body_dropout": 0.0,
+    "hand_unsolved_active": 0.87083,
+    "hand_class": {
+     "l": "active",
+     "r": "active"
+    },
+    "estimator": "mediapipe tasks pose+hand (lite) + smoothed"
+   },
+   "from_new_analysis": {
+    "resolution": "1920x1080",
+    "fps": 50.0,
+    "container_frames": 240,
+    "duration_s": 4.8,
+    "frames_analysed": 120,
+    "stride": 2,
+    "hand_bbox_px": {
+     "Left": {
+      "width": {
+       "median": 174.1,
+       "p10": 138.0,
+       "n": 24
+      },
+      "height": {
+       "median": 97.4,
+       "p10": 50.2,
+       "n": 24
+      }
+     },
+     "Right": {
+      "width": {
+       "median": 109.0,
+       "p10": 92.2,
+       "n": 70
+      },
+      "height": {
+       "median": 105.5,
+       "p10": 71.8,
+       "n": 70
+      }
+     }
+    },
+    "hand_blur_varlap": {
+     "Left": {
+      "median": 49.9,
+      "p10": 19.9,
+      "n": 24
+     },
+     "Right": {
+      "median": 34.8,
+      "p10": 12.3,
+      "n": 70
+     }
+    },
+    "frame_blur_varlap": {
+     "median": 390.7,
+     "p10": 369.6,
+     "n": 120
+    },
+    "detected_pct": {
+     "Left": 20.0,
+     "Right": 58.3,
+     "both": 18.3,
+     "exactly_one": 41.7,
+     "neither": 40.0
+    },
+    "edge_touching_pct": {
+     "Left": 8.3,
+     "Right": 5.7
+    },
+    "hand_hand_iou": {
+     "median": 0.0,
+     "p10": 0.0,
+     "n": 22
+    },
+    "body_wrist_visible_pct": {
+     "Left": 97.5,
+     "Right": 99.2
+    },
+    "hand_world_landmarks_pct": 60.0
+   }
+  },
+  "this_is_my_laptop/C7788": {
+   "role": "blocked",
+   "video": "C:\\Users\\DELL\\Documents\\Sign Recordings\\THIS IS MY LAPTOP\\C7788.MP4",
+   "from_existing_outputs": {
+    "present": true,
+    "cached_frames": 216,
+    "cached_fps": 50.0,
+    "body_dropout": 0.0,
+    "hand_unsolved_active": 0.79167,
+    "hand_class": {
+     "l": "active",
+     "r": "active"
+    },
+    "estimator": "mediapipe tasks pose+hand (lite) + smoothed"
+   },
+   "from_new_analysis": {
+    "resolution": "1920x1080",
+    "fps": 50.0,
+    "container_frames": 216,
+    "duration_s": 4.32,
+    "frames_analysed": 108,
+    "stride": 2,
+    "hand_bbox_px": {
+     "Left": {
+      "width": {
+       "median": 178.6,
+       "p10": 145.3,
+       "n": 26
+      },
+      "height": {
+       "median": 104.1,
+       "p10": 58.9,
+       "n": 26
+      }
+     },
+     "Right": {
+      "width": {
+       "median": 110.7,
+       "p10": 94.2,
+       "n": 63
+      },
+      "height": {
+       "median": 103.3,
+       "p10": 75.9,
+       "n": 63
+      }
+     }
+    },
+    "hand_blur_varlap": {
+     "Left": {
+      "median": 50.1,
+      "p10": 21.5,
+      "n": 26
+     },
+     "Right": {
+      "median": 33.3,
+      "p10": 12.3,
+      "n": 63
+     }
+    },
+    "frame_blur_varlap": {
+     "median": 389.3,
+     "p10": 362.4,
+     "n": 108
+    },
+    "detected_pct": {
+     "Left": 24.1,
+     "Right": 58.3,
+     "both": 23.1,
+     "exactly_one": 36.1,
+     "neither": 40.7
+    },
+    "edge_touching_pct": {
+     "Left": 7.7,
+     "Right": 7.9
+    },
+    "hand_hand_iou": {
+     "median": 0.0,
+     "p10": 0.0,
+     "n": 25
+    },
+    "body_wrist_visible_pct": {
+     "Left": 97.2,
+     "Right": 98.1
+    },
+    "hand_world_landmarks_pct": 59.3
+   }
+  },
+  "this_is_my_laptop/C7789": {
+   "role": "blocked",
+   "video": "C:\\Users\\DELL\\Documents\\Sign Recordings\\THIS IS MY LAPTOP\\C7789.MP4",
+   "from_existing_outputs": {
+    "present": true,
+    "cached_frames": 264,
+    "cached_fps": 50.0,
+    "body_dropout": 0.0,
+    "hand_unsolved_active": 0.80303,
+    "hand_class": {
+     "l": "active",
+     "r": "active"
+    },
+    "estimator": "mediapipe tasks pose+hand (lite) + smoothed"
+   },
+   "from_new_analysis": {
+    "resolution": "1920x1080",
+    "fps": 50.0,
+    "container_frames": 264,
+    "duration_s": 5.28,
+    "frames_analysed": 132,
+    "stride": 2,
+    "hand_bbox_px": {
+     "Left": {
+      "width": {
+       "median": 176.5,
+       "p10": 134.9,
+       "n": 29
+      },
+      "height": {
+       "median": 100.8,
+       "p10": 55.3,
+       "n": 29
+      }
+     },
+     "Right": {
+      "width": {
+       "median": 113.2,
+       "p10": 91.8,
+       "n": 62
+      },
+      "height": {
+       "median": 102.4,
+       "p10": 73.2,
+       "n": 62
+      }
+     }
+    },
+    "hand_blur_varlap": {
+     "Left": {
+      "median": 61.7,
+      "p10": 16.7,
+      "n": 29
+     },
+     "Right": {
+      "median": 31.4,
+      "p10": 13.7,
+      "n": 62
+     }
+    },
+    "frame_blur_varlap": {
+     "median": 388.6,
+     "p10": 361.2,
+     "n": 132
+    },
+    "detected_pct": {
+     "Left": 22.0,
+     "Right": 47.0,
+     "both": 18.9,
+     "exactly_one": 30.3,
+     "neither": 50.8
+    },
+    "edge_touching_pct": {
+     "Left": 13.8,
+     "Right": 8.1
+    },
+    "hand_hand_iou": {
+     "median": 0.0,
+     "p10": 0.0,
+     "n": 25
+    },
+    "body_wrist_visible_pct": {
+     "Left": 98.5,
+     "Right": 99.2
+    },
+    "hand_world_landmarks_pct": 49.2
+   }
+  },
+  "this_is_my_laptop/C7790": {
+   "role": "blocked",
+   "video": "C:\\Users\\DELL\\Documents\\Sign Recordings\\THIS IS MY LAPTOP\\C7790.MP4",
+   "from_existing_outputs": {
+    "present": true,
+    "cached_frames": 288,
+    "cached_fps": 50.0,
+    "body_dropout": 0.0,
+    "hand_unsolved_active": 0.82639,
+    "hand_class": {
+     "l": "active",
+     "r": "active"
+    },
+    "estimator": "mediapipe tasks pose+hand (lite) + smoothed"
+   },
+   "from_new_analysis": {
+    "resolution": "1920x1080",
+    "fps": 50.0,
+    "container_frames": 288,
+    "duration_s": 5.76,
+    "frames_analysed": 144,
+    "stride": 2,
+    "hand_bbox_px": {
+     "Left": {
+      "width": {
+       "median": 180.3,
+       "p10": 131.2,
+       "n": 28
+      },
+      "height": {
+       "median": 94.2,
+       "p10": 57.5,
+       "n": 28
+      }
+     },
+     "Right": {
+      "width": {
+       "median": 111.2,
+       "p10": 92.8,
+       "n": 65
+      },
+      "height": {
+       "median": 94.7,
+       "p10": 65.8,
+       "n": 65
+      }
+     }
+    },
+    "hand_blur_varlap": {
+     "Left": {
+      "median": 64.1,
+      "p10": 22.4,
+      "n": 28
+     },
+     "Right": {
+      "median": 34.4,
+      "p10": 11.4,
+      "n": 65
+     }
+    },
+    "frame_blur_varlap": {
+     "median": 379.2,
+     "p10": 356.9,
+     "n": 144
+    },
+    "detected_pct": {
+     "Left": 19.4,
+     "Right": 45.1,
+     "both": 18.1,
+     "exactly_one": 28.5,
+     "neither": 53.5
+    },
+    "edge_touching_pct": {
+     "Left": 7.1,
+     "Right": 7.7
+    },
+    "hand_hand_iou": {
+     "median": 0.0,
+     "p10": 0.0,
+     "n": 26
+    },
+    "body_wrist_visible_pct": {
+     "Left": 96.5,
+     "Right": 99.3
+    },
+    "hand_world_landmarks_pct": 46.5
+   }
+  },
+  "this_is_my_laptop/C7791": {
+   "role": "blocked",
+   "video": "C:\\Users\\DELL\\Documents\\Sign Recordings\\THIS IS MY LAPTOP\\C7791.MP4",
+   "from_existing_outputs": {
+    "present": true,
+    "cached_frames": 216,
+    "cached_fps": 50.0,
+    "body_dropout": 0.0,
+    "hand_unsolved_active": 0.7037,
+    "hand_class": {
+     "l": "active",
+     "r": "active"
+    },
+    "estimator": "mediapipe tasks pose+hand (lite) + smoothed"
+   },
+   "from_new_analysis": {
+    "resolution": "1920x1080",
+    "fps": 50.0,
+    "container_frames": 216,
+    "duration_s": 4.32,
+    "frames_analysed": 108,
+    "stride": 2,
+    "hand_bbox_px": {
+     "Left": {
+      "width": {
+       "median": 174.1,
+       "p10": 133.1,
+       "n": 32
+      },
+      "height": {
+       "median": 110.2,
+       "p10": 65.3,
+       "n": 32
+      }
+     },
+     "Right": {
+      "width": {
+       "median": 116.0,
+       "p10": 89.6,
+       "n": 63
+      },
+      "height": {
+       "median": 94.4,
+       "p10": 56.3,
+       "n": 63
+      }
+     }
+    },
+    "hand_blur_varlap": {
+     "Left": {
+      "median": 66.6,
+      "p10": 23.3,
+      "n": 32
+     },
+     "Right": {
+      "median": 30.3,
+      "p10": 11.8,
+      "n": 63
+     }
+    },
+    "frame_blur_varlap": {
+     "median": 388.5,
+     "p10": 368.0,
+     "n": 108
+    },
+    "detected_pct": {
+     "Left": 29.6,
+     "Right": 58.3,
+     "both": 29.6,
+     "exactly_one": 26.9,
+     "neither": 43.5
+    },
+    "edge_touching_pct": {
+     "Left": 18.8,
+     "Right": 6.3
+    },
+    "hand_hand_iou": {
+     "median": 0.0,
+     "p10": 0.0,
+     "n": 32
+    },
+    "body_wrist_visible_pct": {
+     "Left": 92.6,
+     "Right": 97.2
+    },
+    "hand_world_landmarks_pct": 56.5
+   }
+  },
+  "doubt_is_clear/C7848": {
+   "role": "control",
+   "video": "C:\\Users\\DELL\\Documents\\Sign Recordings\\DOUBT IS CLEAR\\C7848.MP4",
+   "from_existing_outputs": {
+    "present": true,
+    "cached_frames": 192,
+    "cached_fps": 50.0,
+    "body_dropout": 0.0,
+    "hand_unsolved_active": 0.01042,
+    "hand_class": {
+     "l": "active",
+     "r": "active"
+    },
+    "estimator": "mediapipe tasks pose+hand (lite) + smoothed"
+   },
+   "from_new_analysis": {
+    "resolution": "1920x1080",
+    "fps": 50.0,
+    "container_frames": 192,
+    "duration_s": 3.84,
+    "frames_analysed": 96,
+    "stride": 2,
+    "hand_bbox_px": {
+     "Left": {
+      "width": {
+       "median": 101.5,
+       "p10": 76.7,
+       "n": 96
+      },
+      "height": {
+       "median": 145.8,
+       "p10": 109.4,
+       "n": 96
+      }
+     },
+     "Right": {
+      "width": {
+       "median": 99.7,
+       "p10": 74.0,
+       "n": 95
+      },
+      "height": {
+       "median": 133.2,
+       "p10": 88.7,
+       "n": 95
+      }
+     }
+    },
+    "hand_blur_varlap": {
+     "Left": {
+      "median": 100.8,
+      "p10": 55.9,
+      "n": 96
+     },
+     "Right": {
+      "median": 249.6,
+      "p10": 98.0,
+      "n": 95
+     }
+    },
+    "frame_blur_varlap": {
+     "median": 1375.8,
+     "p10": 1090.0,
+     "n": 96
+    },
+    "detected_pct": {
+     "Left": 100.0,
+     "Right": 99.0,
+     "both": 99.0,
+     "exactly_one": 1.0,
+     "neither": 0.0
+    },
+    "edge_touching_pct": {
+     "Left": 43.8,
+     "Right": 0.0
+    },
+    "hand_hand_iou": {
+     "median": 0.0,
+     "p10": 0.0,
+     "n": 95
+    },
+    "body_wrist_visible_pct": {
+     "Left": 100.0,
+     "Right": 100.0
+    },
+    "hand_world_landmarks_pct": 100.0
+   }
+  },
+  "doubt_is_clear/C7849": {
+   "role": "control",
+   "video": "C:\\Users\\DELL\\Documents\\Sign Recordings\\DOUBT IS CLEAR\\C7849.MP4",
+   "from_existing_outputs": {
+    "present": true,
+    "cached_frames": 216,
+    "cached_fps": 50.0,
+    "body_dropout": 0.0,
+    "hand_unsolved_active": 0.03704,
+    "hand_class": {
+     "l": "active",
+     "r": "active"
+    },
+    "estimator": "mediapipe tasks pose+hand (lite) + smoothed"
+   },
+   "from_new_analysis": {
+    "resolution": "1920x1080",
+    "fps": 50.0,
+    "container_frames": 216,
+    "duration_s": 4.32,
+    "frames_analysed": 108,
+    "stride": 2,
+    "hand_bbox_px": {
+     "Left": {
+      "width": {
+       "median": 82.8,
+       "p10": 80.0,
+       "n": 107
+      },
+      "height": {
+       "median": 142.7,
+       "p10": 111.3,
+       "n": 107
+      }
+     },
+     "Right": {
+      "width": {
+       "median": 107.0,
+       "p10": 77.9,
+       "n": 106
+      },
+      "height": {
+       "median": 122.6,
+       "p10": 101.4,
+       "n": 106
+      }
+     }
+    },
+    "hand_blur_varlap": {
+     "Left": {
+      "median": 71.0,
+      "p10": 57.9,
+      "n": 107
+     },
+     "Right": {
+      "median": 219.2,
+      "p10": 78.4,
+      "n": 106
+     }
+    },
+    "frame_blur_varlap": {
+     "median": 1319.2,
+     "p10": 1136.4,
+     "n": 108
+    },
+    "detected_pct": {
+     "Left": 99.1,
+     "Right": 98.1,
+     "both": 98.1,
+     "exactly_one": 0.9,
+     "neither": 0.9
+    },
+    "edge_touching_pct": {
+     "Left": 17.8,
+     "Right": 0.0
+    },
+    "hand_hand_iou": {
+     "median": 0.0,
+     "p10": 0.0,
+     "n": 106
+    },
+    "body_wrist_visible_pct": {
+     "Left": 100.0,
+     "Right": 100.0
+    },
+    "hand_world_landmarks_pct": 99.1
+   }
+  }
+ }
+}

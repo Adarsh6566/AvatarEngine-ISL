@@ -5,15 +5,18 @@ import { VrmLoader } from '../avatar/loading/VrmLoader';
 import { SkeletonRetargeter } from '../avatar/animation/SkeletonRetargeter';
 import {
   loadSkeletonStream,
+  playRange,
   toViewSpace,
-  type SkeletonJointValue,
   type SkeletonStream,
-  type SkeletonStreamFrame,
 } from '../skeleton/SkeletonStream';
 import { ActivityIndicator } from '../ui/ActivityIndicator';
 import { PlaybackSpeedControl } from '../ui/PlaybackSpeedControl';
 import { knownPhrases } from './SignLibrary';
 import { translateToSigns } from './glossTranslate';
+import {
+  boundaryReason, planTransition, transitionStream,
+} from './signTransition';
+import { lerpJoints } from '../skeleton/lerpJoints';
 import { SpeechInput, isSpeechSupported } from './SpeechInput';
 import { AVATAR, fitToChrome } from '../avatar/framing/fitToChrome';
 import { hideLegs } from '../avatar/framing/hideLegs';
@@ -79,8 +82,13 @@ engine.onUpdate(() => controls.update());
 // how many frames jump more than 10 degrees:
 //     0.7  -> 38/400   0.85 -> 11/400   0.9 -> 5/400   0.93 -> 0/400
 // 0.9 removes ~87% of the visible spikes. Going higher is smoother still but
-// the fingers start trailing the wrist, since at 25fps the blend settles over
-// roughly 1/(1-s) frames.
+// the fingers start trailing the wrist, since the blend settles over roughly
+// 1/(1-s) frames.
+//
+// Those are RENDERED frames, not clip frames: applyPose runs from
+// requestAnimationFrame. So 0.9 is ~158ms on a 60Hz display and ~66ms on a
+// 144Hz one, and the clip's own frame rate never entered into it. The delta
+// handed to applyPose now normalises that to the 60Hz this value was picked at.
 //
 // Tune live without editing: /signer.html?smooth=0.93  (0 = off, <1)
 const SMOOTHING = (() => {
@@ -89,12 +97,27 @@ const SMOOTHING = (() => {
   return Number.isFinite(n) && n >= 0 && n < 1 ? n : 0.9;
 })();
 
+/**
+ * Continuous signing: blend between consecutive signs instead of cutting.
+ *
+ * EXPERIMENTAL, DEFAULT OFF. Opt in with /signer.html?transitions=1.
+ *
+ * Off, this page behaves exactly as it did before `signTransition.ts` existed:
+ * every sign resets the retargeter and starts from its own first frame. On,
+ * eligible boundaries get a bounded adaptive blend and UNSUPPORTED ones — a
+ * hand present on one side and absent on the other — keep the hard cut.
+ *
+ * The evidence for each decision is in docs/M2_1…M2_5; the summary is in
+ * `signTransition.ts`. Rollback is removing the query parameter.
+ */
+const TRANSITIONS = new URLSearchParams(window.location.search).get('transitions') === '1';
+
 const retargeter = new SkeletonRetargeter({ fingerMode: 'full', fingerSmoothing: SMOOTHING });
 let vrm: VRM | null = null;
 
 // --- playback --------------------------------------------------------------
 /** The sign currently being performed, or null when idle. */
-let playing: { stream: SkeletonStream; cursor: number } | null = null;
+let playing: { stream: SkeletonStream; cursor: number; end: number } | null = null;
 /** Resolves when the current sign reaches its final frame. */
 let onSignDone: (() => void) | null = null;
 /** Backstop for a render loop that stops running mid-sign. See playSign(). */
@@ -136,43 +159,14 @@ function finishSign(): void {
     signWatchdog = null;
   }
   if (current && vrm) {
-    const frames = current.stream.frames;
-    retargeter.applyPose(vrm, frames[frames.length - 1].joints);
+    // The sign's OWN last frame, which for a middle sign is before its rest
+    // ramp. Snapping to the clip's final frame here would drop the hands to
+    // rest between every word, undoing the gating in playSign.
+    retargeter.applyPose(vrm, current.stream.frames[Math.round(current.end)].joints);
   }
   const done = onSignDone;
   onSignDone = null;
   done?.();
-}
-
-/**
- * Joints midway between two frames, at t in [0,1].
- *
- * Clips are 25fps and the display runs at 60, so playing the nearest frame
- * holds each pose for two or three refreshes and then jumps. On slow movement
- * that is invisible; on the fast reaches that signing is full of — measured up
- * to 0.126 view units between adjacent frames — it reads as a lurch, and the
- * hand crosses a lot of ground in one step, which is when it clips the body.
- *
- * The captured samples are unchanged; this only fills the gaps between them, so
- * the avatar travels the same path with the same timing, continuously.
- */
-type Joints = SkeletonStreamFrame['joints'];
-
-function lerpJoints(a: Joints, b: Joints, t: number): Joints {
-  const out: Record<string, SkeletonJointValue> = {};
-  for (const name of Object.keys(a)) {
-    const p = a[name];
-    const q = b[name];
-    // A joint missing from either frame is carried through unchanged rather
-    // than interpolated toward nothing.
-    out[name] = p && q ? [
-      p[0] + (q[0] - p[0]) * t,
-      p[1] + (q[1] - p[1]) * t,
-      p[2] + (q[2] - p[2]) * t,
-      p[3] + (q[3] - p[3]) * t,
-    ] : p;
-  }
-  return out;
 }
 
 engine.onUpdate((delta) => {
@@ -180,8 +174,8 @@ engine.onUpdate((delta) => {
   if (playing) {
     const { stream: s } = playing;
     playing.cursor += delta * s.fps * playbackRate;
-    if (playing.cursor >= s.frames.length - 1) {
-      playing.cursor = s.frames.length - 1;
+    if (playing.cursor >= playing.end) {
+      playing.cursor = playing.end;
       finishSign();
     } else {
       const i = Math.floor(playing.cursor);
@@ -190,18 +184,44 @@ engine.onUpdate((delta) => {
         t < 1e-4
           ? s.frames[i].joints
           : lerpJoints(s.frames[i].joints, s.frames[i + 1].joints, t);
-      retargeter.applyPose(vrm, joints);
+      // delta is passed so fingerSmoothing keeps a fixed width in time rather
+      // than in rendered frames. See SMOOTHING_REF_HZ in SkeletonRetargeter.
+      retargeter.applyPose(vrm, joints, delta);
     }
   }
   vrm.update(delta);
 });
 
-function playSign(s: SkeletonStream): Promise<void> {
+/**
+ * Play one sign.
+ *
+ * `first` and `last` say where this sign sits in the utterance, and they decide
+ * whether its rest transitions are played. The clip carries an eased ramp from
+ * a still, hands-down pose at each end (offline/canonical/rest.py), but rest
+ * belongs to the whole utterance: signing "I HELP YOU" should drop the hands
+ * once at the end, not three times. So the head ramp runs only on the first
+ * sign, the tail ramp only on the last, and a sign in the middle plays just its
+ * captured frames — which is exactly what it did before any of this existed.
+ */
+function playSign(
+  s: SkeletonStream,
+  first = true,
+  last = true,
+  options: { readonly reset?: boolean } = {},
+): Promise<void> {
   return new Promise((resolve) => {
     // Drop smoothing history so this sign does not start dragged toward the
     // last pose of the previous one.
-    retargeter.reset();
-    playing = { stream: s, cursor: 0 };
+    //
+    // `reset: false` is used for a TRANSITION, and only for a transition. The
+    // reset still happens before every SIGN, which is the policy M2.4 measured
+    // against the two alternatives: resetting before the transition instead
+    // leaves the sign opening 27 degrees from where it would be on its own, and
+    // never converging, because the transition's frames are blended poses
+    // belonging to neither sign. See docs/M2_4_ADAPTIVE_TRANSITIONS.md §3.
+    if (options.reset !== false) retargeter.reset();
+    const { from, to } = playRange(s, first, last);
+    playing = { stream: s, cursor: from, end: to };
     onSignDone = resolve;
 
     // The cursor only advances inside requestAnimationFrame, which browsers
@@ -352,13 +372,41 @@ async function run(text: string): Promise<void> {
   status.textContent = source === 'llm' ? 'translated' : 'matched';
 
   try {
-    for (const match of matches) {
+    let previous: SkeletonStream | null = null;
+    for (let i = 0; i < matches.length; i++) {
+      const match = matches[i];
       setCaption(match.text, match.entry.gloss);
       const s = await stream(match.entry.path);
       console.info(
         `[signer] ${match.entry.gloss}: ${s.frames.length} frames @ ${s.fps}fps`,
       );
-      await playSign(s);
+
+      // EXPERIMENTAL, and off unless the page is opened with ?transitions=1.
+      // An unsupported boundary takes the hard cut below, exactly as it does
+      // today, and the decision is made BEFORE any frame is produced — a blend
+      // that started and then fell back would place the cut somewhere the sign
+      // has no endpoint.
+      if (TRANSITIONS && previous) {
+        const plan = planTransition(previous, s, { first: false, last: false });
+        if (plan) {
+          console.info(
+            `[signer] transition ${plan.frames.length}f @ ${plan.fps}fps `
+            + `(${Math.round(plan.seconds * 1000)}ms, asked `
+            + `${Math.round(plan.requestedSeconds * 1000)}ms`
+            + `${plan.bound ? `, hit ${plan.bound}` : ''}; `
+            + `distance ${plan.endpointDistance.toFixed(3)}, `
+            + `speed ${plan.wristSpeed.toFixed(3)}/s)`,
+          );
+          // No reset here: the reset belongs to the sign that follows.
+          await playSign(transitionStream(plan, previous), false, false, { reset: false });
+        } else {
+          console.info('[signer] transition skipped, hard cut: '
+            + boundaryReason(previous, s, { first: false, last: false }));
+        }
+      }
+
+      await playSign(s, i === 0, i === matches.length - 1);
+      previous = s;
     }
   } catch (error) {
     console.error('[signer]', error);

@@ -1,0 +1,105 @@
+\chapter{Results and discussions}\label{ch:results}
+
+Every number in this chapter is a measurement on the produced motion, on text, or on running software. None is a measure of human comprehension. Where a result is negative, it is reported as such, because those results decided what was \emph{not} changed.
+
+\section{Dataset and setup}
+At the mid-semester stage the pipeline had been exercised on 17 signs --- common greetings and pronouns --- built from 329 screened takes, roughly 18 to 21 per sign, from at least three signers, at 25 frames per second. Between then and the end of the project the library grew to 61 signs (Appendix~\ref{app:vocab}). The additional signs come from three places: further studio recording sessions (for example \code{today\_s\_lecture} and \code{you\_did\_a\_mistake}, with five or six takes each); and the 40-word public corpus described in Section~\ref{sec:r-ingest}. The experiments of Section~\ref{sec:r-ablation} and \ref{sec:r-hand} are deterministic (fixed averaging procedure and decoding), so each comes from a single representative run.
+
+\section{Measurements carried over from the mid-semester report}
+On the demanding sign \emph{we}, in which both hands come together in front of the chest, DBA reduced the aggregate DTW cost of Equation~\ref{eq:dba} by about $8\%$ relative to the best single take; the retargeted pose reproduced the intended bone directions to within numerical precision (mean direction cosine $\approx 1.0$); hand clearance raised the closest hand-to-hand distance from $0.47$\,cm to $1.62$\,cm; and smoothing removed about $59\%$ of fingertip jitter while keeping about $86\%$ of the range of motion. These are unchanged and are not repeated as new results.
+
+\section{Ingesting a public corpus}\label{sec:r-ingest}
+The provider's corpus held 642 H.264 clips covering 40 glosses. The first ingest shipped \textbf{3 of the 40 words}. The cause was not the strictness of the screens but the framing of the footage: 405 of the 642 clips are head-and-shoulders crops, and the pipeline's normalisation reference is the hips. Table~\ref{tab:framing} gives the median hip visibility measured directly from the pose landmarker, one clip per source.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lrll@{}}
+\toprule
+Source & Hip visibility (median) & Framing & Usable for hip-rooted normalisation\\
+\midrule
+INCLUDE & 0.997 & full body & yes\\
+CISLR & 0.085 & upper body, $480\times480$ & no\\
+ISL500-derived & 0.008 & head and shoulders & no\\
+\bottomrule
+\end{tabular}
+\caption{Hip visibility by source of the 40-word corpus. The detector outputs a joint for every frame whether or not it saw one, so a hidden hip appears as a confident prior; the cropped sources therefore show \emph{less} body-size variation than the full-body source, which is what a constant looks like and not a measurement.}
+\label{tab:framing}
+\end{table}
+
+The wrist-dropout screen rejects those takes because the same loss of visibility hits the wrists; it reports the framing problem and does not cause it, and lowering the visibility threshold would admit the hallucinated hips together with the wrists. As a cross-check, three signs (\emph{hello}, \emph{thank you}, \emph{okay}) were present both in the studio session and in the INCLUDE footage. The studio canonical represented the INCLUDE takes better than the canonical built from those takes, on all three signs, despite never having seen that footage (for \emph{hello}: $0.495$ against $0.508$ for the INCLUDE-built canonical, with the takes' own spread at $0.637\pm0.279$); the comparison is tilted against the studio, since the INCLUDE canonical was scored on the very takes it was averaged from.
+
+Later, 26 signs from the ISL500-derived clips were shipped as passive words on an explicit decision to take their motion as it is, and four signs with one to three clips each were built as single-take signs; a check of the 40 words against the matcher showed that 36 were already resolved and only four were missing.
+
+\section{Which averaging method: a held-out ablation}\label{sec:r-ablation}
+The question was whether the DBA barycenter should be replaced by the medoid (the single take closest to all the others). A preliminary result appeared to favour the medoid, but on inspection it was \emph{circular}: the figure compared the barycenter against the best single take, using the same distance on the same takes that the medoid is chosen to minimise, so the medoid cannot lose by construction. The experiment was therefore redone with each signer held out in turn. Under paired per-fold tests, \textbf{DBA beat the medoid} on held-out distance ($p=0.0001$), finger error ($p=0.0062$) and palm orientation ($p=0.027$). The verdict was NO-GO: no production change was made.
+
+A second experiment, on three signs from a single studio signer and using leave-one-take-out (an easier test, so its numbers are optimistic), gave a mixed result: one sign inconclusive, one favouring the medoid, one favouring DBA. No significance was claimed, because five or six folds cannot support it; the conclusion is that three signs from one signer cannot overturn the held-out result.
+
+\section{Handshape clarity}\label{sec:r-hand}
+Signs recorded on a phone have hands spanning only 50--67 pixels, against 132--147 pixels in the studio session; MediaPipe's hand model is trained at 224 pixels. The existing quality gate reported 96--102\% finger range retained for every such sign, but it measured world space (Section~\ref{sec:smooth}). Re-measured in the hand-local frame, a first estimate that the canonicals kept only 25--42\% of their takes' articulation proved to be wrong, because it compared against uncorrected takes whose palm-flip artefacts inflate articulation; against the takes as production actually uses them, retention is 52--351\%. Values above $100\%$ matter as much as those below: the average had \emph{invented} finger movement that no take performed. The shipped change improved measured clarity by $17\%$ and held-out handshape error by $6.7\%$. It does not make the fingers crisp, and the dominant limit is not fixable in software: the detail was never captured, and the remedy is footage with larger hands.
+
+\section{Continuous signing experiments}\label{sec:r-cont}
+Continuous signing was prototyped behind a feature flag that remains \emph{off}. The series asked, in turn, whether the avatar could be moved directly from one sign into the next without returning to rest, and whether the joins were good enough to ship. The outcomes were negative, and are summarised honestly.
+\begin{itemize}
+\item A proportion difference between the signer and the avatar was investigated and found not to reach the avatar, so no runtime refit was needed.
+\item A missing hand in a take is a limit that duration adaptation cannot cross; four such cases were shown to be unrecoverable from the data, and nine collapsed left hands turned out to lie below the camera frame.
+\item The shipped transitions fail a static-handshape gate for one shared, traced cause. Three families of finger-smoother policy and a family of blend-ramp schedules each traded one defect for another, and the schedule family is exhausted.
+\item Two finger-interpolation designs were tested on fresh, independently selected boundaries. The first failed outright; the corrected one cleared every distortion guard but was rejected by a single guard on the joins, by one hand in 400, and the guard was not loosened after the fact.
+\end{itemize}
+The decision is to keep continuous signing off. The case for one further, pre-registered replication is strong; the case for a prototype is not yet made.
+
+\section{Translation fidelity}\label{sec:r-sem}
+The semantic pipeline of Section~\ref{sec:semantic} was evaluated on 76 cases covering negation, questions, names, quantities, tense, possessives, role-shifting pronouns and phrase equivalence, together with equivalence groups that must give the same result. The 59 automated tests in the suite pass. To check that the tests themselves are sensitive, 13 deliberate breakages were introduced into the matcher one at a time; 12 were caught, and the survivor was an unreachable defensive sort.
+
+Table~\ref{tab:sem} shows representative before-and-after behaviour for the local model on the shipped vocabulary.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}p{3.3cm}p{4.3cm}p{6.3cm}@{}}
+\toprule
+Input & Before & After\\
+\midrule
+I am not hungry & \code{IM\_SORRY NO IM\_HUNGRY} & \code{I NO}; \emph{hungry} refused (the first-person sign cannot be assumed when other words surround it) and reported; fidelity \emph{partial}\\
+He is hungry & \code{HE IM\_HUNGRY} & \code{HE}; \emph{hungry} refused for the same reason and reported; \emph{partial}\\
+Yesterday I went to school & \code{TODAY SCHOOL GO} & \code{I GO SCHOOL}; \emph{yesterday} reported (the only time sign is \code{TODAY}) and a warning that the signs carry no tense; \emph{partial}\\
+Do you have a question? & \code{DO\_YOU\_HAVE\_A\_PROBLEM} & \code{YOU}; \emph{have} and \emph{question} reported as having no sign; marked as a question; \emph{partial}\\
+I work at night & \code{I GOOD\_NIGHT} & \code{I}; \code{GOOD\_NIGHT} refused because ``night'' counts as that farewell only as a whole utterance; \emph{work}, \emph{at} and \emph{night} reported; \emph{partial}\\
+I am hungry & \code{IM\_HUNGRY} & \code{IM\_HUNGRY}; \emph{complete}\\
+\bottomrule
+\end{tabular}
+\caption{Examples from the audit. The legacy pipeline accepted any gloss that existed; the semantic pipeline accepts a sign only when a rule licenses it and reports everything else. The ``before'' column was recorded with the local language model on the shipped vocabulary; the ``after'' column was produced by running the semantic pipeline in its deterministic (rules-only) mode on the same sentences, and the live response also carries the full trace.}
+\label{tab:sem}
+\end{table}
+
+The rule that decides these cases is deliberately conservative. A shorter or more fluent-looking sign sequence is never preferred over a faithful one, and the system makes no claim that the output is grammatical \isl: it keeps source order and reports what it could not sign.
+
+\section{Coverage of real lectures}\label{sec:r-cov}
+Coverage was measured early in the project and is a cautionary result. On three real lectures (160 segments, 1,580 words, transcribed with Whisper \code{base}) and the then 25-sign vocabulary, the application reported \textbf{72.5\%} of segments as ``signable'', but only \textbf{12.2\%} of the spoken words actually received a sign. The reported figure counted a segment as signable if it contained any matched sign, and $68.1\%$ of segments matched on pronouns alone, which are function words that tell a viewer nothing about the sentence they came from; only 3 of 160 segments (1.9\%) had half their words covered. The figure on screen overstated what reached the viewer by about six times. Both numbers were arithmetically right and measured different things, and the one displayed was the flattering one. The measurement tool is in the repository (\code{offline/tools/coverage.py}); coverage with the present 61-sign library has not been re-measured for this report, and word coverage will remain low until the vocabulary grows by a large factor.
+
+\section{Sign Training Studio}\label{sec:r-studio}
+The Studio was tested end to end on real recordings and with 98 automated tests. Extraction of three clips took about 35 seconds. For existing signs, the check that decides whether the original takes can be reused rebuilds the sign from the takes on disk and compares it with the shipped motion, with a tolerance of $0.03$. Of the 61 shipped signs, 46 have their takes on disk and 15 greetings and pronouns do not. Representative differences were $0.000$ for \emph{tea}, $0.008$ for \emph{eat} and $0.018$ for \emph{I help you}; \emph{hello}, whose takes were matched by name, differed by $0.118$ and so is extended using its existing average as one take. In use, a new sign (\emph{I help you} as spoken by the lecturer), an extension of an existing sign (\emph{do you have a problem}, with five original takes verified) and a replacement (\emph{pleased}) were each carried through to the avatar, and the avatar played the new signs from the Studio's own files immediately.
+
+Use also exposed a data problem rather than a software one: the same recordings had been uploaded under three different signs (\emph{happy}, \emph{hello}, \emph{pleased}), so \emph{happy} played the \emph{pleased} motion. The Studio now flags a video that appears under two signs, which is exactly the situation in which a non-technical user cannot see the mistake.
+
+\section{Lecture transcription at length}\label{sec:r-lecture}
+A 47-minute-44-second lecture was transcribed completely into 499 timed phrases, at about $40\times$ real time on the development laptop's GPU (an RTX 5070 laptop part, 8\,GB) and about $16\times$ on the CPU with 8-bit weights. A six-minute sample lecture is transcribed in about one minute on the page. The 47-minute recording was made by repeating the six-minute sample lecture eight times; every repetition produced within $6\%$ of the same word count, with no stuck repeats and no gaps at the chunk boundaries. On this basis a three-hour lecture is estimated at about 5 minutes on the GPU and 11 minutes on the CPU; this is an extrapolation, not a measurement. Fourteen automated tests cover cut placement, timestamp offsets, language pinning, progress, limits, background jobs, failure reporting and the one-job-at-a-time rule. The longest real recording tested is therefore 47 minutes; the design is for recordings of three hours and more, and the limits (8 hours, 8\,GB) allow it, but a multi-hour recording has not been run and the report does not claim it.
+
+\section{Embeddable widget and scrubbing}\label{sec:r-widget}
+A comparison with a published \isl{} web-avatar system (SignPlug) showed two missing pieces, which were added without changing existing pages: an embeddable signing widget and a scrubbable timeline. In the development server the widget signed a phrase to completion with no console errors, and keyboard scrubbing on both the widget and the Signs tab jumped to a frame, held still, and resumed on Play. The type-check shows no errors and the production build includes the widget. It was not tested inside a real third-party site or by touch on a phone, and it does not load signs built in the Studio.
+
+\section{Tests and build health}
+The Python test suites (59 translation, 98 Studio, 14 long-lecture tests) pass. The front end type-checks with 0 errors; its test run has 278 passing and 2 failing tests, both in the hand-clearance module, that predate this work and were not changed. They are reported here rather than hidden.
+
+\section{Discussion and limitations}\label{sec:limits}
+The results are encouraging as engineering measurements, and the pipeline is reproducible. The following limitations bound them.
+\begin{itemize}
+\item \textbf{No user evaluation, and no expert review.} Intelligibility to Deaf or \isl-fluent users has not been measured, and every sign card carries an ``unverified'' badge for this reason. None of the semantic rules is a claim about \isl{} grammar.
+\item \textbf{Small vocabulary.} With 61 signs, most words in a lecture are reported as unsupported. The amount of a lecture that is signed is set by the library and not by the transcription.
+\item \textbf{One direction only.} The system turns text and speech into signs; it does not recognise signing.
+\item \textbf{No non-manual markers.} Only idle blinking and brow posture are animated; facial expression and mouthing, which are grammatically important in \isl, are not signed.
+\item \textbf{Framing of the source video.} Hips out of frame make a clip unusable for hip-rooted normalisation; small hands limit handshape detail; one signer, one session confounds the sign with the signer.
+\item \textbf{Position-based retargeting} cannot recover twist about a bone's own axis, and monocular capture is depth-ambiguous.
+\item \textbf{Studio.} It collects clips and processes motion; it does not train a model, runs locally, and a publish-and-review step for multi-user deployment has not been built.
+\item \textbf{Lecture mode.} Tested up to 47 minutes; the audio quality, accents and subject vocabulary of real classrooms have not been tested; the first translation after the language model starts takes about 30 seconds.
+\end{itemize}

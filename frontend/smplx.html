@@ -58,6 +58,21 @@
         background: #1d1f30cc; border: 1px solid #3a3d58; border-radius: 999px;
         padding: 8px 14px; cursor: pointer; backdrop-filter: blur(6px); font-variant-numeric: tabular-nums; }
       .speed-control:hover { background: #2a2c63; }
+      /* Appearance panel. Plain DOM and a handful of rules -- a colour picker
+         for five materials does not justify a framework. */
+      #look { position: fixed; top: 14px; right: 16px; z-index: 20; width: 186px;
+        background: #1d1f30cc; border: 1px solid #3a3d58; border-radius: 12px;
+        padding: 10px 12px 12px; backdrop-filter: blur(6px); }
+      #look h4 { margin: 0 0 8px; font-size: 10.5px; font-weight: 700;
+        text-transform: uppercase; letter-spacing: .16em; color: #a9a8c6; }
+      #look .row { margin-bottom: 9px; }
+      #look .row:last-child { margin-bottom: 0; }
+      #look label { display: block; font-size: 11px; color: #a9a8c6; margin-bottom: 4px; }
+      #look .sw { display: flex; gap: 5px; }
+      #look button.chip { width: 26px; height: 22px; border-radius: 6px; cursor: pointer;
+        border: 2px solid transparent; padding: 0; outline: none; }
+      #look button.chip[aria-pressed="true"] { border-color: #eceaf5; }
+      #look .note { font-size: 10.5px; color: #e6a64a; line-height: 1.4; display: none; }
     </style>
   </head>
   <body>
@@ -65,6 +80,13 @@
     <div id="hud"><div id="signName">—</div><div id="sub">SMPL-X · experiment</div><div id="status"></div></div>
     <div id="caption"><div id="capWord"></div><div id="capGloss"></div></div>
     <div id="msg"></div>
+    <div id="look">
+      <h4>Appearance</h4>
+      <div class="row"><label>Skin</label><div class="sw" id="swSkin"></div></div>
+      <div class="row"><label>Hair</label><div class="sw" id="swHair"></div></div>
+      <div class="row"><label>Shirt</label><div class="sw" id="swShirt"></div></div>
+      <div class="note" id="lookNote">This bake has no appearance materials. Re-bake without <code>--plain</code>.</div>
+    </div>
     <div id="known"></div>
     <div id="bar">
       <input id="text" type="text" placeholder="Type a sign… (e.g. hello, thank you)" autocomplete="off" spellcheck="false" />

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SignPlug widget</title>
+    <meta name="robots" content="noindex" />
+    <style>
+      :root {
+        --ink: #1a1b2e; --ink-soft: #4a4c66; --panel: #ffffff; --line: #e1dfe8;
+        --primary: #3d52d5; --wash: #eef0fd; --stage: #eceaf4; --warn: #b3261e;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --ink: #eceaf6; --ink-soft: #b7b4cc; --panel: #1f2036; --line: #34355a;
+          --primary: #8d9bff; --wash: #2a2c4d; --stage: #17182b; --warn: #ffb4ab;
+        }
+      }
+      :root[data-theme="dark"] {
+        --ink: #eceaf6; --ink-soft: #b7b4cc; --panel: #1f2036; --line: #34355a;
+        --primary: #8d9bff; --wash: #2a2c4d; --stage: #17182b; --warn: #ffb4ab;
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; margin: 0; }
+      body {
+        display: flex; flex-direction: column; font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+        color: var(--ink); background: var(--panel);
+      }
+      body.clear { background: transparent; }
+      #stage { position: relative; flex: 1; min-height: 160px; background: var(--stage); }
+      body.clear #stage { background: transparent; }
+      #canvasHost { position: absolute; inset: 0; }
+      #cap {
+        position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%);
+        padding: 4px 12px; border-radius: 999px; background: var(--panel); color: var(--ink);
+        font-weight: 600; box-shadow: 0 1px 6px rgba(0,0,0,.18); opacity: 0; transition: opacity .15s;
+        white-space: nowrap; max-width: 92%; overflow: hidden; text-overflow: ellipsis;
+      }
+      #cap.show { opacity: 1; }
+      form { display: flex; gap: 6px; padding: 8px 8px 0; }
+      input[type=text] {
+        flex: 1; min-width: 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px;
+        background: var(--panel); color: var(--ink); font: inherit;
+      }
+      button {
+        border: 0; border-radius: 8px; padding: 8px 12px; font: inherit; font-weight: 600; cursor: pointer;
+        background: var(--primary); color: #fff;
+      }
+      button.icon { background: var(--wash); color: var(--primary); width: 34px; height: 34px; padding: 0; display: grid; place-items: center; }
+      button.icon svg { width: 16px; height: 16px; fill: currentColor; }
+      button:disabled { opacity: .45; cursor: default; }
+      button:focus-visible, input:focus-visible, #track:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+      .transport { display: flex; align-items: center; gap: 8px; padding: 8px; }
+      #track { flex: 1; height: 6px; border-radius: 999px; background: var(--line); position: relative; overflow: hidden; cursor: pointer; touch-action: none; }
+      #track::before { content: ""; position: absolute; inset: -8px 0; }
+      #bar { position: absolute; inset: 0 100% 0 0; background: var(--primary); }
+      #speed { background: var(--wash); color: var(--primary); min-width: 46px; }
+      #note { padding: 0 10px 8px; min-height: 22px; color: var(--ink-soft); font-size: 12px; }
+      #note.warn { color: var(--warn); }
+      .hidden { display: none !important; }
+      .credit { padding: 0 10px 8px; font-size: 11px; color: var(--ink-soft); }
+    </style>
+  </head>
+  <body>
+    <div id="stage" aria-label="Signing avatar"><div id="canvasHost"></div><div id="cap" aria-hidden="true"></div></div>
+    <form id="ask" autocomplete="off">
+      <input id="text" type="text" spellcheck="false" placeholder="Type a phrase to sign" aria-label="Phrase to sign" />
+      <button id="go" type="submit">Sign</button>
+    </form>
+    <div class="transport" id="transport">
+      <button class="icon" id="play" type="button" aria-label="Play or pause" disabled>
+        <svg viewBox="0 0 24 24"><path id="playPath" d="M8 5v14l11-7z"/></svg>
+      </button>
+      <button class="icon" id="replay" type="button" aria-label="Replay" disabled>
+        <svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>
+      </button>
+      <div id="track" role="slider" tabindex="0" aria-label="Position in the current sign" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="bar"></i></div>
+      <button id="speed" type="button" aria-label="Playback speed">1×</button>
+    </div>
+    <div id="note" role="status" aria-live="polite"></div>
+    <script type="module" src="/widget/main.ts"></script>
+  </body>
+</html>

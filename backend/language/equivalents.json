@@ -1,0 +1,41 @@
+{
+  "_about": "Whole-phrase equivalents: wordings that are NOT in a gloss's alias list but are accepted as the same whole meaning. Deliberately short. Every entry is 'unreviewed' - no ISL-proficient reviewer has approved it - so a result that uses one carries a warning. A model-proposed equivalence that is not listed here is REFUSED and queued in the result's `rejected` list for a reviewer, never accepted on the model's say-so.",
+  "entries": [
+    {
+      "gloss": "HOW_ARE_YOU",
+      "phrase": "how are you doing",
+      "status": "unreviewed",
+      "loses": null
+    },
+    {
+      "gloss": "HOW_ARE_YOU",
+      "phrase": "how is it going",
+      "status": "unreviewed",
+      "loses": null
+    },
+    {
+      "gloss": "HOW_ARE_YOU",
+      "phrase": "how s it going",
+      "status": "unreviewed",
+      "loses": null
+    },
+    {
+      "gloss": "THANK_YOU",
+      "phrase": "thank you very much",
+      "status": "unreviewed",
+      "loses": "intensity ('very much')"
+    },
+    {
+      "gloss": "THANK_YOU",
+      "phrase": "thanks a lot",
+      "status": "unreviewed",
+      "loses": "intensity ('a lot')"
+    },
+    {
+      "gloss": "THANK_YOU",
+      "phrase": "many thanks",
+      "status": "unreviewed",
+      "loses": "intensity ('many')"
+    }
+  ]
+}

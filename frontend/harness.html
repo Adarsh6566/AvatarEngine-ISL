@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>M2.7 capture harness (development only)</title>
+    <style>
+      body { margin: 0; background: #14151f; color: #e8e8ef; font: 13px/1.5 system-ui, sans-serif; }
+      main { display: flex; gap: 16px; padding: 16px; align-items: flex-start; }
+      #stage { width: 512px; height: 512px; flex: none; }
+      aside { max-width: 44ch; }
+      code { background: #23242f; padding: 1px 4px; border-radius: 3px; }
+      h1 { font-size: 15px; margin: 0 0 8px; }
+      p { margin: 0 0 10px; color: #b6b5c8; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div id="stage"></div>
+      <aside>
+        <h1>Capture harness — development only</h1>
+        <p id="status">loading…</p>
+        <p>
+          Not in the production build. Drives the real VRM retargeter with a
+          fixed 1/60&nbsp;s step and <code>RenderEngine.renderOnce()</code>, so
+          frames advance without <code>requestAnimationFrame</code>.
+        </p>
+        <p>
+          <code>window.__harness.run('hello', 'thank_you', true, 'tag')</code>
+          writes one PNG per frame to <code>offline/output/m2_7/frames/</code>.
+        </p>
+      </aside>
+    </main>
+    <script type="module" src="/harness/main.ts"></script>
+  </body>
+</html>

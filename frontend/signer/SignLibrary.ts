@@ -7,6 +7,8 @@
  * pipeline/ (:8001), drop the JSON in public/skeleton/, add one entry here.
  */
 
+import { statusOf, type SignStatus } from './SignQuality';
+
 export interface SignEntry {
   /** Gloss token, shown under the caption. */
   readonly gloss: string;
@@ -39,7 +41,31 @@ export interface SignEntry {
    * falls back to title-casing `words[0]` when it is absent.
    */
   readonly label?: string;
+  /**
+   * Validation status, attached from `data/sign_status.json` at module load.
+   *
+   * Independent of `tier`. `tier` says whether a sign gets a card in the browse
+   * list; this says whether anyone has established that it is right. The two
+   * were conflated while the only per-sign metadata was `tier`: 26 signs with a
+   * known handshape defect were marked `'word'`, which hid them from the
+   * sidebar and was read as if it graded them.
+   *
+   * A sign with no record, or with evidence missing, reads `'experimental'`.
+   * See `SignQuality.ts`.
+   */
+  readonly status: SignStatus;
+  /**
+   * Where the SMPL-X bake lives, when it is not `/smplx/<slug>.glb`. Set only on
+   * signs registered at runtime from the Sign Training Studio.
+   */
+  readonly smplx?: string;
+  /** 'studio' for a sign registered at runtime by `registerSigns`. */
+  readonly origin?: 'studio';
 }
+
+/** A library entry as written below: everything except the status, which is
+ *  attached from the generated record rather than maintained by hand. */
+type SignSpec = Omit<SignEntry, 'status'>;
 
 /** Passive entries: in the vocabulary, out of the browse list. See `tier`. */
 export const isPassive = (entry: SignEntry): boolean => entry.tier === 'word';
@@ -56,7 +82,7 @@ export const isPassive = (entry: SignEntry): boolean => entry.tier === 'word';
  * sign at all, and the exact matcher cannot tell that from a real one. The LLM
  * path can; the matcher will over-fire on it.
  */
-export const SIGN_LIBRARY: readonly SignEntry[] = [
+const ENTRIES: readonly SignSpec[] = [
   { gloss: 'HELLO',          path: '/skeleton/hello.json',           words: ['hello', 'hi', 'hey'] },
   { gloss: 'ALRIGHT',        path: '/skeleton/alright.json',        words: ['alright', 'okay', 'ok'] },
   { gloss: 'GOOD_MORNING',   path: '/skeleton/good_morning.json',   words: ['good morning', 'morning'] },
@@ -104,6 +130,26 @@ export const SIGN_LIBRARY: readonly SignEntry[] = [
   // types are spelled correctly.
   { gloss: 'DO_YOU_HAVE_A_PROBLEM', path: '/skeleton/do_you_have_a_problem.json', words: ['do you have a problem', 'do you have any problem'], label: 'Do You Have a Problem?' },
   { gloss: 'YOU_ARE_BEAUTIFUL', path: '/skeleton/you_are_beautuful.json', words: ['you are beautiful', 'you re beautiful', 'youre beautiful'], label: "You're Beautiful" },
+
+  // The three sentences the October studio session appeared unable to build:
+  // every take failed the unsolved-hand screen, leaving fewer than three to
+  // average, and `build.py` skipped them.
+  //
+  // That was never a tracking failure. The rejected frames are the signer
+  // standing at REST before and after the sign, hands at her sides and below
+  // the frame edge, where no estimator could solve them; the clips run 3.8-6.2s
+  // with the sign occupying about half, and the screen was counting the
+  // padding. Trimmed to the signing stretch (offline/canonical/trim.py) the
+  // same takes score 9-26% unsolved against a 50% threshold, and these three
+  // come from the same studio recordings as every sentence above them.
+  // See docs/HANDSHAPE_CLARITY.md §11.
+  //
+  // 'i m sorry' has to be spelled with the apostrophe already normalised away,
+  // like 'i m hungry' above. 'sorry' alone stays mapped to the single SORRY
+  // sign in the word tier: typing one word should not perform a sentence.
+  { gloss: 'DO_YOU_UNDERSTAND', path: '/skeleton/do_you_understand.json', words: ['do you understand', 'did you understand', 'you understand'], label: 'Do You Understand?' },
+  { gloss: 'I_HAVE_A_DOUBT', path: '/skeleton/i_have_a_doubt.json', words: ['i have a doubt', 'i have doubt', 'i have a question'], label: 'I Have a Doubt' },
+  { gloss: 'IM_SORRY', path: '/skeleton/i_m_sorry.json', words: ['i m sorry', 'i am sorry', 'im sorry'], label: "I'm Sorry" },
 
   // --- Passive word tier -----------------------------------------------------
   //
@@ -198,18 +244,101 @@ export const SIGN_LIBRARY: readonly SignEntry[] = [
   { gloss: 'WHEN', path: '/skeleton/when.json', words: ['when'], tier: 'word' },
 ];
 
+/**
+ * The vocabulary, each entry carrying its validation status.
+ *
+ * Order and membership are exactly `ENTRIES` above — the status is attached,
+ * nothing is filtered. A sign the record does not mention still appears, as
+ * `'experimental'`; hiding an unverified sign would make the catalogue lie by
+ * omission, and the point is that it cannot be MISTAKEN for a validated one.
+ */
+const SHIPPED: readonly SignEntry[] = ENTRIES.map((entry) => ({
+  ...entry,
+  status: statusOf(entry.gloss),
+}));
+
+/**
+ * One array for the life of the page. `registerSigns` refills it in place, so
+ * every module that imported SIGN_LIBRARY sees signs added at runtime.
+ */
+const LIBRARY: SignEntry[] = [...SHIPPED];
+export const SIGN_LIBRARY: readonly SignEntry[] = LIBRARY;
+
 /** One recognised sign in a sentence, with the text that selected it. */
 export interface SignMatch {
   readonly entry: SignEntry;
   readonly text: string;
 }
 
-const LOOKUP: ReadonlyMap<string, SignEntry> = new Map(
-  SIGN_LIBRARY.flatMap((entry) => entry.words.map((w) => [w, entry] as const)),
-);
-
+let LOOKUP: ReadonlyMap<string, SignEntry> = new Map();
 /** Longest phrase in the library, in words — bounds the match window. */
-const LONGEST = Math.max(...[...LOOKUP.keys()].map((w) => w.split(' ').length));
+let LONGEST = 1;
+
+function index(): void {
+  LOOKUP = new Map(SIGN_LIBRARY.flatMap((entry) => entry.words.map((w) => [w, entry] as const)));
+  LONGEST = Math.max(1, ...[...LOOKUP.keys()].map((w) => w.split(' ').length));
+}
+index();
+
+const listeners = new Set<() => void>();
+
+/** Called after `registerSigns` changes the library. Returns an unsubscribe. */
+export function onLibraryChange(fn: () => void): () => void {
+  listeners.add(fn);
+  return () => listeners.delete(fn);
+}
+
+/** A sign built in the Sign Training Studio, as `/studio/library` lists it. */
+export interface StudioSign {
+  readonly slug: string;
+  readonly gloss: string;
+  readonly name: string;
+  readonly words: readonly string[];
+  /** Absolute URLs. */
+  readonly skeleton: string;
+  readonly smplx: string;
+}
+
+/**
+ * Make Studio-built signs playable now, without a rebuild.
+ *
+ * Replaces the previous Studio set entirely: a sign that is no longer listed
+ * (deleted, or gone stale when its clips changed) disappears, and a shipped sign
+ * it had overridden comes back exactly as shipped.
+ *
+ *  - Same gloss as a shipped sign: the Studio motion REPLACES the shipped motion.
+ *    The shipped words are kept and the Studio's added, so everything that
+ *    selected the sign still does.
+ *  - New gloss: appended. A Studio word already owned by a shipped sign is NOT
+ *    taken from it - the server refuses that at creation, and this refuses it
+ *    again rather than let a live sign silently steal a word.
+ *
+ * Every Studio sign is `experimental`: nobody has reviewed it.
+ */
+export function registerSigns(signs: readonly StudioSign[]): void {
+  const byGloss = new Map(signs.map((s) => [s.gloss, s]));
+  const owned = new Map(SHIPPED.flatMap((e) => e.words.map((w) => [w, e.gloss] as const)));
+  const next: SignEntry[] = SHIPPED.map((e) => {
+    const s = byGloss.get(e.gloss);
+    if (!s) return e;
+    byGloss.delete(e.gloss);
+    return {
+      ...e, path: s.skeleton, smplx: s.smplx, origin: 'studio', status: 'experimental',
+      words: [...new Set([...e.words, ...s.words])],
+    };
+  });
+  for (const s of byGloss.values()) {
+    const words = s.words.filter((w) => !owned.has(w));
+    if (!words.length) continue;
+    next.push({
+      gloss: s.gloss, path: s.skeleton, smplx: s.smplx, words, label: s.name,
+      origin: 'studio', status: 'experimental',
+    });
+  }
+  LIBRARY.splice(0, LIBRARY.length, ...next);
+  index();
+  for (const fn of listeners) fn();
+}
 
 /**
  * Split text into the signs that perform it, longest phrase first.

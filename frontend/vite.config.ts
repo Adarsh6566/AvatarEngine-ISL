@@ -1,5 +1,7 @@
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import { readFileSync, existsSync } from 'node:fs';
+import * as fs from 'node:fs';
+import * as path from 'node:path';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
@@ -74,10 +76,73 @@ function frontendConfigFromYaml() {
 const FRONTEND_CFG = frontendConfigFromYaml();
 
 // Two-page app: index.html + skeleton-viewer.html (both in this frontend/ dir).
+/**
+ * Development-only: receive rendered frames from `harness.html`.
+ *
+ * The M2.7 capture harness draws the real VRM avatar frame by frame in the
+ * browser and has nowhere to put the result -- a page cannot write a file. This
+ * accepts a data URL and writes it under `offline/output/m2_7/frames/`, which
+ * is gitignored experiment output.
+ *
+ * `configureServer` only runs under `vite dev`, so this adds nothing to the
+ * production bundle and changes no runtime behaviour. Paths are confined to the
+ * capture directory: a request that escapes it is refused rather than sanitised.
+ */
+function harnessCapture(): Plugin {
+  // The whole experiment output tree, so a later milestone can write
+  // beside M2.7 instead of inside it. Still confined: a request that
+  // escapes this root is refused.
+  const root = path.resolve(__dirname, '..', 'offline', 'output');
+  return {
+    name: 'harness-capture',
+    apply: 'serve',
+    configureServer(server) {
+      server.middlewares.use('/__harness/clear', (req, res) => {
+        if (req.method !== 'POST') { res.statusCode = 405; res.end(); return; }
+        let body = '';
+        req.on('data', (c) => { body += c; });
+        req.on('end', () => {
+          try {
+            const { tag } = JSON.parse(body) as { tag: string };
+            const target = path.resolve(root, tag);
+            if (!target.startsWith(root + path.sep)) {
+              res.statusCode = 400; res.end('path escapes the capture directory'); return;
+            }
+            fs.rmSync(target, { recursive: true, force: true });
+            res.statusCode = 204; res.end();
+          } catch (error) {
+            res.statusCode = 500; res.end(String(error));
+          }
+        });
+      });
+      server.middlewares.use('/__harness/frame', (req, res) => {
+        if (req.method !== 'POST') { res.statusCode = 405; res.end(); return; }
+        let body = '';
+        req.on('data', (c) => { body += c; });
+        req.on('end', () => {
+          try {
+            const { path: rel, dataUrl } = JSON.parse(body) as
+              { path: string; dataUrl: string };
+            const target = path.resolve(root, rel);
+            if (!target.startsWith(root + path.sep)) {
+              res.statusCode = 400; res.end('path escapes the capture directory'); return;
+            }
+            fs.mkdirSync(path.dirname(target), { recursive: true });
+            fs.writeFileSync(target, Buffer.from(dataUrl.split(',')[1], 'base64'));
+            res.statusCode = 204; res.end();
+          } catch (error) {
+            res.statusCode = 500; res.end(String(error));
+          }
+        });
+      });
+    },
+  };
+}
+
 export default defineConfig({
   root: '.',
   publicDir: '../public',
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), harnessCapture()],
   define: FRONTEND_CFG ? { __APP_CONFIG__: JSON.stringify(FRONTEND_CFG) } : {},
   server: {
     fs: { allow: ['..'] },
@@ -103,9 +168,14 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: 'index.html',
+        // The student-facing app. In the build, unlike smplx.html, because it
+        // is the page people are actually given.
+        learn: 'learn.html',
         'skeleton-viewer': 'skeleton-viewer.html',
         signer: 'signer.html',
         lecture: 'lecture.html',
+        // Embeddable signing player for other sites (docs/WIDGET.md).
+        widget: 'widget.html',
         // Presentation shell — frames the pages at phone size for projecting.
         demo: 'demo.html',
       },
