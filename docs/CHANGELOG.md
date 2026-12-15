@@ -12,6 +12,21 @@ Every file modification in this repository is recorded here. See `AGENTS.md` §5
 
 ---
 
+## 2026-12-16 (handoff)
+
+### `HANDOFF.md` (new)
+- One-file guide for a new person: what the project is, how to run each tab and service, how it works, test commands,
+  known issues (including the live test sign `happy` in the Studio library), next steps, secrets and licences, repo history.
+- Why: the project is being closed out and handed over.
+### `README.md`
+- Points to `HANDOFF.md` at the top.
+### Notes
+- Lecture module re-checked on the trimmed tree against a real YouTube lecture: transcription, queue, avatar signing
+  (HELLO, GOOD MORNING, HOW ARE YOU) and video hold all work; no code change was needed. Cause of the earlier
+  "not signing" report was environmental (a service not running / stale dev server), recorded in HANDOFF.md section 9.
+
+---
+
 ## 2026-12-15 (trim to the learn page)
 
 The product is `frontend/learn.html`. Everything not reachable from it (or from the three services it calls, or from the

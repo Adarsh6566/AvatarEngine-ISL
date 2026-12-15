@@ -12,6 +12,8 @@ The product is one web page, **`learn.html`**, with three tabs:
 Better translation of whole sentences (negation, questions, names) uses the gloss service (:8000) and, optionally,
 a local language model. Without it the page still works and signs the words it can match exactly.
 
+> **New to the project? Read [HANDOFF.md](HANDOFF.md) first:** what it is, how to run it, known issues, and what is left to do.
+
 > **Status.** A working prototype. No sign has been reviewed by an ISL expert, and the system has not been tested with
 > Deaf or ISL-fluent users. Every sign card is badged *unverified*. Words with no sign are reported, not guessed.
 
